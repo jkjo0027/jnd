@@ -15,6 +15,7 @@ export default function HandbookIndex() {
     <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '증상 가이드', path: '/guides/' }, { name: '설치·관리 실무 안내', path: '/handbook/' }]} />
     <h1>자동문 설치·관리 실무 안내</h1>
     <p className="handbook-lead">설치 상담부터 일상 관리까지, 현장에서 생기는 질문을 모았습니다. 필요한 질문을 골라 확인할 항목과 담당자에게 전달할 자료를 준비하세요.</p>
+    <p><Link href="/equipment/">자동문 장비 모델과 제조사 자료 확인</Link></p>
     <nav className="handbook-topics" aria-label="안내 주제">{handbookCategories.map(c => <a key={c.id} href={`#${c.id}`}>{c.title}</a>)}</nav>
     <p className="handbook-note">이 안내는 현장 진단이나 제품 설명서를 대신하지 않습니다. 움직이는 문에 접근하거나 장치를 분해하지 말고, 위험한 동작·손상이 있으면 현장 관리 담당자에게 먼저 알리세요.</p>
     {handbookCategories.map(c => <section key={c.id} id={c.id} className="handbook-category">
