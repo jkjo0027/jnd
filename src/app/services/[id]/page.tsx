@@ -12,6 +12,7 @@ import { ALL_GUIDES } from '@/content/guides';
 import { FAQ, SVCS } from '@/content/site-data';
 import { isPublicPath, recordByPath } from '@/lib/registry';
 import { publicCases } from '@/lib/gate';
+import { branchCaseEvidence } from '@/content/branch-cases';
 import { handbookArticles, handbookCategories, handbookPath } from '@/content/handbook';
 import { INFO } from '@/lib/site';
 import { SAFETY } from '@/content/gen/blocks-common';
@@ -53,6 +54,7 @@ export default async function ServiceDetail({ params }: {
     if (!isPublicPath(s.path))
         notFound();
     const cases = publicCases().filter((c) => s.caseIds.includes(c.id));
+    const fieldExamples = branchCaseEvidence(s.path);
     const guides = ALL_GUIDES.filter((g) => s.guideIds.includes(g.id) && isPublicPath(g.path));
     const moreGuides = ALL_GUIDES.filter((g) => {
         if (s.guideIds.includes(g.id) || !isPublicPath(g.path)) return false;
@@ -92,6 +94,13 @@ export default async function ServiceDetail({ params }: {
         <ol className="proc">{s.procedure.map((p, i) => <li key={p.t}><i>{i + 1}</i><div><p className="t">{p.t}</p><p className="d">{p.d}</p></div></li>)}</ol>
         <h2>수리·교체 판단</h2>
         <div className="decide">{s.decision.map((d) => <div key={d.t}><p className="t">{d.t}</p><p className="d">{d.d}</p></div>)}</div>
+        {fieldExamples.length > 0 && <section>
+          <h2>{s.id === 'install' ? '출입구 조건에 따라 달라진 설치 사례' : '증상과 점검 결과에 따라 달라진 수리 범위'}</h2>
+          <div className="case-list-sm">{fieldExamples.map(example => <Link key={example.href} href={example.href} className="case-sm">
+            <span className="tx"><span className="t" style={{ display: 'block' }}>{example.title}</span><span style={{ display: 'block', marginTop: 6 }}>{example.decision}</span></span>
+            <Icon name="chevron-right" className="ch"/>
+          </Link>)}</div>
+        </section>}
         <div className="cost">
           <p className="k">비용</p>
           <p>출장비 {INFO.fee} · 부품비와 작업비는 현장 점검 후 먼저 안내해 드려요. 비용에 영향을 주는 조건:</p>
@@ -99,6 +108,7 @@ export default async function ServiceDetail({ params }: {
         </div>
         <h2>상담 때 알려주시면 빨라요</h2>
         <ul className="checks">{s.customerInfo.map((it) => <li key={it}><Icon name="check"/>{it}</li>)}</ul>
+        {fieldExamples.length > 0 && <p><Link href="/contact/#photo">{s.id === 'install' ? '출입구 사진으로 설치 상담하기' : '고장 부위 사진으로 수리 상담하기'}</Link></p>}
         <div className="ev"><b>취급·서비스 안내</b>{s.evidence.join(' · ')}</div>
         <h2>기다리는 동안 안전하게</h2>
         <p className="lede" style={{ fontSize: 'var(--fs-b)' }}>{SAFETY[hs % SAFETY.length]}</p>
