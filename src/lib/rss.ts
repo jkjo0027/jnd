@@ -1,6 +1,7 @@
 import { handbookArticles, handbookTopics, handbookCategory, handbookEditorial, handbookPath } from '@/content/handbook';
 import { caseById, publicCases } from '@/lib/gate';
 import { CASE_DETAILS } from '@/content/case-details';
+import { areaCasePath, publicAreaCases } from '@/content/area-records';
 import { parseBody, FIELDS } from '@/lib/content-body';
 import { contentLastmod } from '@/lib/lastmod';
 import { publicRecords, recordByPath } from '@/lib/registry';
@@ -46,7 +47,7 @@ export function handbookFeedItems(): FeedItem[] {
 }
 
 export function caseFeedItems(): FeedItem[] {
-  return publicCases().map(record => {
+  const photographed = publicCases().map(record => {
     const path = `/cases/${record.id}/`;
     const page = recordByPath(path)!;
     const title = `${record.place} · ${record.title}`;
@@ -61,6 +62,16 @@ export function caseFeedItems(): FeedItem[] {
       + heading('현장 정보') + p(`${record.city} · ${record.brand} · ${record.svcT}`) + facts + '</article>';
     return { path, title, html, published: page.publishedAt, updated: contentLastmod(page).toISOString() };
   });
+  const archived = publicAreaCases().map(record => {
+    const path = areaCasePath(record.slug);
+    const page = recordByPath(path)!;
+    const html = `<article><h1>${xml(record.title)}</h1>${p(record.summary)}`
+      + heading('설치 요청') + p(record.request) + heading('현장 확인과 작업') + p(record.work)
+      + heading('시공 사양') + `<dl>${record.facts.map(([label, value]) => `<dt>${xml(label)}</dt><dd>${xml(value)}</dd>`).join('')}</dl>`
+      + heading('비슷한 현장에서 상담할 때') + list(record.handoff) + p(record.source) + '</article>';
+    return { path, title: record.title, html, published: page.publishedAt, updated: contentLastmod(page).toISOString() };
+  });
+  return [...photographed, ...archived];
 }
 
 /** Input is the approved public snapshot, never the editable drafts collection. */
