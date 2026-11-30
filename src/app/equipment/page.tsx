@@ -3,6 +3,8 @@ import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
 import { equipmentCategories, equipmentPath, publicEquipment } from '@/content/equipment';
 import { partGroups, partPath, publicParts } from '@/content/parts';
+import { casesForPartGroup, branchCasePath } from '@/content/branch-cases';
+import { handbookArticle, handbookPath } from '@/content/handbook';
 import { pageMeta } from '@/lib/seo';
 import '../handbook/handbook.css';
 
@@ -30,11 +32,25 @@ export default function EquipmentIndex() {
       <p>기존 부품의 모델명과 모양을 대조해 보세요. 사진과 표기는 제이앤디몰의 공개 제품 상세에서 확인했습니다.</p>
       <nav className="handbook-topics" aria-label="부품 종류">{groups.map(([id, group]) =>
         <a key={id} href={`#parts-${id}`}>{group.title}</a>)}</nav>
-      {groups.map(([id, group]) => <section key={id} id={`parts-${id}`} className="handbook-category">
-        <h3>{group.title}</h3>
-        <ul className="equipment-list">{publicParts.filter(part => part.category === id).map(part =>
-          <li key={part.id}><Link href={partPath(part.id)}>{part.title}</Link></li>)}</ul>
-      </section>)}
+      {groups.map(([id, group]) => {
+        const guide = handbookArticle(group.guide);
+        const relatedCase = casesForPartGroup(id)[0];
+        return <section key={id} id={`parts-${id}`} className="handbook-category">
+          <h3>{group.title}</h3>
+          <p>{group.role}</p>
+          <details>
+            <summary>교체 전에 확인할 항목</summary>
+            <p>{group.compare}</p>
+            <p>{group.record}</p>
+            <div className="handbook-links">
+              {guide && <Link href={handbookPath(guide.slug)}>{guide.title}</Link>}
+              {relatedCase && <Link href={branchCasePath(relatedCase.slug)}>{relatedCase.title}</Link>}
+            </div>
+          </details>
+          <ul className="equipment-list">{publicParts.filter(part => part.category === id).map(part =>
+            <li key={part.id}><Link href={partPath(part.id)}>{part.title}</Link></li>)}</ul>
+        </section>;
+      })}
     </section>
   </main></PublicShell>;
 }
