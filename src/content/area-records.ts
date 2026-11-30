@@ -3,40 +3,63 @@
  * 현장·의뢰·시공 내용이 적힌 게시글만 옮긴다. 사진 원본은 저장소에 없어 사진은 싣지 않는다.
  * 상호·정확한 위치는 적지 않는다. 원문에 없는 증상·결과·수치는 추가하지 않는다.
  */
+import { isPublicPath } from '@/lib/registry';
+
 export type AreaRecord = {
-  source: string; kind: 'install' | 'repair'; site: string; request: string;
-  facts: [string, string][]; work: string;
+  slug: string; source: string; kind: 'install' | 'repair'; site: string; title: string;
+  summary: string; request: string; facts: [string, string][]; work: string;
+  handoff: string[]; guide: string;
 };
 
 export const AREA_RECORDS: Record<string, AreaRecord[]> = {
   r40: [
     {
+      slug: 'ansan-dust-control-room',
       source: '기존 홈페이지 시공갤러리 8-54',
       kind: 'install',
       site: '안산시 단원구 공장 방진실',
+      title: '안산 공장 방진실 편개형 자동문 설치',
+      summary: '안산 단원구 공장 방진실에서 개구부와 배선 위치를 실측하고 편개형 자동문과 고정유리를 설치한 작업 기록입니다.',
       request: '공장 방진실에서 사용할 자동문 설치를 요청받았습니다.',
       facts: [['문 방식', '편개형'], ['구동장치', '현대자동문 오퍼레이터'], ['프레임', '스테인리스 실버헤어라인'], ['유리', '투명강화유리 12T, 고정유리 8T']],
       work: '현장을 방문해 개구부 치수와 문 구조를 실측하고, 전기 배선 위치와 이동 동선을 확인해 도면을 정했습니다. 프레임 사양과 옵션을 상의한 뒤 발주한 제품으로 편개형 자동문을 설치했습니다.',
+      handoff: ['방진실 앞에서 사람과 운반 장비가 어느 방향으로 지나가는지 표시해 주세요. 프레임 바깥 치수와 실제 통과 폭은 따로 확인합니다.', '전원 인입 위치와 프레임 설치면을 현장 사진에 표시해 주세요. 고정유리 쪽과 문짝이 움직이는 쪽을 구분하면 도면을 검토하기 쉽습니다.', '공정에서 요구하는 방진·기밀 조건이 있다면 설비 담당자에게 기준을 확인해 주세요. 이 기록에는 별도의 기밀 성능 시험 결과가 남아 있지 않습니다.'],
+      guide: 'opening-measure',
     },
     {
+      slug: 'ansan-stationery-door-conversion',
       source: '기존 홈페이지 시공갤러리 8-58',
       kind: 'install',
       site: '안산 무인 문방구 출입구',
+      title: '안산 무인 문방구 여닫이 유리문을 자동문으로 교체',
+      summary: '안산 무인 문방구에서 처진 여닫이 유리문을 철거하고 바닥 힌지 자리, 하부가이드, 무선 스위치를 함께 정리한 기록입니다.',
       request: '여닫이 강화도어를 오래 쓰면서 도어힌지 장치가 노후되어 유리문이 처지고 틀어져, 자동문 신규 설치를 요청받았습니다.',
       facts: [['구동장치', '스피드자동문'], ['프레임', '스테인리스 헤어라인'], ['유리', '투명유리 12T'], ['옵션', '안·밖 무선터치 스위치와 수신기, 손보호대, 상부 보조키']],
       work: '실측에 맞춰 프레임을 먼저 세웠습니다. 기존 유리문을 지탱하던 도어힌지 자리를 메워 바닥을 마감하고 하부가이드를 설치한 뒤 문을 달았습니다. 상부에 오퍼레이터를 설치하고 전원을 연결해 마무리했습니다.',
+      handoff: ['문이 처진 위치와 기존 바닥 힌지 자리가 함께 보이는 사진을 준비해 주세요. 문 철거와 바닥 메움이 견적의 별도 항목인지 확인합니다.', '운영 시간에 따라 손님이 사용할 스위치와 영업 종료 후 잠금 장치를 구분해 주세요. 안팎 스위치 위치는 출입 동선과 함께 정합니다.', '현재 유리판에 금이 갔거나 문이 느슨하면 움직여 시험하지 말고 안전한 위치에서 사진을 남겨 주세요.'],
+      guide: 'demolition-scope',
     },
   ],
   r39: [
     {
+      slug: 'siheung-office-double-sliding-door',
       source: '기존 홈페이지 시공갤러리 8-57',
       kind: 'install',
       site: '시흥 상가 사무실 입구',
+      title: '시흥 상가 사무실 양개형 자동문과 카드리더기 설치',
+      summary: '시흥 사무실의 빈 출입구에 스테인리스 프레임을 세우고 양개형 자동문, 안팎 터치 스위치와 카드리더기를 연결했습니다.',
       request: '인테리어 공사 후 문이 없는 사무실 입구에 자동문 설치를 요청받았습니다.',
       facts: [['문 방식', '양개형'], ['구동장치', '태양자동문 오퍼레이터'], ['프레임', '스테인리스 실버헤어라인'], ['옵션', '안·밖 무선터치 스위치, 외부 잠금 번호 카드리더기']],
       work: '기존 문틀에 끼우는 방식이 아니어서, 실측한 치수에 맞춰 스테인리스 프레임을 용접하고 위아래 높이를 맞춰 세웠습니다. 실측 크기로 미리 제작한 강화유리 문에 롤러를 고정해 안착하고, 배선을 미리 해 둔 무선터치 스위치와 번호 카드리더기를 연동했습니다.',
+      handoff: ['바닥과 천장 마감이 끝났는지 먼저 알려 주세요. 새 프레임을 세울 때는 상·하부 고정 위치와 문짝이 양쪽으로 움직일 공간을 함께 확인합니다.', '카드리더기의 설치 위치, 외부 진입 방법과 내부 퇴실 방법을 구분해 주세요. 출입통제 설정은 시설 담당자와 조율하며 번호나 카드 정보는 상담 자료에 넣지 마세요.', '기존 전원 인입과 다른 인테리어 공정이 겹치면 프레임 제작 전에 작업 순서를 협의해 주세요.'],
+      guide: 'visitor-entry',
     },
   ],
 };
 
 export const areaRecords = (rid: string) => AREA_RECORDS[rid] ?? [];
+export const areaCasePath = (slug: string) => `/cases/${slug}/`;
+
+export const publicAreaCases = () => Object.entries(AREA_RECORDS).flatMap(([rid, records]) =>
+  records.filter(record => isPublicPath(areaCasePath(record.slug))).map(record => ({ ...record, rid })),
+);
