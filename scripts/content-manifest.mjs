@@ -16,6 +16,8 @@ for (const m of read('src/content/site-data.ts').matchAll(/\{ id: '(c\d)'/g)) id
 for (const m of read('src/content/area-records.ts').matchAll(/^\s*slug: '([a-z0-9-]+)',/gm)) ids.add('CASE-' + m[1]);
 ids.add('HB-index');
 for (const { slug } of JSON.parse(read('src/content/handbook.json')).articles) ids.add('HB-' + slug);
+ids.add('EQ-index');
+for (const { slug } of JSON.parse(read('src/content/equipment-models.json')).items) ids.add('EQ-' + slug);
 const out = { generatedAt: new Date().toISOString().slice(0, 10), pageIds: [...ids].sort() };
 fs.writeFileSync(path.join(ROOT, 'data/registry/content-manifest.json'), JSON.stringify(out, null, 1) + '\n');
 console.log(`[content-manifest] ${ids.size} pageIds`);
