@@ -1,4 +1,4 @@
-import { handbookArticles, handbookTopics, handbookCategory, handbookEditorial, handbookPath } from '@/content/handbook';
+import { handbookArticles, handbookTopics, handbookCategory, handbookEditorial, handbookPath, detachedHandbookTopics } from '@/content/handbook';
 import { caseById, publicCases } from '@/lib/gate';
 import { CASE_DETAILS } from '@/content/case-details';
 import { areaCasePath, publicAreaCases } from '@/content/area-records';
@@ -42,7 +42,11 @@ export function handbookFeedItems(): FeedItem[] {
       + `<p><a href="tel:${MAIN_PHONE.replaceAll('-', '')}">전화 상담 ${MAIN_PHONE}</a> · <a href="${abs('/contact/#inquiry')}">상담 방법 보기</a></p></article>`;
     return html;
     }).join('');
-    return { path, title: group.title, html: `<article><h1>${xml(group.title)}</h1>${p(group.answer)}${bodies}</article>`, published: group.publishedAt, updated: contentLastmod(record).toISOString() };
+    const detached = detachedHandbookTopics(group.slug);
+    const links = detached.length
+      ? heading('상황별 개별 안내') + `<ul>${detached.map(a => `<li><a href="${xml(abs(handbookPath(a.slug)))}">${xml(a.title)}</a></li>`).join('')}</ul>`
+      : '';
+    return { path, title: group.title, html: `<article><h1>${xml(group.title)}</h1>${p(group.answer)}${bodies}${links}</article>`, published: group.publishedAt, updated: contentLastmod(record).toISOString() };
   });
 }
 

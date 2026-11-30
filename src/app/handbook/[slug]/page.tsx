@@ -5,7 +5,7 @@ import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
 import { JsonLd, pageMeta } from '@/lib/seo';
 import { abs, MAIN_PHONE } from '@/lib/site';
-import { handbookArticle, handbookArticles, handbookTopics, handbookCategory, handbookPath, handbookEditorial } from '@/content/handbook';
+import { handbookArticle, handbookArticles, handbookTopics, handbookCategory, handbookPath, handbookEditorial, detachedHandbookTopics, originalHandbookGroup } from '@/content/handbook';
 import { caseById } from '@/lib/gate';
 import { ALL_GUIDES, handbookSlugByGuide } from '@/content/guides';
 import { isPublicPath } from '@/lib/registry';
@@ -24,6 +24,8 @@ export default async function HandbookArticle({ params }: { params: Promise<{ sl
   const { slug } = await params;
   const a = handbookArticles.find(a => a.slug === slug); if (!a) notFound();
   const c = handbookCategory(a.category), topics = handbookTopics(slug);
+  const detached = detachedHandbookTopics(slug);
+  const original = originalHandbookGroup(slug);
   const symptomGuides = ALL_GUIDES.filter(g => isPublicPath(g.path));
   const related = [...new Map(topics.flatMap(t => t.relatedSlugs).map(handbookArticle).filter(x => !!x)
     .filter(x => handbookPath(x.slug).split('#')[0] !== handbookPath(slug)).map(x => [handbookPath(x.slug), x])).values()];
@@ -36,13 +38,14 @@ export default async function HandbookArticle({ params }: { params: Promise<{ sl
     <p className="handbook-eyebrow">{c.title}</p><h1>{a.title}</h1>
     <p className="handbook-lead">{a.answer}</p>
     <p className="handbook-date">제이앤디시스템 · 안내 갱신 <time dateTime={a.updatedAt}>{a.updatedAt}</time></p>
-    <nav className="handbook-topics" aria-label="필요한 상황으로 이동">{topics.map(t => <a key={t.slug} href={`#${t.slug}`}>{t.title}</a>)}{evidence.length > 0 && <a href="#field-records">사진과 실제 작업 기록</a>}</nav>
+    <nav className="handbook-topics" aria-label="필요한 상황으로 이동">{topics.map(t => <a key={t.slug} href={`#${t.slug}`}>{t.title}</a>)}{evidence.length > 0 && <a href="#field-records">사진과 실제 작업 기록</a>}{detached.length > 0 && <a href="#related-situations">상황별 개별 안내</a>}</nav>
+    {original && <p><Link href={handbookPath(original.slug)}>{original.title} 전체 보기</Link></p>}
     <aside className="handbook-note"><h2>이 안내의 적용 범위</h2><p>{c.introduction}</p></aside>
     {topics.map(t => {
       const detail = handbookEditorial(t.slug);
       const guides = symptomGuides.filter(g => handbookSlugByGuide[g.id] === t.slug);
       return <section id={t.slug} key={t.slug} className="handbook-topic">
-        <h2>{t.title}</h2><p>{t.answer}</p><p>{detail.explanation}</p>
+        <h2>{t.title}</h2>{t.answer !== a.answer && <p>{t.answer}</p>}<p>{detail.explanation}</p>
         <h3>확인할 항목</h3><ol className="handbook-checks">{t.checks.map(x => <li key={x}>{x}</li>)}</ol>
         <table className="handbook-comparison"><caption>{t.title} — 상황별 다음 행동</caption><thead><tr><th scope="col">관찰한 상황</th><th scope="col">다음 행동</th></tr></thead><tbody>{detail.comparisons.map(row => <tr key={row.situation}><th scope="row">{row.situation}</th><td>{row.nextStep}</td></tr>)}</tbody></table>
         <h3>판단과 전달할 자료</h3><p>{t.decision}</p><ul className="handbook-checks">{t.handoff.map(x => <li key={x}>{x}</li>)}</ul>
@@ -51,6 +54,12 @@ export default async function HandbookArticle({ params }: { params: Promise<{ sl
         <details className="handbook-example"><summary>이 상황의 접수 메모와 상담 질문</summary><h3>메모 작성 예시</h3><p>{t.example}</p><h3>상담할 때 확인할 질문</h3><p>{detail.question}</p></details>
       </section>;
     })}
+    {detached.length > 0 && <section id="related-situations">
+      <h2>상황별 개별 안내</h2>
+      <div className="handbook-grid">{detached.map(t => <Link className="handbook-card" id={t.slug} key={t.slug} href={handbookPath(t.slug)}>
+        <h3>{t.title}</h3><span>확인 항목 보기 →</span>
+      </Link>)}</div>
+    </section>}
     {evidence.length > 0 && <section id="field-records"><h2>사진과 실제 작업 기록</h2><p>아래 기록은 표시된 현장에서 수행한 작업입니다. 비슷한 증상이라도 내 현장의 원인과 교체 범위는 점검 후 달라질 수 있습니다.</p><div className="handbook-evidence">{evidence.map(record => <article key={record.id} id={`record-${record.id}`}>
       <Link href={`/cases/${record.id}/`}><img src={record.img} alt={`${record.place} — ${record.title}`} width={800} height={600} loading="lazy" /><h3>{record.place} · {record.title}</h3></Link><dl><dt>현장 요청·증상</dt><dd>{record.sym}</dd><dt>기록된 작업 결과</dt><dd>{record.res}</dd></dl><Link href={`/cases/${record.id}/`}>원본 시공 기록 보기 →</Link>
     </article>)}</div></section>}

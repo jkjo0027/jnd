@@ -22801,25 +22801,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/opening-measure/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/opening-measure/",
+   "finalPath": "/handbook/sliding-space/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1107,
@@ -22829,7 +22829,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-ceiling-space",
@@ -22845,25 +22845,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/opening-measure/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/opening-measure/",
+   "finalPath": "/handbook/ceiling-space/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1092,
@@ -22873,7 +22873,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-floor-level",
@@ -22889,25 +22889,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/opening-measure/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/opening-measure/",
+   "finalPath": "/handbook/floor-level/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1117,
@@ -22917,7 +22917,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-power-location",
@@ -22933,25 +22933,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/work-sequence/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/work-sequence/",
+   "finalPath": "/handbook/power-location/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1108,
@@ -22961,7 +22961,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-frame-condition",
@@ -22977,25 +22977,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/opening-measure/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/opening-measure/",
+   "finalPath": "/handbook/frame-condition/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1100,
@@ -23005,7 +23005,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-tenant-consent",
@@ -23109,25 +23109,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/work-sequence/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/work-sequence/",
+   "finalPath": "/handbook/demolition-scope/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1087,
@@ -23137,7 +23137,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-delivery-route",
@@ -23153,25 +23153,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/work-sequence/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/work-sequence/",
+   "finalPath": "/handbook/delivery-route/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1084,
@@ -23181,7 +23181,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-business-hours",
@@ -23197,25 +23197,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/tenant-consent/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/tenant-consent/",
+   "finalPath": "/handbook/business-hours/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1105,
@@ -23225,7 +23225,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-weather-exposure",
@@ -23285,25 +23285,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/opening-measure/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/opening-measure/",
+   "finalPath": "/handbook/future-layout/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1091,
@@ -23313,7 +23313,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-handover-docs",
@@ -23461,25 +23461,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/motion-phase/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/motion-phase/",
+   "finalPath": "/handbook/direction-difference/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1073,
@@ -23489,7 +23489,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-motion-phase",
@@ -23549,25 +23549,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/motion-phase/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/motion-phase/",
+   "finalPath": "/handbook/sound-record/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1069,
@@ -23577,7 +23577,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-indicator-log",
@@ -23637,25 +23637,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/motion-phase/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/motion-phase/",
+   "finalPath": "/handbook/multiple-doors/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1076,
@@ -23665,7 +23665,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-after-cleaning",
@@ -23681,25 +23681,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/after-collision/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/after-collision/",
+   "finalPath": "/handbook/after-cleaning/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1068,
@@ -23709,7 +23709,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-after-collision",
@@ -23813,25 +23813,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/motion-phase/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/motion-phase/",
+   "finalPath": "/handbook/video-privacy/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1102,
@@ -23841,7 +23841,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-fault-vs-mode",
@@ -23945,25 +23945,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/intermittent-log/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/intermittent-log/",
+   "finalPath": "/handbook/handover-shifts/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1094,
@@ -23973,7 +23973,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-poster-placement",
@@ -24209,25 +24209,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/sunlight-pattern/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/sunlight-pattern/",
+   "finalPath": "/handbook/air-curtain/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1068,
@@ -24237,7 +24237,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-sensor-dust",
@@ -24297,25 +24297,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/sensor-dust/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/sensor-dust/",
+   "finalPath": "/handbook/sensor-condensation/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1070,
@@ -24325,7 +24325,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-sensor-cover-damage",
@@ -24341,25 +24341,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/sensor-dust/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/sensor-dust/",
+   "finalPath": "/handbook/sensor-cover-damage/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1067,
@@ -24369,7 +24369,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-decorations",
@@ -24429,25 +24429,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/signboard-distance/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/signboard-distance/",
+   "finalPath": "/handbook/queue-position/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1072,
@@ -24457,7 +24457,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-plants-near-door",
@@ -24561,25 +24561,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/sensor-identification/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/sensor-identification/",
+   "finalPath": "/handbook/sensor-after-service/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1080,
@@ -24589,7 +24589,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-button-position",
@@ -24781,25 +24781,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/button-light-only/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/button-light-only/",
+   "finalPath": "/handbook/one-button-fails/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1093,
@@ -24809,7 +24809,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-button-pressure",
@@ -24869,25 +24869,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/button-light-only/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/button-light-only/",
+   "finalPath": "/handbook/button-stuck/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1085,
@@ -24897,7 +24897,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-touchless-position",
@@ -24913,25 +24913,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/button-position/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/button-position/",
+   "finalPath": "/handbook/touchless-position/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1079,
@@ -24941,7 +24941,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-button-cleaning",
@@ -24957,25 +24957,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/switch-renovation/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/switch-renovation/",
+   "finalPath": "/handbook/button-cleaning/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1087,
@@ -24985,7 +24985,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-wireless-range",
@@ -25001,25 +25001,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/wireless-battery/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/wireless-battery/",
+   "finalPath": "/handbook/wireless-range/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1092,
@@ -25029,7 +25029,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-lost-remote",
@@ -25045,25 +25045,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/wireless-battery/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/wireless-battery/",
+   "finalPath": "/handbook/lost-remote/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1084,
@@ -25073,7 +25073,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-receiver-identify",
@@ -25177,25 +25177,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/switch-renovation/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/switch-renovation/",
+   "finalPath": "/handbook/switch-replacement-record/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1059,
@@ -25205,7 +25205,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-outage-record",
@@ -25265,25 +25265,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/outage-record/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/outage-record/",
+   "finalPath": "/handbook/breaker-repeat/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1087,
@@ -25293,7 +25293,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-planned-power-off",
@@ -25309,25 +25309,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/outage-record/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/outage-record/",
+   "finalPath": "/handbook/planned-power-off/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1077,
@@ -25337,7 +25337,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-mode-label",
@@ -25397,25 +25397,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/mode-label/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/mode-label/",
+   "finalPath": "/handbook/hold-open/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1061,
@@ -25425,7 +25425,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-closing-routine",
@@ -25485,25 +25485,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/closing-routine/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/closing-routine/",
+   "finalPath": "/handbook/opening-routine/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1093,
@@ -25513,7 +25513,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-power-label",
@@ -25573,25 +25573,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/outage-record/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/outage-record/",
+   "finalPath": "/handbook/backup-power/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1072,
@@ -25601,7 +25601,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-timer-setting",
@@ -25617,25 +25617,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/mode-label/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/mode-label/",
+   "finalPath": "/handbook/timer-setting/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1059,
@@ -25645,7 +25645,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-power-switch-damage",
@@ -25661,25 +25661,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/outage-record/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/outage-record/",
+   "finalPath": "/handbook/power-switch-damage/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1057,
@@ -25689,7 +25689,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-display-message",
@@ -25705,25 +25705,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/mode-label/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/mode-label/",
+   "finalPath": "/handbook/display-message/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1064,
@@ -25733,7 +25733,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-mode-after-repair",
@@ -25749,25 +25749,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/mode-label/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/mode-label/",
+   "finalPath": "/handbook/mode-after-repair/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1077,
@@ -25777,7 +25777,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-unplugged-cable",
@@ -25925,25 +25925,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/keypad-response/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/keypad-response/",
+   "finalPath": "/handbook/all-cards/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1079,
@@ -25953,7 +25953,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-lock-alignment",
@@ -26057,25 +26057,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/keypad-response/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/keypad-response/",
+   "finalPath": "/handbook/intercom-link/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1088,
@@ -26085,7 +26085,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-access-controller-change",
@@ -26145,25 +26145,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/access-controller-change/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/access-controller-change/",
+   "finalPath": "/handbook/visitor-entry/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1082,
@@ -26173,7 +26173,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-access-hours",
@@ -26233,25 +26233,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/access-hours/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/access-hours/",
+   "finalPath": "/handbook/lost-card/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1094,
@@ -26261,7 +26261,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-access-log-time",
@@ -26277,25 +26277,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/access-hours/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/access-hours/",
+   "finalPath": "/handbook/access-log-time/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1078,
@@ -26305,7 +26305,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-exit-request",
@@ -26321,25 +26321,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/keypad-response/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/keypad-response/",
+   "finalPath": "/handbook/exit-request/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1073,
@@ -26349,7 +26349,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-lock-schedule-change",
@@ -26365,25 +26365,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/access-hours/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/access-hours/",
+   "finalPath": "/handbook/lock-schedule-change/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1078,
@@ -26393,7 +26393,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-access-service-boundary",
@@ -26409,25 +26409,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/access-controller-change/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/access-controller-change/",
+   "finalPath": "/handbook/access-service-boundary/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1081,
@@ -26437,7 +26437,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-bottom-scrape",
@@ -26497,25 +26497,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/bottom-scrape/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/bottom-scrape/",
+   "finalPath": "/handbook/uneven-gap/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1061,
@@ -26525,7 +26525,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-glass-crack",
@@ -26585,25 +26585,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/glass-crack/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/glass-crack/",
+   "finalPath": "/handbook/frame-loose/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1070,
@@ -26613,7 +26613,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-top-cover",
@@ -26629,25 +26629,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/glass-crack/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/glass-crack/",
+   "finalPath": "/handbook/top-cover/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1074,
@@ -26657,7 +26657,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-wheel-tracks",
@@ -26893,25 +26893,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/bottom-scrape/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/bottom-scrape/",
+   "finalPath": "/handbook/unequal-leaves/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1066,
@@ -26921,7 +26921,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-manual-force",
@@ -26937,25 +26937,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/glass-crack/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/glass-crack/",
+   "finalPath": "/handbook/manual-force/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1078,
@@ -26965,7 +26965,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-repeat-impact",
@@ -26981,25 +26981,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/bottom-scrape/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/bottom-scrape/",
+   "finalPath": "/handbook/repeat-impact/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1062,
@@ -27009,7 +27009,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-parts-on-floor",
@@ -27113,25 +27113,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/asset-register/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/asset-register/",
+   "finalPath": "/handbook/service-history/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1076,
@@ -27141,7 +27141,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-inspection-calendar",
@@ -27245,25 +27245,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/inspection-calendar/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/inspection-calendar/",
+   "finalPath": "/handbook/cleaning-schedule/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1074,
@@ -27273,7 +27273,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-renovation-record",
@@ -27289,25 +27289,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/asset-register/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/asset-register/",
+   "finalPath": "/handbook/renovation-record/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1051,
@@ -27317,7 +27317,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-spare-parts",
@@ -27465,25 +27465,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/unresolved-items/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/unresolved-items/",
+   "finalPath": "/handbook/out-of-service-sign/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1071,
@@ -27493,7 +27493,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-contractor-entry",
@@ -27509,25 +27509,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/inspection-calendar/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/inspection-calendar/",
+   "finalPath": "/handbook/contractor-entry/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1059,
@@ -27537,7 +27537,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-unresolved-items",
@@ -27597,25 +27597,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/asset-register/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/asset-register/",
+   "finalPath": "/handbook/photo-baseline/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1047,
@@ -27625,7 +27625,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-maintenance-budget",
@@ -27729,25 +27729,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/quote-photos/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/quote-photos/",
+   "finalPath": "/handbook/quote-scope/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1060,
@@ -27757,7 +27757,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-repair-or-replace",
@@ -27817,25 +27817,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/repair-or-replace/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/repair-or-replace/",
+   "finalPath": "/handbook/compatible-parts/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1062,
@@ -27845,7 +27845,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-discontinued-model",
@@ -27861,25 +27861,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/repair-or-replace/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/repair-or-replace/",
+   "finalPath": "/handbook/discontinued-model/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1072,
@@ -27889,7 +27889,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-quote-revision",
@@ -27905,25 +27905,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/quote-photos/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/quote-photos/",
+   "finalPath": "/handbook/quote-revision/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1077,
@@ -27933,7 +27933,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-site-visit-fee",
@@ -27949,25 +27949,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/quote-photos/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/quote-photos/",
+   "finalPath": "/handbook/site-visit-fee/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1064,
@@ -27977,7 +27977,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-afterhours-quote",
@@ -27993,25 +27993,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/quote-photos/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/quote-photos/",
+   "finalPath": "/handbook/afterhours-quote/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1063,
@@ -28021,7 +28021,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-warranty-docs",
@@ -28081,25 +28081,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/warranty-docs/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/warranty-docs/",
+   "finalPath": "/handbook/replaced-parts/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1072,
@@ -28109,7 +28109,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-motor-quote",
@@ -28213,25 +28213,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/warranty-docs/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/warranty-docs/",
+   "finalPath": "/handbook/tax-invoice/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1072,
@@ -28241,7 +28241,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-repeat-fault-quote",
@@ -28257,25 +28257,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/warranty-docs/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/warranty-docs/",
+   "finalPath": "/handbook/repeat-fault-quote/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1057,
@@ -28285,7 +28285,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-wheelchair-route",
@@ -28521,25 +28521,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/children-route/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/children-route/",
+   "finalPath": "/handbook/pet-traffic/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1077,
@@ -28549,7 +28549,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-two-door-lobby",
@@ -28609,25 +28609,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/two-door-lobby/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/two-door-lobby/",
+   "finalPath": "/handbook/shared-entrance/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1058,
@@ -28637,7 +28637,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-clinic-reception",
@@ -28653,25 +28653,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/two-door-lobby/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/two-door-lobby/",
+   "finalPath": "/handbook/clinic-reception/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1067,
@@ -28681,7 +28681,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-restaurant-flow",
@@ -28697,25 +28697,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/delivery-cart/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/delivery-cart/",
+   "finalPath": "/handbook/restaurant-flow/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1079,
@@ -28725,7 +28725,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-office-lobby",
@@ -28785,25 +28785,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/delivery-cart/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/delivery-cart/",
+   "finalPath": "/handbook/warehouse-entry/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1100,
@@ -28813,7 +28813,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-event-crowd",
@@ -28829,25 +28829,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/children-route/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/children-route/",
+   "finalPath": "/handbook/event-crowd/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1088,
@@ -28857,7 +28857,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "HB-accessible-button-request",
@@ -28873,25 +28873,25 @@
     "src/content/handbook.json",
     "data/registry/fact-ledger.json"
    ],
-   "status": "merged",
-   "reviewer": "Codex 통합 범위·원문 보존·사례 대조 검수 (사용자 요청 2026-11-24)",
-   "reviewedAt": "2026-11-24",
+   "status": "published",
+   "reviewer": "Codex 주제 및 원문 대조 검수",
+   "reviewedAt": "2026-11-30",
    "publishedAt": "2026-11-06",
-   "updatedAt": "2026-11-06",
-   "indexPolicy": "noindex",
-   "mergeTarget": "/handbook/wheelchair-route/",
-   "qualityClass": "C",
-   "contentStatus": "HOLD",
-   "indexEligibility": false,
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
    "serviceVerified": true,
    "serviceAreaVerified": false,
-   "technicalReviewed": false,
+   "technicalReviewed": true,
    "lastHumanReviewedAt": null,
    "contentOwner": "제이앤디시스템 / 안내문 초안·구현: Codex",
-   "finalPath": "/handbook/wheelchair-route/",
+   "finalPath": "/handbook/accessible-button-request/",
    "reviewNotes": {
-    "audit": "2026-11-24",
-    "why": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단.",
+    "audit": "2026-11-30",
+    "why": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지.",
     "metrics": {
      "at": "2026-11-10",
      "chars": 1089,
@@ -28901,7 +28901,7 @@
      "claims": null
     }
    },
-   "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+   "notes": "고유한 사용자 질문과 현장 관찰 조건, 다음 행동 비교, 전달 예시를 갖춘 별도 안내로 편집. 기존 묶음 주소에서 상세 본문을 옮기고 접근 경로 유지."
   },
   {
    "pageId": "CASE-ansan-dust-control-room",

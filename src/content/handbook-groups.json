@@ -4,36 +4,123 @@
     "title": "자동문 설치 공간 확인: 개구부·이동 폭·천장·문틀",
     "summary": "사진으로 보낼 참고 치수와 제작 전 실측 치수를 구분하고, 문짝 이동 공간·높이·바닥·기존 문틀을 한 번에 정리하는 안내입니다. 향후 가구 배치까지 반영해 설치 검토에서 빠지는 조건을 줄입니다.",
     "topics": [
-      "opening-measure",
+      "opening-measure"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "sliding-space",
       "ceiling-space",
       "floor-level",
       "frame-condition",
       "future-layout"
+    ]
+  },
+  {
+    "slug": "sliding-space",
+    "title": "자동문이 옆으로 이동할 공간이 부족할 때",
+    "summary": "통로 폭과 문짝이 열릴 때 머무를 공간은 서로 다른 조건입니다. 벽, 가구, 소화기함 등이 이동 영역에 겹치는지 평면 사진으로 설명하세요.",
+    "topics": [
+      "sliding-space"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "ceiling-space",
+    "title": "낮은 천장에 자동문을 설치하기 전 확인",
+    "summary": "천장이 낮으면 상부 기계함의 설치 위치와 향후 점검 공간을 함께 봐야 합니다. 보이는 천장 마감이 장비를 지지할 수 있다고 가정하지 마세요.",
+    "topics": [
+      "ceiling-space"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "floor-level",
+    "title": "바닥 높이가 다른 출입구의 자동문 설치 상담",
+    "summary": "실내외 높이 차이는 문 하부 여유와 보행 동선에 영향을 줍니다. 현재 바닥뿐 아니라 예정된 타일·매트·경사판까지 알려야 재시공 위험을 줄일 수 있습니다.",
+    "topics": [
+      "floor-level"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "frame-condition",
+    "title": "자동문 설치 때 기존 문틀을 재사용할 수 있을까?",
+    "summary": "기존 문틀을 남길 수 있는지는 외관보다 고정 상태와 새 장비와의 조합이 중요합니다. 틀어짐·부식·이전 보수 흔적을 숨기지 않고 전달하세요.",
+    "topics": [
+      "frame-condition"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "future-layout",
+    "title": "가구 배치가 바뀔 예정인 매장의 자동문 계획",
+    "summary": "지금 비어 있는 문 앞 공간이 나중에 진열대나 대기줄로 채워지면 감지와 통행 조건이 달라집니다. 최종 배치도를 기준으로 상담하세요.",
+    "topics": [
+      "future-layout"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "work-sequence",
     "title": "자동문 설치 공정과 견적 범위: 전원·철거·반입",
     "summary": "인테리어 담당자와 자동문 담당자가 맡을 일을 구분합니다. 전원 위치, 기존 문 철거와 복구, 장비 반입을 공사 순서에 맞춰 확인해 견적에 빠진 작업을 찾습니다.",
     "topics": [
-      "work-sequence",
+      "work-sequence"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "power-location",
       "demolition-scope",
       "delivery-route"
+    ]
+  },
+  {
+    "slug": "power-location",
+    "title": "자동문 설치 견적에 전원 위치를 알려야 하는 이유",
+    "summary": "가까운 콘센트가 있다는 사실만으로 전원 준비가 끝난 것은 아닙니다. 공급 위치와 배선 경로, 전기 작업 담당을 먼저 정리해야 합니다.",
+    "topics": [
+      "power-location"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "demolition-scope",
+    "title": "자동문 설치 견적에 기존 문 철거와 바닥 복구가 포함될까?",
+    "summary": "자동문 가격에는 철거·폐기·주변 마감 복구가 모두 포함되어 있지 않을 수 있습니다. 기존 문과 부속품을 어디까지 제거하는지 항목별로 확인하세요.",
+    "topics": [
+      "demolition-scope"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "delivery-route",
+    "title": "자동문 유리와 장비 반입 경로 준비",
+    "summary": "출입구 제작 치수와 별개로 자재를 현장까지 옮길 경로가 필요합니다. 엘리베이터나 계단의 크기와 사용 시간 제한을 사전에 전달하세요.",
+    "topics": [
+      "delivery-route"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "tenant-consent",
     "title": "영업 중 자동문 공사: 임대인 협의와 작업 시간",
     "summary": "임차 매장의 공사 동의와 영업 중 통행 계획을 함께 준비합니다. 공사 승인 담당자, 이용 가능한 작업 시간, 고객 안내를 정리한 뒤 시공 일정을 협의하세요.",
     "topics": [
-      "tenant-consent",
+      "tenant-consent"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
+      "business-hours"
+    ]
+  },
+  {
+    "slug": "business-hours",
+    "title": "영업 중 자동문 교체 일정을 잡는 방법",
+    "summary": "교체 작업 중에는 출입구를 평소처럼 사용할 수 없는 시간이 생깁니다. 예상 작업 시간만 묻기보다 대체 출입과 고객 안내 계획을 함께 세우세요.",
+    "topics": [
       "business-hours"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "weather-exposure",
@@ -61,33 +148,93 @@
       "intermittent-log",
       "first-event",
       "time-pattern",
-      "recovery-log",
+      "recovery-log"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
+      "handover-shifts"
+    ]
+  },
+  {
+    "slug": "handover-shifts",
+    "title": "교대 근무자가 자동문 고장을 인계하는 방법",
+    "summary": "다음 근무자가 내용을 모르면 이미 중지한 문을 다시 켤 수 있습니다. 증상 설명과 현재 운영 조치를 한 장의 인계 메모로 묶으세요.",
+    "topics": [
       "handover-shifts"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "motion-phase",
     "title": "자동문 고장 영상: 멈춤 구간·방향·소리 비교",
     "summary": "어느 방향과 구간에서 문제가 생기는지, 다른 문에도 같은 현상이 있는지를 구분합니다. 영상은 안전한 위치에서 확보하고 고객 얼굴과 출입 정보는 가린 뒤 전달하세요.",
     "topics": [
-      "motion-phase",
+      "motion-phase"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "sound-record",
       "direction-difference",
       "multiple-doors",
       "video-privacy"
+    ]
+  },
+  {
+    "slug": "sound-record",
+    "title": "자동문 이상 소리를 영상으로 전달하는 방법",
+    "summary": "소리만 녹음하면 문이 어느 동작 중인지 구분하기 어렵습니다. 안전한 거리에서 문 전체 동작과 소리를 한 번에 담으면 설명이 명확해집니다.",
+    "topics": [
+      "sound-record"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "direction-difference",
+    "title": "자동문 안쪽과 바깥쪽 반응이 다를 때",
+    "summary": "어느 방향의 요청에 반응하지 않는지 구분하면 입력 장치를 좁혀 볼 수 있습니다. 다만 한쪽이 정상이라고 안전 기능 전체가 정상인 것은 아닙니다.",
+    "topics": [
+      "direction-difference"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "multiple-doors",
+    "title": "여러 자동문 중 한 곳만 고장일 때 접수법",
+    "summary": "같은 건물의 자동문이 모두 같은 사양인 것은 아닙니다. 위치 이름을 정하고 고장 문과 정상 문을 혼동하지 않도록 구분하세요.",
+    "topics": [
+      "multiple-doors"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "video-privacy",
+    "title": "자동문 수리 영상에 고객 얼굴이 찍혔을 때",
+    "summary": "수리 상담에는 문과 장치의 동작이 중요하며 고객 얼굴이나 대화는 대개 필요하지 않습니다. 불필요한 개인정보를 빼고 전달하세요.",
+    "topics": [
+      "video-privacy"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "after-collision",
     "title": "충돌·청소 후 자동문 변화 기록",
     "summary": "카트 충돌이나 청소 직후 나타난 변화를 이전 상태와 비교합니다. 발생 순서는 진단 단서이며 원인을 확정하는 증거는 아니므로 충돌 흔적·사용 물품·시점을 나눠 전달합니다.",
     "topics": [
-      "after-collision",
+      "after-collision"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
+      "after-cleaning"
+    ]
+  },
+  {
+    "slug": "after-cleaning",
+    "title": "청소 후 자동문 상태가 달라졌을 때 기록",
+    "summary": "청소 직후 변화가 생겼다면 물기·매트 위치·운전 모드 변경 등 실제 작업 내용을 정리하세요. 청소가 원인이라고 단정하기보다 이전 상태와 비교합니다.",
+    "topics": [
       "after-cleaning"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "fault-vs-mode",
@@ -104,21 +251,52 @@
     "title": "자동문 감지센서·안전센서 구분과 수리 후 확인",
     "summary": "열림 감지와 통과 중 안전 감지의 역할을 구분하고, 수리 후 확인할 동작을 담당자와 합의합니다. 공개된 안전센서 교체 기록과 비교하되 현장별 원인은 점검으로 확인합니다.",
     "topics": [
-      "sensor-identification",
+      "sensor-identification"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
+      "sensor-after-service"
+    ]
+  },
+  {
+    "slug": "sensor-after-service",
+    "title": "자동문 센서 수리 후 어떤 동작을 확인해야 할까?",
+    "summary": "수리 뒤에는 무엇을 교체하거나 조정했는지와 운영자가 지켜야 할 배치 조건을 안내받으세요. 단순히 문이 한 번 열렸다는 확인으로 끝내지 않습니다.",
+    "topics": [
       "sensor-after-service"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "sensor-dust",
     "title": "자동문 센서 외관 이상: 먼지·결로·커버 손상",
     "summary": "센서 외부에 보이는 오염과 물방울, 커버 손상을 구분해 기록합니다. 내부를 열거나 감지 범위를 임의로 바꾸지 않고, 상태와 발생 시점을 점검 담당자에게 전달합니다.",
     "topics": [
-      "sensor-dust",
+      "sensor-dust"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "sensor-condensation",
       "sensor-cover-damage"
+    ]
+  },
+  {
+    "slug": "sensor-condensation",
+    "title": "자동문 센서에 맺힌 물방울, 겉면과 안쪽을 구분하는 법",
+    "summary": "표면 물기와 렌즈 내부의 결로처럼 보이는 현상은 구분해서 알려야 합니다. 물이 보인다는 이유로 커버를 열어 말리거나 가열하지 마세요.",
+    "topics": [
+      "sensor-condensation"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "sensor-cover-damage",
+    "title": "자동문 센서 커버가 깨졌을 때",
+    "summary": "센서 커버 손상은 단순 외관 문제로만 볼 수 없습니다. 균열 위치와 떨어진 조각, 충격 이력을 기록하고 정상 감지 여부를 임의 시험하지 마세요.",
+    "topics": [
+      "sensor-cover-damage"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "signboard-distance",
@@ -128,10 +306,21 @@
       "signboard-distance",
       "poster-placement",
       "decorations",
-      "plants-near-door",
+      "plants-near-door"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
+      "queue-position"
+    ]
+  },
+  {
+    "slug": "queue-position",
+    "title": "대기줄이 자동문 앞에 생기는 매장 운영",
+    "summary": "대기 고객이 문 앞에 계속 머물면 닫힘 지연과 통행 혼잡을 구분해야 합니다. 문 앞을 대기 장소로 사용하지 않도록 동선을 먼저 조정하세요.",
+    "topics": [
       "queue-position"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "sunlight-pattern",
@@ -140,10 +329,21 @@
     "topics": [
       "sunlight-pattern",
       "lighting-change",
-      "air-curtain",
       "mat-change"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
+      "air-curtain"
+    ]
+  },
+  {
+    "slug": "air-curtain",
+    "title": "에어커튼 설치와 자동문 감지 환경 상담",
+    "summary": "에어커튼은 출입구 상부 공간을 함께 사용하므로 장비 간 위치와 점검 접근성을 검토해야 합니다. 설치 후 증상이 생겼다면 운전 조건을 기록하세요.",
+    "topics": [
+      "air-curtain"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "button-light-only",
@@ -151,11 +351,31 @@
     "summary": "버튼의 불빛과 문 동작을 별개로 기록하고, 한 버튼만 고장인지 전체 입력이 안 되는지 구분합니다. 세게 누르거나 눌린 채 걸리는 경우도 함께 정리해 교체 범위를 상담합니다.",
     "topics": [
       "button-light-only",
+      "button-pressure"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "one-button-fails",
-      "button-pressure",
+      "button-stuck"
+    ]
+  },
+  {
+    "slug": "one-button-fails",
+    "title": "여러 자동문 버튼 중 하나만 반응하지 않을 때",
+    "summary": "어떤 버튼이 문제인지 위치를 특정하면 방문 때 혼동을 줄일 수 있습니다. 동일한 디자인이라도 무선·유선 방식과 등록 조건이 다를 수 있습니다.",
+    "topics": [
+      "one-button-fails"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "button-stuck",
+    "title": "자동문 버튼이 눌린 채 돌아오지 않을 때",
+    "summary": "버튼이 복귀하지 않으면 입력이 유지되는지 여부를 포함해 점검이 필요합니다. 문이 열린 상태라고 해서 운전 모드만 바꾸어 해결하려 하지 마세요.",
+    "topics": [
       "button-stuck"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "wireless-battery",
@@ -163,11 +383,31 @@
     "summary": "배터리 규격과 송수신 장치 모델을 먼저 기록하고, 위치에 따른 반응 차이를 구분합니다. 분실 리모컨은 관리 담당자에게 알리며 임의 등록·초기화·교차 연결은 하지 않습니다.",
     "topics": [
       "wireless-battery",
+      "receiver-identify"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "wireless-range",
-      "receiver-identify",
+      "lost-remote"
+    ]
+  },
+  {
+    "slug": "wireless-range",
+    "title": "자동문 무선 스위치가 특정 위치에서만 반응할 때",
+    "summary": "일부 위치에서만 반응이 달라지는 현상은 주변 배치와 장치 상태를 함께 기록해야 합니다. 송신 거리를 숫자로 추측해 부품을 먼저 구매하지 마세요.",
+    "topics": [
+      "wireless-range"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "lost-remote",
+    "title": "자동문 리모컨을 분실했을 때 준비할 정보",
+    "summary": "분실 리모컨은 단순 재구매 문제와 출입 권한 관리 문제를 함께 고려해야 합니다. 누가 관리하는 장치인지 먼저 확인하세요.",
+    "topics": [
       "lost-remote"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "button-position",
@@ -175,21 +415,52 @@
     "summary": "버튼을 누르는 위치와 이용자 동선을 함께 살펴보고, 안팎 안내 문구와 비접촉 입력 위치를 정리합니다. 위치 변경 가능 여부는 벽체·배선과 장치 모델을 확인한 뒤 결정합니다.",
     "topics": [
       "button-position",
-      "button-labels",
+      "button-labels"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
+      "touchless-position"
+    ]
+  },
+  {
+    "slug": "touchless-position",
+    "title": "자동문 비접촉 스위치, 어느 위치에서 사용할까?",
+    "summary": "손을 대지 않는 방식이라도 설치 위치와 사용 안내가 맞아야 고객이 이해할 수 있습니다. 지나가는 사람의 동선과 실제 입력하려는 위치를 구분하세요.",
+    "topics": [
       "touchless-position"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "switch-renovation",
     "title": "자동문 스위치 관리: 청소·공사·교체 기록",
     "summary": "청소나 벽체 공사에서 장치를 보호할 항목과 교체 후 남길 정보를 연결합니다. 장치에 사용 가능한 세척 방법과 작업 전후 상태를 구분해 다음 담당자에게 인계하세요.",
     "topics": [
-      "switch-renovation",
+      "switch-renovation"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "button-cleaning",
       "switch-replacement-record"
+    ]
+  },
+  {
+    "slug": "button-cleaning",
+    "title": "자동문 버튼을 소독할 때 확인할 점",
+    "summary": "자주 만지는 버튼을 청소할 때는 액체가 틈으로 들어가지 않도록 제품 안내를 확인해야 합니다. 방수 표시를 확인하지 않은 장치에 직접 분사하지 마세요.",
+    "topics": [
+      "button-cleaning"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "switch-replacement-record",
+    "title": "자동문 스위치 교체 뒤 남길 기록",
+    "summary": "새 스위치의 모델과 교체한 위치를 기록하면 다음 고장 때 이전 부품과 혼동하지 않습니다. 외관이 같아도 내부 구성은 달라질 수 있습니다.",
+    "topics": [
+      "switch-replacement-record"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "outage-record",
@@ -197,26 +468,102 @@
     "summary": "정전 전후 기록과 반복 차단, 손상된 스위치 또는 빠진 선을 구분합니다. 전기 이상은 반복 재투입이나 내부 확인으로 시험하지 않고 현장 전기 담당자와 자동문 담당자에게 전달합니다.",
     "topics": [
       "outage-record",
+      "unplugged-cable"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "breaker-repeat",
       "planned-power-off",
       "backup-power",
-      "power-switch-damage",
-      "unplugged-cable"
+      "power-switch-damage"
+    ]
+  },
+  {
+    "slug": "breaker-repeat",
+    "title": "자동문 관련 차단기가 반복해서 내려갈 때",
+    "summary": "반복 차단은 계속 올려서 사용할 문제가 아닙니다. 문과 회로의 관계를 관리 담당자가 확인하도록 하고 발생 상황을 그대로 전달하세요.",
+    "topics": [
+      "breaker-repeat"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "planned-power-off",
+    "title": "건물 전기 공사 전에 자동문 담당에게 알릴 것",
+    "summary": "예정된 전원 차단은 출입 통제와 운영 일정에 영향을 줍니다. 공사 시간을 공유하고 차단·복구 때 누가 문 상태를 확인할지 정하세요.",
+    "topics": [
+      "planned-power-off"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "backup-power",
+    "title": "자동문 보조 전원 유무를 확인하는 방법",
+    "summary": "정전 때의 동작을 알려면 보조 전원 유무뿐 아니라 장비 구성과 설정을 확인해야 합니다. 외형만으로 배터리 장착 여부를 단정하지 마세요.",
+    "topics": [
+      "backup-power"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "power-switch-damage",
+    "title": "자동문 전원 스위치 외관이 손상됐을 때",
+    "summary": "스위치의 균열·그을림·헐거움은 외관 사진으로 기록하되 직접 눌러 상태를 확인하지 마세요. 접촉 가능한 부위의 안전 확보가 먼저입니다.",
+    "topics": [
+      "power-switch-damage"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "mode-label",
     "title": "자동문 운전 모드·열림 유지·예약 시간 인계",
     "summary": "선택기 표시, 열림 유지와 예약 동작을 구분하고 수리 후 현재 설정을 인계합니다. 화면 문구와 실제 동작을 함께 기록해 모드 설정 문제와 고장 점검의 범위를 나눕니다.",
     "topics": [
-      "mode-label",
+      "mode-label"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "hold-open",
       "timer-setting",
       "display-message",
       "mode-after-repair"
+    ]
+  },
+  {
+    "slug": "hold-open",
+    "title": "물류 반입 때 자동문 열림 유지 사용 상담",
+    "summary": "문이 열린 상태를 유지하는 기능은 해당 제품의 정상 운전 절차로 사용해야 합니다. 문틈에 물건을 끼우거나 센서를 가려 대신하지 마세요.",
+    "topics": [
+      "hold-open"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "timer-setting",
+    "title": "예약 시간에 자동문이 잠기는 경우 확인",
+    "summary": "정해진 시간에 반응이 달라지면 예약 운전이나 출입통제 일정이 있는지 관리 담당자에게 확인하세요. 고장 접수 전에 현재 일정 정보를 확보하면 좋습니다.",
+    "topics": [
+      "timer-setting"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "display-message",
+    "title": "자동문 제어 화면의 문구를 전달할 때",
+    "summary": "오류처럼 보이는 문구도 모델별 의미가 다릅니다. 번역하거나 추측해 요약하기보다 보이는 글자와 숫자를 그대로 기록하세요.",
+    "topics": [
+      "display-message"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "mode-after-repair",
+    "title": "수리 후 자동문 운전 모드 인수인계",
+    "summary": "수리 과정에서 점검용 모드가 사용됐는지, 인계 시 어떤 상태로 돌아왔는지 확인하세요. 평소 운영 모드를 담당자와 함께 기록해 두는 편이 좋습니다.",
+    "topics": [
+      "mode-after-repair"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "closing-routine",
@@ -224,10 +571,21 @@
     "summary": "개점 전과 폐점 후에 누가 어떤 외부 상태를 확인할지 정리합니다. 문이 닫힌 상태와 잠긴 상태를 혼동하지 않고, 식별되지 않은 전원 스위치는 임의로 조작하지 않습니다.",
     "topics": [
       "closing-routine",
-      "opening-routine",
       "power-label"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
+      "opening-routine"
+    ]
+  },
+  {
+    "slug": "opening-routine",
+    "title": "개점 전 자동문 사용자 점검 기록",
+    "summary": "개점 전에는 출입구 주변과 외부 표시를 확인하고 전날 인계된 이상 여부를 읽으세요. 운영자 점검은 전문 기능 검사를 대신하지 않습니다.",
+    "topics": [
+      "opening-routine"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "keypad-response",
@@ -235,12 +593,41 @@
     "summary": "특정 카드만 안 되는지 모든 이용자가 안 되는지부터 구분합니다. 번호키, 퇴실 버튼과 인터폰의 반응을 나눠 기록하며 비밀번호·카드 번호는 공개 상담 자료에 포함하지 않습니다.",
     "topics": [
       "keypad-response",
-      "card-one-user",
+      "card-one-user"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "all-cards",
       "exit-request",
       "intercom-link"
+    ]
+  },
+  {
+    "slug": "all-cards",
+    "title": "자동문 출입카드가 누구에게도 반응하지 않을 때",
+    "summary": "여러 사용자에게 같은 문제가 생기면 카드 개인 문제와 공통 장치·운영 설정을 구분해야 합니다. 영향을 받는 출입구 범위를 정리하세요.",
+    "topics": [
+      "all-cards"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "exit-request",
+    "title": "자동문 실내 퇴실 버튼이 반응하지 않을 때",
+    "summary": "밖에서 들어오는 기능과 안에서 나가는 기능은 별도 입력일 수 있습니다. 실내 퇴실이 막히면 현장 관리 담당자에게 즉시 알리고 대체 동선을 안내받으세요.",
+    "topics": [
+      "exit-request"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "intercom-link",
+    "title": "인터폰으로 자동문을 열 때 전달할 증상",
+    "summary": "호출·통화·열림 명령 가운데 어느 기능이 문제인지 구분하세요. 통화가 된다는 사실만으로 자동문 열림 연결까지 정상이라고 볼 수는 없습니다.",
+    "topics": [
+      "intercom-link"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "lock-alignment",
@@ -257,23 +644,72 @@
     "title": "자동문과 출입통제 연동: 장비 변경과 업무 범위",
     "summary": "방문객 호출·직원 출입의 요구를 정리하고 장비 변경 때 담당 업체별 작업을 구분합니다. 자동문 구동과 출입 권한 설정을 나눠 협의해 미확인 연동을 전제로 견적하지 않도록 합니다.",
     "topics": [
-      "access-controller-change",
+      "access-controller-change"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "visitor-entry",
       "access-service-boundary"
+    ]
+  },
+  {
+    "slug": "visitor-entry",
+    "title": "자동문에서 방문객 호출과 직원 카드 출입을 함께 쓰려면?",
+    "summary": "방문객과 직원의 입구 사용 방식이 다르면 안내와 권한 관리도 나누어야 합니다. 방문객이 잘못된 장치를 계속 누르지 않도록 동선을 설명하세요.",
+    "topics": [
+      "visitor-entry"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "access-service-boundary",
+    "title": "자동문 업체와 출입통제 업체의 작업 범위 정리",
+    "summary": "문 구동부와 인증 장치의 담당이 다르면 서로 점검 결과를 공유해야 합니다. 어느 부품까지 누가 확인했는지 명확하게 남기세요.",
+    "topics": [
+      "access-service-boundary"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "access-hours",
     "title": "자동문 출입 권한 관리와 변경 이력",
     "summary": "휴일 출입 시간, 카드 분실, 시각 차이와 임차인 변경을 관리 기록으로 남깁니다. 설정 변경은 권한 있는 담당자가 처리하고 공개 접수에는 민감 정보를 제외한 현상만 전달하세요.",
     "topics": [
-      "access-hours",
+      "access-hours"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "lost-card",
       "access-log-time",
       "lock-schedule-change"
+    ]
+  },
+  {
+    "slug": "lost-card",
+    "title": "자동문 출입카드 분실 시 관리자에게 알릴 내용",
+    "summary": "분실 카드는 해당 출입구의 권한 관리 절차로 처리해야 합니다. 단순 재발급뿐 아니라 기존 카드의 처리 여부를 관리자가 확인하도록 합니다.",
+    "topics": [
+      "lost-card"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "access-log-time",
+    "title": "출입 기록 시각과 실제 자동문 동작이 다를 때",
+    "summary": "출입 시스템 기록이 남았다고 실제 문이 열렸다는 의미인지는 장치 구성에 따라 다릅니다. 시각 차이와 어떤 기록인지부터 구분하세요.",
+    "topics": [
+      "access-log-time"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "lock-schedule-change",
+    "title": "임차인 변경 때 자동문 출입통제 인수인계",
+    "summary": "입주자가 바뀌면 장비 인계와 계정·카드·일정 권한 정리가 함께 필요합니다. 이전 관리자가 쓰던 정보를 그대로 공개 문서에 넘기지 마세요.",
+    "topics": [
+      "lock-schedule-change"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "bottom-scrape",
@@ -281,13 +717,42 @@
     "summary": "문짝이 움직이는 동안 생기는 흔적과 소리, 좌우 차이를 구분합니다. 외관만으로 레일·구동부의 원인을 단정하지 않고 이상이 나타나는 구간과 흔적을 점검 자료로 남깁니다.",
     "topics": [
       "bottom-scrape",
-      "uneven-gap",
       "wheel-tracks",
-      "door-vibration",
+      "door-vibration"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
+      "uneven-gap",
       "unequal-leaves",
       "repeat-impact"
+    ]
+  },
+  {
+    "slug": "uneven-gap",
+    "title": "자동문 좌우 틈이 달라 보일 때",
+    "summary": "닫힌 문 틈이 전과 다르면 문짝·프레임 상태나 정지 위치 등 여러 요인을 검토해야 합니다. 사진을 같은 방향에서 남겨 변화 여부를 비교하세요.",
+    "topics": [
+      "uneven-gap"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "unequal-leaves",
+    "title": "양쪽으로 열리는 자동문의 한쪽 움직임이 다를 때",
+    "summary": "양개형 문의 좌우 움직임 차이는 어느 방향·구간에서 생기는지 기록해야 합니다. 한쪽을 손으로 도와 움직이게 하지 마세요.",
+    "topics": [
+      "unequal-leaves"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "repeat-impact",
+    "title": "자동문이 끝 지점에서 쾅 닫힐 때 기록할 것",
+    "summary": "열림 끝과 닫힘 끝 중 어느 지점의 충격인지 구분하고 처음 발생한 시점을 적으세요. 충격 횟수를 세기 위해 계속 작동시키지 않습니다.",
+    "topics": [
+      "repeat-impact"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "glass-crack",
@@ -295,12 +760,41 @@
     "summary": "금이 간 유리, 흔들리는 프레임, 들뜬 커버와 떨어진 부품은 이용자 접근부터 통제합니다. 멈춘 문을 밀거나 부품을 끼워 맞추지 않고 손상 위치와 안전 확보 상태를 알려 주세요.",
     "topics": [
       "glass-crack",
+      "parts-on-floor"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "frame-loose",
       "top-cover",
-      "parts-on-floor",
+      "manual-force"
+    ]
+  },
+  {
+    "slug": "frame-loose",
+    "title": "자동문 프레임이 흔들리는 것처럼 보일 때",
+    "summary": "틀이 움직이는지 확인하려고 손으로 흔들지 마세요. 움직임을 이미 관찰한 상황과 주변 벽·바닥 상태를 기록해 전달합니다.",
+    "topics": [
+      "frame-loose"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "top-cover",
+    "title": "자동문 상부 커버가 들뜨거나 벌어졌을 때",
+    "summary": "상부 커버의 들뜸은 장비 내부 확인보다 낙하와 접근 위험 관리가 먼저입니다. 손을 뻗어 눌러 끼우거나 사다리로 임의 접근하지 마세요.",
+    "topics": [
+      "top-cover"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "manual-force",
+    "title": "멈춘 자동문을 손으로 밀어도 되는지",
+    "summary": "전동 상태와 수동 해제 절차는 제품마다 다릅니다. 일반 이용자가 힘을 주어 미는 방식으로 고장을 해결하면 문이나 구동부를 손상시킬 수 있습니다.",
+    "topics": [
       "manual-force"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "wind-pressure",
@@ -327,12 +821,41 @@
     "summary": "모델과 설명서, 부품별 수리 내역, 정상 사진과 인테리어 변경을 같은 장비 기록에 연결합니다. 담당자가 바뀌어도 이전 상태와 현재 상태를 비교할 수 있도록 보관 위치를 정하세요.",
     "topics": [
       "asset-register",
+      "manual-storage"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "service-history",
-      "manual-storage",
       "photo-baseline",
       "renovation-record"
+    ]
+  },
+  {
+    "slug": "service-history",
+    "title": "자동문 수리 이력을 부품별로 정리",
+    "summary": "수리 이력은 비용 영수증만 모으기보다 어떤 증상에 어떤 작업을 했는지 연결해야 도움이 됩니다. 교체 부품과 조정 작업을 나누어 기록하세요.",
+    "topics": [
+      "service-history"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "photo-baseline",
+    "title": "정상 상태의 자동문 사진을 남겨두는 이유",
+    "summary": "정상 전경 사진은 이후 가구·문틀·매트 위치 변화 비교에 유용합니다. 고객이 없는 때 장치 전체와 주변 배치를 기록해 두세요.",
+    "topics": [
+      "photo-baseline"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "renovation-record",
+    "title": "인테리어 변경을 자동문 관리기록에 남기기",
+    "summary": "바닥·조명·가구 변경은 자동문 주변 조건을 바꿀 수 있습니다. 장비를 손대지 않았더라도 변경 날짜와 위치를 관리기록에 남기세요.",
+    "topics": [
+      "renovation-record"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "inspection-calendar",
@@ -341,21 +864,52 @@
     "topics": [
       "inspection-calendar",
       "checklist-owner",
+      "seasonal-review"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "cleaning-schedule",
-      "seasonal-review",
+      "contractor-entry"
+    ]
+  },
+  {
+    "slug": "cleaning-schedule",
+    "title": "청소 담당자에게 자동문 주의점을 인계",
+    "summary": "청소 구역에 자동문 장치가 포함되면 물 사용과 이동 물건에 관한 주의점을 전달해야 합니다. 제품 설명서에 없는 세척 방법을 임의로 적용하지 마세요.",
+    "topics": [
+      "cleaning-schedule"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "contractor-entry",
+    "title": "자동문 점검 기사 방문 때 현장 준비",
+    "summary": "기사가 장비에 접근할 수 있도록 관리 권한과 작업 공간을 준비하면 점검 지연을 줄일 수 있습니다. 열쇠·승인·주차 조건을 미리 안내하세요.",
+    "topics": [
       "contractor-entry"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "unresolved-items",
     "title": "자동문 사용 중지와 미해결 점검 항목 관리",
     "summary": "점검을 받았다는 사실과 문제가 해결됐다는 판단을 구분합니다. 남은 항목의 담당자·다음 확인 일정을 정하고, 사용 중지 안내에는 이용자가 취할 행동을 명확히 적습니다.",
     "topics": [
-      "unresolved-items",
+      "unresolved-items"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
+      "out-of-service-sign"
+    ]
+  },
+  {
+    "slug": "out-of-service-sign",
+    "title": "자동문 사용 중지 안내문에 넣을 내용",
+    "summary": "사용 중지 안내는 고장 원인 설명보다 이용자가 어디로 이동해야 하는지 명확해야 합니다. 문 바로 앞에서 읽느라 위험 구역에 머물지 않도록 배치하세요.",
+    "topics": [
       "out-of-service-sign"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "maintenance-budget",
@@ -372,24 +926,82 @@
     "title": "자동문 수리 견적 준비와 작업 범위 비교",
     "summary": "접수 사진부터 방문 점검비, 작업 시간과 현장 변경 견적까지 한 흐름으로 확인합니다. 같은 총액보다 포함 작업과 제외 작업을 비교하고 추가 비용의 설명 시점을 합의하세요.",
     "topics": [
-      "quote-photos",
+      "quote-photos"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "quote-scope",
       "quote-revision",
       "site-visit-fee",
       "afterhours-quote"
+    ]
+  },
+  {
+    "slug": "quote-scope",
+    "title": "자동문 수리 견적서의 작업 범위 읽기",
+    "summary": "같은 총액처럼 보여도 교체 부품과 조정·시험·마감 범위가 다를 수 있습니다. 어떤 문제를 해결하는 견적인지 먼저 확인하세요.",
+    "topics": [
+      "quote-scope"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "quote-revision",
+    "title": "현장 방문 후 자동문 견적이 바뀔 때 확인",
+    "summary": "사진으로 확인하기 어려운 손상이나 추가 작업이 발견되면 견적이 바뀔 수 있습니다. 변경 이유와 항목을 기존 견적과 나누어 설명받으세요.",
+    "topics": [
+      "quote-revision"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "site-visit-fee",
+    "title": "자동문 점검만 받을 때 비용 항목 확인",
+    "summary": "점검 방문과 실제 부품 교체의 비용 구조는 다를 수 있습니다. 방문 전에 진단·출장·후속 수리 비용의 포함 관계를 물어보세요.",
+    "topics": [
+      "site-visit-fee"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "afterhours-quote",
+    "title": "영업 외 시간 자동문 작업 상담 준비",
+    "summary": "야간이나 휴일 작업은 현장 출입과 소음 제한, 담당자 대기 등 조건을 확인해야 합니다. 희망 시간을 먼저 말하고 가능 여부를 안내받으세요.",
+    "topics": [
+      "afterhours-quote"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "repair-or-replace",
     "title": "자동문 부분 수리·전체 교체와 부품 호환성",
     "summary": "부분 수리와 구동부·문 전체 교체 견적을 구분합니다. 단종 모델은 기존 장치 정보와 대체 부품의 적용 범위를 확인하고, 확인되지 않은 호환성이나 수명을 전제로 결정하지 않습니다.",
     "topics": [
-      "repair-or-replace",
+      "repair-or-replace"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "compatible-parts",
       "discontinued-model"
+    ]
+  },
+  {
+    "slug": "compatible-parts",
+    "title": "호환 자동문 부품 견적에서 확인할 정보",
+    "summary": "호환 여부는 브랜드명 하나로 판단하기 어렵습니다. 기존 장비와 대체 부품의 정확한 모델 및 연결 조건을 확인한 견적인지 물어보세요.",
+    "topics": [
+      "compatible-parts"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "discontinued-model",
+    "title": "단종된 자동문 장비를 수리 상담할 때",
+    "summary": "단종 여부와 부품 수급 가능 여부는 같은 질문이 아닙니다. 장비 모델과 필요한 작업을 확인한 뒤 대체 가능성과 범위를 안내받으세요.",
+    "topics": [
+      "discontinued-model"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "motor-quote",
@@ -414,12 +1026,41 @@
     "title": "자동문 수리 후 인계·보증·재발·정산",
     "summary": "교체 부품과 작업 내역을 인계받고, 보증 문의나 같은 증상 재발 때 사용할 기록을 남깁니다. 정산 서류와 기술 점검 기록을 구분해 보관하고 무상 처리 여부는 해당 조건을 확인하세요.",
     "topics": [
-      "warranty-docs",
+      "warranty-docs"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "replaced-parts",
       "tax-invoice",
       "repeat-fault-quote"
+    ]
+  },
+  {
+    "slug": "replaced-parts",
+    "title": "자동문 수리 후 교체한 부품은 어떻게 인계받을까?",
+    "summary": "교체 부품을 보관할 필요가 있다면 작업 전에 이야기해야 합니다. 원인 확인 자료와 폐기 대상의 처리 방식을 구분하세요.",
+    "topics": [
+      "replaced-parts"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "tax-invoice",
+    "title": "자동문 공사 정산 자료를 준비할 때",
+    "summary": "정산 방식과 필요한 증빙은 계약 담당자와 미리 협의하세요. 현장 담당과 결제 담당이 다르면 작업 확인 자료를 누구에게 전달할지도 정해야 합니다.",
+    "topics": [
+      "tax-invoice"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "repeat-fault-quote",
+    "title": "자동문 수리 뒤 같은 증상이 재발했을 때 견적 확인하기",
+    "summary": "겉으로 같은 증상이어도 원인이 같다고 단정할 수는 없습니다. 이전 작업서와 재발 시점을 연결해 기존 작업 범위부터 확인하세요.",
+    "topics": [
+      "repeat-fault-quote"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "wheelchair-route",
@@ -428,32 +1069,83 @@
     "topics": [
       "wheelchair-route",
       "stroller-route",
-      "elderly-route",
+      "elderly-route"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
+      "accessible-button-request"
+    ]
+  },
+  {
+    "slug": "accessible-button-request",
+    "title": "자동문 버튼 사용이 불편하다는 의견을 접수할 때",
+    "summary": "이용자 의견은 높이만의 문제가 아닐 수 있습니다. 접근 방향, 가구 가림, 누르는 힘, 표지 가독성 중 어떤 점이 불편한지 구분해 정리하세요.",
+    "topics": [
       "accessible-button-request"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "children-route",
     "title": "자동문 주변 대기와 안전 안내: 어린이·반려동물·행사",
     "summary": "이용자가 몰리거나 움직임을 예측하기 어려운 상황에서 문 주변의 대기 위치를 먼저 정리합니다. 어린이·반려동물의 통과와 행사 운영을 장치 성능에만 맡기지 않고 현장 안내와 연결합니다.",
     "topics": [
-      "children-route",
+      "children-route"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "pet-traffic",
       "event-crowd"
+    ]
+  },
+  {
+    "slug": "pet-traffic",
+    "title": "반려동물 동반 매장 자동문 운영 고려",
+    "summary": "작은 동물이나 긴 리드줄의 움직임을 일반 고객 통행과 같다고 가정하지 마세요. 보호자와 함께 통과하도록 안내하고 문 주변 대기를 줄이는 운영이 필요합니다.",
+    "topics": [
+      "pet-traffic"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "event-crowd",
+    "title": "행사 때 출입 인원이 늘어나는 자동문 운영",
+    "summary": "일시적으로 인원이 늘면 평소와 다른 대기줄과 통행 방향이 생길 수 있습니다. 행사 전에 시설 담당자가 동선과 운영 인력을 검토해야 합니다.",
+    "topics": [
+      "event-crowd"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "delivery-cart",
     "title": "배송·고객 동선이 겹치는 자동문 운영",
     "summary": "카트와 보행자가 같은 출입구를 쓰는 조건을 구분합니다. 식당 배달과 창고 반입의 물품 크기·이동 시간·대기 위치를 정리해 실제 통행에 맞는 운영 방법을 상담하세요.",
     "topics": [
-      "delivery-cart",
+      "delivery-cart"
+    ],
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
       "restaurant-flow",
       "warehouse-entry"
+    ]
+  },
+  {
+    "slug": "restaurant-flow",
+    "title": "식당 자동문 주변 배달·고객 동선 분리",
+    "summary": "배달 대기, 고객 입장, 직원 운반이 한곳에 겹치면 문 앞이 혼잡해집니다. 자동문 반응 문제와 동선 충돌을 나누어 설명하세요.",
+    "topics": [
+      "restaurant-flow"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "warehouse-entry",
+    "title": "창고 출입구 자동문 상담 시 통행 조건 전달",
+    "summary": "창고에서는 사람 통행과 화물 이동의 조건이 크게 다를 수 있습니다. 사용하는 운반 장비와 이동 물품 크기를 정확히 알려 적합성을 검토해야 합니다.",
+    "topics": [
+      "warehouse-entry"
+    ],
+    "reviewedAt": "2026-11-30"
   },
   {
     "slug": "two-door-lobby",
@@ -461,10 +1153,30 @@
     "summary": "연속된 문과 여러 입주자가 사용하는 출입구에서 관리 주체와 안내 위치를 정합니다. 병원 접수와 사무실 방문객 흐름도 함께 살펴 한 곳의 설정 변경이 다른 이용자에게 미치는 영향을 확인합니다.",
     "topics": [
       "two-door-lobby",
-      "shared-entrance",
-      "clinic-reception",
       "office-lobby"
     ],
-    "reviewedAt": "2026-11-24"
+    "reviewedAt": "2026-11-30",
+    "linkedTopics": [
+      "shared-entrance",
+      "clinic-reception"
+    ]
+  },
+  {
+    "slug": "shared-entrance",
+    "title": "여러 매장이 함께 쓰는 자동문 관리 주체 정하기",
+    "summary": "공동 출입구는 고장 신고·작업 승인·비용 처리 담당이 다를 수 있습니다. 장애 때 연락이 돌지 않도록 역할을 미리 정하세요.",
+    "topics": [
+      "shared-entrance"
+    ],
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "slug": "clinic-reception",
+    "title": "병원 접수 공간과 자동문 동선 상담 준비",
+    "summary": "접수 대기줄과 출입 동선이 겹치면 문 앞에 사람이 머물기 쉽습니다. 진료 정보가 아닌 공간 배치와 이동 요구만 정리해 전달하세요.",
+    "topics": [
+      "clinic-reception"
+    ],
+    "reviewedAt": "2026-11-30"
   }
 ]

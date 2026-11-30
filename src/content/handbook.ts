@@ -13,6 +13,10 @@ export const handbookPath = (slug: string) => {
 };
 export const handbookTopics = (slug: string) => (handbookGroup(slug)?.topics ?? [])
   .map(s => data.articles.find(a => a.slug === s)!).filter(Boolean);
+export const detachedHandbookTopics = (slug: string) => (handbookGroup(slug)?.linkedTopics ?? [])
+  .map(s => handbookArticle(s)).filter(a => a !== undefined);
+export const originalHandbookGroup = (slug: string) =>
+  groups.find(g => g.linkedTopics?.includes(slug));
 export const handbookArticles = groups.filter(g => isPublicPath(`/handbook/${g.slug}/`)).map(g => ({
   ...data.articles.find(a => a.slug === g.slug)!, title: g.title, answer: g.summary, updatedAt: g.reviewedAt,
 }));
