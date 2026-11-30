@@ -8,12 +8,14 @@ import { ALL_GUIDES, handbookSlugByGuide, type Guide } from '@/content/guides';
 import { SERVICES } from '@/content/services';
 import { isPublicPath } from '@/lib/registry';
 import { publicCases } from '@/lib/gate';
+import { branchCaseEvidence } from '@/content/branch-cases';
 import { handbookArticle, handbookPath } from '@/content/handbook';
 import { JsonLd } from '@/lib/seo';
 
 export default function GuidePageView({ g, draft = false }: { g: Guide; draft?: boolean }) {
   const svcs = SERVICES.filter((s) => g.serviceIds.includes(s.id) && isPublicPath(s.path));
   const cases = publicCases().filter((c) => g.caseIds.includes(c.id));
+  const fieldExamples = branchCaseEvidence(g.path);
   const rel = ALL_GUIDES.filter((x) => g.relatedGuides.includes(x.id) && (isPublicPath(x.path) || draft));
   const svcOf = (id?: string) => (id ? SERVICES.find((s) => s.id === id && isPublicPath(s.path)) : undefined);
   const article = handbookArticle(handbookSlugByGuide[g.id]);
@@ -40,6 +42,12 @@ export default function GuidePageView({ g, draft = false }: { g: Guide; draft?: 
         </div>
         {article && <section><h2>현장에서 준비할 자료</h2><div className="causes"><Link className="cause" href={handbookPath(article.slug)}><p className="t">{article.title} →</p><p className="d">{article.answer}</p></Link></div></section>}
         {questions.length > 0 && <section><h2>자주 묻는 질문</h2>{questions.map(f => <article key={f.q} className="faq-item"><h3>{f.q}</h3><p>{f.a}</p></article>)}</section>}
+        {fieldExamples.length > 0 && <section>
+          <h2>한쪽 버튼과 양쪽 버튼이 안 될 때의 수리 사례</h2>
+          <div className="causes">{fieldExamples.map(example => <Link key={example.href} href={example.href} className="cause">
+            <p className="t">{example.title}</p><p className="d">{example.decision}</p>
+          </Link>)}</div>
+        </section>}
         {cases.length > 0 && (
           <>
             <h2>관련 시공사례</h2>
