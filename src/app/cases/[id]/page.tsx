@@ -9,6 +9,7 @@ import { RollingPhone } from '@/components/PhoneProvider';
 import { pageMeta } from '@/lib/seo';
 import { publicCases, caseById } from '@/lib/gate';
 import { CASE_DETAILS } from '@/content/case-details';
+import { areaCasePath, publicAreaCases } from '@/content/area-records';
 import { SVCS } from '@/content/site-data';
 import { SERVICES } from '@/content/services';
 import { isPublicPath } from '@/lib/registry';
@@ -28,7 +29,9 @@ const caseNotes: Record<string, { description: string; guide: string }> = {
 };
 /** 레지스트리 사례는 빌드 시 생성, 운영자가 관리자에서 발행한 사례는 요청 시 저장소에서 찾는다(없으면 404) */
 export const dynamicParams = true;
-export function generateStaticParams() { return publicCases().map((c) => ({ id: c.id })); }
+export function generateStaticParams() {
+    return [...publicCases().map(c => ({ id: c.id })), ...publicAreaCases().map(c => ({ id: c.slug }))];
+}
 export async function generateMetadata({ params }: {
     params: Promise<{
         id: string;
@@ -37,6 +40,8 @@ export async function generateMetadata({ params }: {
     const { id } = await params;
     const c = caseById(id);
     if (!c) {
+        const record = publicAreaCases().find(x => x.slug === id);
+        if (record) return pageMeta({ title: record.title, description: record.summary, path: areaCasePath(record.slug) });
         const a = (await liveByPath(`/cases/${id}/`));
         return a ? pageMeta({ title: a.seoTitle || `${a.title} | 제이앤디시스템`, description: a.seoDesc || a.summary, path: a.path, image: a.photos[0] ? `/uploads/${a.photos[0].id}-${a.photos[0].sizes[a.photos[0].sizes.length - 1]}.webp` : undefined }) : {};
     }
@@ -50,6 +55,8 @@ export default async function CaseDetail({ params }: {
     const { id } = await params;
     const c = caseById(id);
     if (!c) {
+        const record = publicAreaCases().find(x => x.slug === id);
+        if (record) return <ArchivedCase record={record}/>;
         const a = (await liveByPath(`/cases/${id}/`));
         if (a)
             return <AuthoredPageView p={a}/>;
@@ -105,3 +112,32 @@ export default async function CaseDetail({ params }: {
 }
 
 export const dynamic = 'force-dynamic';
+
+function ArchivedCase({ record }: { record: ReturnType<typeof publicAreaCases>[number] }) {
+    const path = areaCasePath(record.slug);
+    const region = regionLink('gyeonggi', record.rid);
+    const guide = handbookArticle(record.guide);
+    return <PublicShell>
+      <main className="page-narrow cased">
+        <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '시공사례', path: '/cases/' }, { name: record.title, path }]}/>
+        <h1>{record.title}</h1>
+        <p className="lede">{record.summary}</p>
+        <h2>설치 요청</h2>
+        <p>{record.request}</p>
+        <h2>현장 확인과 작업</h2>
+        <p>{record.work}</p>
+        <h2>시공 사양</h2>
+        <dl className="meta">{record.facts.map(([label, value]) => <div key={label} style={{ display: 'contents' }}>
+          <dt>{label}</dt><dd>{value}</dd>
+        </div>)}</dl>
+        <h2>비슷한 현장에서 상담할 때</h2>
+        <ul>{record.handoff.map(item => <li key={item}>{item}</li>)}</ul>
+        <p className="ref-note">출처 · {record.source}</p>
+        <div className="cta-box">
+          <Link href="/services/install/" className="btn btn-outline">설치 작업 절차 보기</Link>
+          <Link href={region.href} className="btn btn-outline">출장 지역 안내</Link>
+          {guide && <Link href={handbookPath(guide.slug)} className="btn btn-outline">{guide.title}</Link>}
+        </div>
+      </main>
+    </PublicShell>;
+}
