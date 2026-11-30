@@ -3,6 +3,7 @@ import { caseById, publicCases } from '@/lib/gate';
 import { CASE_DETAILS } from '@/content/case-details';
 import { areaCasePath, publicAreaCases } from '@/content/area-records';
 import { equipmentPath, equipmentSource, publicEquipment } from '@/content/equipment';
+import { branchCasePath, publicBranchCases } from '@/content/branch-cases';
 import { parseBody, FIELDS } from '@/lib/content-body';
 import { contentLastmod } from '@/lib/lastmod';
 import { publicRecords, recordByPath } from '@/lib/registry';
@@ -76,7 +77,16 @@ export function caseFeedItems(): FeedItem[] {
       + heading('비슷한 현장에서 상담할 때') + list(record.handoff) + p(record.source) + '</article>';
     return { path, title: record.title, html, published: page.publishedAt, updated: contentLastmod(page).toISOString() };
   });
-  return [...photographed, ...archived];
+  const branch = publicBranchCases.map(record => {
+    const path = branchCasePath(record.slug);
+    const page = recordByPath(path)!;
+    const html = `<article><h1>${xml(record.title)}</h1>${p(record.summary)}`
+      + heading('현장 점검과 작업 범위') + p(record.work) + heading('작업 뒤 확인한 내용') + p(record.result)
+      + heading('비슷한 현장에서 상담할 때') + p(record.handoff)
+      + `<p><a href="${xml(record.source)}">제이앤디시스템 화성점 원문과 현장 사진 보기</a></p></article>`;
+    return { path, title: record.title, html, published: page.publishedAt, updated: contentLastmod(page).toISOString() };
+  });
+  return [...photographed, ...archived, ...branch];
 }
 
 export function equipmentFeedItems(): FeedItem[] {
@@ -121,7 +131,7 @@ export function renderRss(pages: AuthoredPage[] = []): string {
     const entry = `<item><title>${xml(item.title)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid>${publicationDate}<atom:updated>${date(item.updated).toISOString()}</atom:updated><description>${cdata(item.html)}</description><content:encoded>${cdata(item.html)}</content:encoded></item>`;
     const size = Buffer.byteLength(entry, 'utf8');
     // Keep complete bodies and stay comfortably below Naver's 10 MB submission limit.
-    if (selected.length >= 200 || bytes + size > 9_000_000) break;
+    if (bytes + size > 9_000_000) break;
     seen.add(item.path); bytes += size; selected.push(entry);
   }
   const updated = items[0] ? date(items[0].updated).toUTCString() : undefined;

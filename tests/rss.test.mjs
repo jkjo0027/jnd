@@ -30,6 +30,7 @@ function fixture() {
 const groups = read('src/content/handbook-groups.json');
 const publicCases = read('data/registry/publication-ledger.json').records.filter(r =>
   r.type === 'case' && r.contentStatus === 'PUBLISHED' && r.indexEligibility);
+const branchCases = new Map(read('src/content/branch-cases.json').map(record => [`/cases/${record.slug}/`, record]));
 const equipment = read('src/content/equipment-models.json');
 const fixedItemCount = groups.length + publicCases.length + equipment.items.length;
 const page = (extra = {}) => ({ type: 'guide', path: '/guides/gd-rss-fixture/', status: 'published', title: '공개 RSS 검증 글', summary: '공개된 요약 전체', body: '## 별도 본문\n\n첫 문단입니다.\n\n- 목록 항목입니다.', fields: { answer: '답변 전체', safe: '안전 항목 전체', stop: '중지 기준 전체', pro: '전문가 진단 전체' }, photos: [{ id: 'abcdef123456', sizes: [480, 960], alt: '실제 사진 설명', caption: '사진 설명 전체' }], publishedAt: '2026-11-06', createdAt: '2026-11-05', updatedAt: '2026-11-13', createdBy: 'PRIVATE_AUTHOR', ...extra });
@@ -65,6 +66,11 @@ test('RSS makes published cases individually discoverable with their recorded ev
     if (/^\/cases\/c\d+\/$/.test(record.path)) {
       assert.ok(entry.includes('<img src="https://jndsystem.kr/photos/'), record.path);
       assert.ok(entry.includes('<h2>점검</h2>') && entry.includes('<h2>결과</h2>'), record.path);
+    } else if (branchCases.has(record.path)) {
+      const branchCase = branchCases.get(record.path);
+      for (const text of [branchCase.summary, branchCase.work, branchCase.result, branchCase.handoff, branchCase.source]) {
+        assert.ok(entry.includes(escaped(text)), record.path);
+      }
     } else {
       assert.ok(entry.includes('<h2>현장 확인과 작업</h2>') && entry.includes('<h2>시공 사양</h2>'), record.path);
       assert.ok(entry.includes('기존 홈페이지 시공갤러리') && !entry.includes('<img '), record.path);

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
 import { equipmentCategories, equipmentPath, publicEquipment } from '@/content/equipment';
+import { partGroups, partPath, publicParts } from '@/content/parts';
 import { pageMeta } from '@/lib/seo';
 import '../handbook/handbook.css';
 
@@ -12,16 +13,28 @@ export const metadata = pageMeta({
 });
 
 export default function EquipmentIndex() {
+  const groups = Object.entries(partGroups).filter(([id]) => publicParts.some(part => part.category === id));
   return <PublicShell><main className="page-narrow handbook">
     <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '설치·관리 실무 안내', path: '/handbook/' }, { name: '장비 모델 확인', path: '/equipment/' }]} />
     <h1>자동문 장비 모델 확인</h1>
     <p className="handbook-lead">자동문에서 보이는 모델명으로 장비를 찾아보세요. 제조사 자료와 대조할 부분, 시설에서 남길 점검 자료가 정리되어 있습니다.</p>
-    <nav className="handbook-topics" aria-label="장비 종류">{equipmentCategories.map(group => <a key={group.id} href={`#${group.id}`}>{group.title}</a>)}</nav>
+    <nav className="handbook-topics" aria-label="장비 종류">{equipmentCategories.map(group => <a key={group.id} href={`#${group.id}`}>{group.title}</a>)}<a href="#parts">부품 사진과 모델</a></nav>
     {equipmentCategories.map(group => <section key={group.id} id={group.id} className="handbook-category">
       <h2>{group.title}</h2>
       <div className="handbook-grid">{publicEquipment.filter(item => item.category === group.id).map(item => <Link key={item.slug} href={equipmentPath(item.slug)} className="handbook-card">
         <h3>{item.title}</h3><p>{item.summary}</p>
       </Link>)}</div>
     </section>)}
+    <section className="handbook-category" id="parts">
+      <h2>부품 사진과 모델 확인</h2>
+      <p>기존 부품의 모델명과 모양을 대조해 보세요. 사진과 표기는 제이앤디몰의 공개 제품 상세에서 확인했습니다.</p>
+      <nav className="handbook-topics" aria-label="부품 종류">{groups.map(([id, group]) =>
+        <a key={id} href={`#parts-${id}`}>{group.title}</a>)}</nav>
+      {groups.map(([id, group]) => <section key={id} id={`parts-${id}`} className="handbook-category">
+        <h3>{group.title}</h3>
+        <ul className="equipment-list">{publicParts.filter(part => part.category === id).map(part =>
+          <li key={part.id}><Link href={partPath(part.id)}>{part.title}</Link></li>)}</ul>
+      </section>)}
+    </section>
   </main></PublicShell>;
 }

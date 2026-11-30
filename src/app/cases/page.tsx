@@ -6,6 +6,7 @@ import CaseList from '@/components/CaseList';
 import { pageMeta } from '@/lib/seo';
 import { publicCases } from '@/lib/gate';
 import { areaCasePath, publicAreaCases } from '@/content/area-records';
+import { branchCasePath, publicBranchCases } from '@/content/branch-cases';
 import AuthoredList from '@/components/AuthoredList';
 import { liveByType } from '@/lib/server/content';
 export const metadata: Metadata = pageMeta({
@@ -28,6 +29,16 @@ export default async function Cases() {
               <span className="tx"><strong>{record.title}</strong><span style={{ display: 'block' }}>{record.summary}</span></span>
             </Link>)}
           </div>
+        </section>}
+        {publicBranchCases.length > 0 && <section aria-labelledby="branch-cases">
+          <h2 id="branch-cases">화성점 공개 작업 기록</h2>
+          <p>제이앤디시스템이 공개한 현장 기록을 작업 범위와 점검 결과 중심으로 정리했습니다. 각 사례에서 원문과 현장 사진을 볼 수 있습니다.</p>
+          {[{ id: 'install', title: '설치·교체' }, { id: 'repair', title: '수리' }].map(group => <section key={group.id} aria-label={group.title}>
+            <h3>{group.title}</h3>
+            <div className="case-list-sm">{publicBranchCases.filter(record => record.kind === group.id).map(record => <Link className="case-sm" key={record.slug} href={branchCasePath(record.slug)}>
+              <span className="tx"><strong>{record.title}</strong><span style={{ display: 'block' }}>{record.summary}</span></span>
+            </Link>)}</div>
+          </section>)}
         </section>}
         <AuthoredList pages={(await liveByType('case'))} heading="최근 등록한 사례"/>
       </main>

@@ -39,3 +39,11 @@
 .handbook-evidence img { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; }
 .handbook-evidence dt { font-weight: 700; color: var(--ink); }
 .handbook-evidence dd { margin: 4px 0 14px; }
+.equipment-photo { margin: 1rem 0; }
+.equipment-photo img { display: block; max-width: 100%; width: 520px; height: auto; aspect-ratio: 520 / 364; object-fit: contain; background: #fff; border-radius: 12px; border: 1px solid var(--g200); }
+.equipment-photo figcaption { margin-top: .5rem; color: var(--g600); }
+.equipment-facts { display: grid; grid-template-columns: minmax(5.5rem, 1fr) 2fr; gap: .65rem 1rem; margin-block: 1.25rem; }
+.equipment-facts dt { font-weight: 700; }
+.equipment-facts dd { margin: 0; overflow-wrap: anywhere; }
+.equipment-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .8rem 1.8rem; padding-inline-start: 1.25rem; }
+.equipment-list a { text-underline-offset: .2em; text-decoration: underline; }
