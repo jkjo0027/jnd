@@ -29031,6 +29031,1441 @@
     "audit": "2026-11-30",
     "why": "기존 공개 시공갤러리의 의뢰·사양·작업 기록을 근거로 작성. 고객사명과 작업일을 확인할 수 없는 사진은 표시하지 않음."
    }
+  },
+  {
+   "pageId": "EQ-index",
+   "type": "hub",
+   "sourceRows": [
+    "src/content/equipment-models.json"
+   ],
+   "primaryIntent": "자동문 장비 모델 확인",
+   "aliases": [],
+   "path": "/equipment/",
+   "parent": "/handbook/",
+   "relatedIds": [
+    "HB-index"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "src/content/equipment-models.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "src/content/equipment-models.json"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "장비 유형별 안내를 탐색할 수 있는 공개 목차."
+   }
+  },
+  {
+   "pageId": "EQ-tc-r",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smartkorea.asia/?action=SiteComp&module=Html&sSubNo=10"
+   ],
+   "primaryIntent": "TC-R 빔 방식 안전센서 확인",
+   "aliases": [],
+   "path": "/equipment/tc-r/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-sensor-identification"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smartkorea.asia/?action=SiteComp&module=Html&sSubNo=10"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smartkorea.asia/?action=SiteComp&module=Html&sSubNo=10"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/tc-r/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-tc-r7",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product16.php"
+   ],
+   "primaryIntent": "TC-R7 내장형 안전센서 확인",
+   "aliases": [],
+   "path": "/equipment/tc-r7/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-sensor-after-service"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product16.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product16.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/tc-r7/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-tc-500",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "primaryIntent": "TC-500 상부 레이더 감지센서 확인",
+   "aliases": [],
+   "path": "/equipment/tc-500/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-direction-difference"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/tc-500/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-sm-500",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "primaryIntent": "SM-500 상부 센서의 모델과 설치면 확인",
+   "aliases": [],
+   "path": "/equipment/sm-500/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-sensor-quote"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/sm-500/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-sm-300",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "primaryIntent": "SM-300 소형 레이더 센서의 교체 자료",
+   "aliases": [],
+   "path": "/equipment/sm-300/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-sensor-identification"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/sm-300/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-tm-200r",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "primaryIntent": "천장 매립형 TM-200R·TM-200RU 확인",
+   "aliases": [],
+   "path": "/equipment/tm-200r/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-ceiling-space"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/tm-200r/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-oa-funxion-lite-v",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "primaryIntent": "OA-Funxion Lite V 적외선 센서 확인",
+   "aliases": [],
+   "path": "/equipment/oa-funxion-lite-v/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-sunlight-pattern"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/oa-funxion-lite-v/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-safe-1v",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "primaryIntent": "Safe 1V 적외선 센서를 찾는 방법",
+   "aliases": [],
+   "path": "/equipment/safe-1v/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-motion-phase"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/safe-1v/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-zensafe",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "primaryIntent": "젠세이프 복합 감지센서의 상담 자료",
+   "aliases": [],
+   "path": "/equipment/zensafe/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-fault-vs-mode"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/zensafe/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-pir20",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "primaryIntent": "PIR20 센서 표기와 설치 위치 확인",
+   "aliases": [],
+   "path": "/equipment/pir20/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-sensor-quote"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product14.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/pir20/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-tc-2400-tc-2800",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "primaryIntent": "TC-2400과 TC-2800 터치 스위치 구분",
+   "aliases": [],
+   "path": "/equipment/tc-2400-tc-2800/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-one-button-fails"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/tc-2400-tc-2800/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-tc-2000-tc-2100",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "primaryIntent": "TC-2000·TC-2100 유선 터치판 확인",
+   "aliases": [],
+   "path": "/equipment/tc-2000-tc-2100/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-switch-renovation"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/tc-2000-tc-2100/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-tc-2700",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "primaryIntent": "TC-2700 화장실 자동문 버튼 확인",
+   "aliases": [],
+   "path": "/equipment/tc-2700/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-accessible-button-request"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/tc-2700/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-tc-2900",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "primaryIntent": "중문용 TC-2900 터치판 교체 전 확인",
+   "aliases": [],
+   "path": "/equipment/tc-2900/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-one-button-fails"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/tc-2900/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-mitouch-b",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "primaryIntent": "Mitouch-B 좁은 중문 스위치 확인",
+   "aliases": [],
+   "path": "/equipment/mitouch-b/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-frame-condition"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/mitouch-b/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-bt-3000-family",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "primaryIntent": "BT-3000과 유선형 BT-3000U 구분",
+   "aliases": [],
+   "path": "/equipment/bt-3000-family/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-switch-replacement-record"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/bt-3000-family/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-bt-4000r-bt-4100ru",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "primaryIntent": "BT-4000R과 BT-4100RU 비접촉 스위치 확인",
+   "aliases": [],
+   "path": "/equipment/bt-4000r-bt-4100ru/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-touchless-position"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/bt-4000r-bt-4100ru/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-tc-foot",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "primaryIntent": "TC-FOOT 풋 스위치 설치 위치 확인",
+   "aliases": [],
+   "path": "/equipment/tc-foot/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-delivery-cart"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/tc-foot/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-tc-multi",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "primaryIntent": "TC-MULTI로 여러 출입문을 관리할 때",
+   "aliases": [],
+   "path": "/equipment/tc-multi/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-multiple-doors"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/tc-multi/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-floor-mat-wired",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "primaryIntent": "유선 고무매트 개문 스위치와 일반 매트 구분",
+   "aliases": [],
+   "path": "/equipment/floor-mat-wired/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-asset-register"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product12.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/floor-mat-wired/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-tc-935-family",
+   "type": "equipment",
+   "sourceRows": [
+    "https://sddoor.kr/?page_id=3540"
+   ],
+   "primaryIntent": "TC-935와 TC-935R 출입통제 구분",
+   "aliases": [],
+   "path": "/equipment/tc-935-family/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-keypad-response"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://sddoor.kr/?page_id=3540"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://sddoor.kr/?page_id=3540"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/tc-935-family/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-tcw-935r",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product13.php"
+   ],
+   "primaryIntent": "TCW-935R 카드형 리더기 확인",
+   "aliases": [],
+   "path": "/equipment/tcw-935r/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-access-service-boundary"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product13.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product13.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/tcw-935r/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-tcw-910f",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product13.php"
+   ],
+   "primaryIntent": "TCW-910F 지문 리더기 교체 검토",
+   "aliases": [],
+   "path": "/equipment/tcw-910f/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-access-controller-change"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product13.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product13.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/tcw-910f/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-tcw-835-family",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product13.php"
+   ],
+   "primaryIntent": "TCW-835R·F·A 모델 접미사 확인",
+   "aliases": [],
+   "path": "/equipment/tcw-835-family/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-access-controller-change"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product13.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product13.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/tcw-835-family/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-tc-mode",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product13.php"
+   ],
+   "primaryIntent": "TC-MODE 모드 스위치 상태 확인",
+   "aliases": [],
+   "path": "/equipment/tc-mode/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-mode-label"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product13.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product13.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/tc-mode/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-tc-lock",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product13.php"
+   ],
+   "primaryIntent": "TC-LOCK 인터락 출입구 점검 요청",
+   "aliases": [],
+   "path": "/equipment/tc-lock/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-two-door-lobby"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product13.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product13.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/tc-lock/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-sdb-100",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smartkorea.asia/?action=SiteComp&module=Html&sSubNo=10"
+   ],
+   "primaryIntent": "SDB-100 데드볼트 잠금부 확인",
+   "aliases": [],
+   "path": "/equipment/sdb-100/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-lock-alignment"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smartkorea.asia/?action=SiteComp&module=Html&sSubNo=10"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smartkorea.asia/?action=SiteComp&module=Html&sSubNo=10"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/sdb-100/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-reader-rain-cover",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product13.php"
+   ],
+   "primaryIntent": "출입통제 리더기 방우 커버 교체 확인",
+   "aliases": [],
+   "path": "/equipment/reader-rain-cover/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-weather-exposure"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product13.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product13.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/reader-rain-cover/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-sm-3500",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product04.php"
+   ],
+   "primaryIntent": "SM-3500 자동문 제어기와 모터 확인",
+   "aliases": [],
+   "path": "/equipment/sm-3500/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-motor-quote"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product04.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product04.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/sm-3500/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-sm-1000",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product09.php"
+   ],
+   "primaryIntent": "SM-1000 스윙 자동문 통행 공간 확인",
+   "aliases": [],
+   "path": "/equipment/sm-1000/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-wheelchair-route"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product09.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product09.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/sm-1000/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-sm-4100hb",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product10.php"
+   ],
+   "primaryIntent": "SM-4100H.B 하이브리드 구동 방식 확인",
+   "aliases": [],
+   "path": "/equipment/sm-4100hb/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-handover-docs"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product10.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product10.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/sm-4100hb/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-dormakaba-es70",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product05.php"
+   ],
+   "primaryIntent": "ES 70 구동부 이름과 부품별 진단 구분",
+   "aliases": [],
+   "path": "/equipment/dormakaba-es70/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-sound-record"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product05.php"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smtouch.co.kr/theme/cookie/mobile/product/product05.php"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/dormakaba-es70/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-sk-3500",
+   "type": "equipment",
+   "sourceRows": [
+    "https://smartkorea.asia/?CurrentPage=1&action=SiteBoard&iBrdContNo=2&iBrdNo=2&module=Board&sBrdContRe=0&sMode=VIEW_FORM&sSearchField=&sSearchValue="
+   ],
+   "primaryIntent": "SK-3500 컨트롤러의 점검 기록 확인",
+   "aliases": [],
+   "path": "/equipment/sk-3500/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-mode-after-repair"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://smartkorea.asia/?CurrentPage=1&action=SiteBoard&iBrdContNo=2&iBrdNo=2&module=Board&sBrdContRe=0&sMode=VIEW_FORM&sSearchField=&sSearchValue="
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://smartkorea.asia/?CurrentPage=1&action=SiteBoard&iBrdContNo=2&iBrdNo=2&module=Board&sBrdContRe=0&sMode=VIEW_FORM&sSearchField=&sSearchValue="
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/sk-3500/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
+  },
+  {
+   "pageId": "EQ-m-531",
+   "type": "equipment",
+   "sourceRows": [
+    "https://sddoor.kr/?page_id=3540"
+   ],
+   "primaryIntent": "M-531 중문용 센서 교체 전 확인",
+   "aliases": [],
+   "path": "/equipment/m-531/",
+   "parent": "/equipment/",
+   "relatedIds": [
+    "HB-lighting-change"
+   ],
+   "coverageEvidence": "자동문 장비 확인 및 점검 상담에 필요한 모델별 문서",
+   "evidenceIds": [
+    "https://sddoor.kr/?page_id=3540"
+   ],
+   "status": "published",
+   "reviewer": "Codex 제조사 원문 및 안내 검수",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": false,
+   "evidenceRefs": [
+    "https://sddoor.kr/?page_id=3540"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/equipment/m-531/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "공개 제조사 자료에서 식별 정보를 확인하고, 해당 모델에서 구분해 기록할 상황과 자료를 독립적으로 작성. 현장 호환·재고·시공을 보장하지 않음."
+   }
   }
  ]
 }
