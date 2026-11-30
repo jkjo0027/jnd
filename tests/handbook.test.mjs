@@ -85,6 +85,27 @@ test('작업 단위 통합은 모든 원문을 한 번씩 보존하고 대표 �
   }
 });
 
+test('개별 안내가 된 주제의 원문과 대표 주소는 한 곳에 있고 기존 묶음에서 연결된다', () => {
+  const linked = groups.flatMap(g => g.linkedTopics ?? []);
+  assert.ok(linked.length > 0);
+  assert.equal(linked.length, new Set(linked).size);
+  for (const parent of groups.filter(g => g.linkedTopics?.length)) {
+    for (const slug of parent.linkedTopics) {
+      assert.ok(!parent.topics.includes(slug));
+      const standalone = groupOf(slug);
+      assert.equal(standalone.slug, slug);
+      assert.deepEqual(standalone.topics, [slug]);
+      const article = articles.find(a => a.slug === slug);
+      assert.equal(standalone.title, article.title);
+      const record = ledger.find(r => r.path === `/handbook/${slug}/`);
+      assert.equal(record?.contentStatus, 'PUBLISHED');
+      assert.equal(record?.indexPolicy, 'index');
+      assert.equal(record?.mergeTarget, null);
+      assert.equal(record?.publishedAt, article.publishedAt);
+    }
+  }
+});
+
 test('지역 설치 안내는 같은 지역의 공개 대표 안내로 통합되며 미확인 서비스는 발행하지 않는다', () => {
   const published = ledger.filter(r => r.contentStatus === 'PUBLISHED' && r.indexEligibility);
   assert.equal(new Set(published.map(r => r.path)).size, published.length);
