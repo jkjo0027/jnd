@@ -2,6 +2,7 @@ import { handbookArticles, handbookTopics, handbookCategory, handbookEditorial, 
 import { caseById, publicCases } from '@/lib/gate';
 import { CASE_DETAILS } from '@/content/case-details';
 import { areaCasePath, publicAreaCases } from '@/content/area-records';
+import { equipmentPath, equipmentSource, publicEquipment } from '@/content/equipment';
 import { parseBody, FIELDS } from '@/lib/content-body';
 import { contentLastmod } from '@/lib/lastmod';
 import { publicRecords, recordByPath } from '@/lib/registry';
@@ -78,6 +79,20 @@ export function caseFeedItems(): FeedItem[] {
   return [...photographed, ...archived];
 }
 
+export function equipmentFeedItems(): FeedItem[] {
+  return publicEquipment.map(item => {
+    const path = equipmentPath(item.slug);
+    const record = recordByPath(path)!;
+    const [sourceTitle, sourceUrl] = equipmentSource(item.source);
+    const html = `<article><h1>${xml(item.title)}</h1>${p(item.summary)}`
+      + heading('제조사 자료에서 확인할 항목') + p(item.fact)
+      + `<p><a href="${xml(sourceUrl)}">${xml(sourceTitle)}</a></p>`
+      + heading('현장에서 구분할 상황') + p(item.decision)
+      + heading('점검 요청에 전달할 자료') + list(item.checklist) + '</article>';
+    return { path, title: item.title, html, published: record.publishedAt, updated: contentLastmod(record).toISOString() };
+  });
+}
+
 /** Input is the approved public snapshot, never the editable drafts collection. */
 export function authoredFeedItems(pages: AuthoredPage[]): FeedItem[] {
   const existing = new Set(publicRecords().map(r => r.path));
@@ -96,7 +111,7 @@ export function authoredFeedItems(pages: AuthoredPage[]): FeedItem[] {
 }
 
 export function renderRss(pages: AuthoredPage[] = []): string {
-  const items = [...handbookFeedItems(), ...caseFeedItems(), ...authoredFeedItems(pages)].sort((a, b) => date(b.updated).getTime() - date(a.updated).getTime() || a.path.localeCompare(b.path));
+  const items = [...handbookFeedItems(), ...caseFeedItems(), ...equipmentFeedItems(), ...authoredFeedItems(pages)].sort((a, b) => date(b.updated).getTime() - date(a.updated).getTime() || a.path.localeCompare(b.path));
   const selected: string[] = [], seen = new Set<string>();
   let bytes = 0;
   for (const item of items) {
