@@ -51,7 +51,7 @@ test('RSS includes every reviewed handbook article with its complete unique body
   assert.ok(!output.includes('/admin/') && !output.includes('/preview/'));
 });
 
-test('RSS makes published cases individually discoverable with body, photo and verified dates', () => {
+test('RSS makes published cases individually discoverable with their recorded evidence and dates', () => {
   const { rss } = fixture();
   const items = rss.caseFeedItems();
   assert.deepEqual(Array.from(items, item => item.path).sort(), publicCases.map(c => c.path).sort());
@@ -60,8 +60,14 @@ test('RSS makes published cases individually discoverable with body, photo and v
     const item = items.find(x => x.path === record.path);
     assert.equal(item.published, record.publishedAt);
     const entry = (output.match(/<item>[\s\S]*?<\/item>/g) || []).find(x => x.includes(`<link>https://jndsystem.kr${record.path}</link>`));
-    assert.ok(entry?.includes('<img src="https://jndsystem.kr/photos/'), record.path);
-    assert.ok(entry.includes('<h2>점검</h2>') && entry.includes('<h2>결과</h2>'), record.path);
+    assert.ok(entry, record.path);
+    if (/^\/cases\/c\d+\/$/.test(record.path)) {
+      assert.ok(entry.includes('<img src="https://jndsystem.kr/photos/'), record.path);
+      assert.ok(entry.includes('<h2>점검</h2>') && entry.includes('<h2>결과</h2>'), record.path);
+    } else {
+      assert.ok(entry.includes('<h2>현장 확인과 작업</h2>') && entry.includes('<h2>시공 사양</h2>'), record.path);
+      assert.ok(entry.includes('기존 홈페이지 시공갤러리') && !entry.includes('<img '), record.path);
+    }
     assert.equal(entry.includes('<pubDate>'), Boolean(record.publishedAt));
   }
 });

@@ -197,12 +197,12 @@
  "R38-sensor": "b5d864a649d2cb37",
  "R38-motor": "c438a51e27cd183c",
  "R38-glass-door": "39fe629024b19d3b",
- "R39-repair": "ffcaa347420a2681",
+ "R39-repair": "e2a941c7fec930b7",
  "R39-install": "3ec2719043ce23d1",
  "R39-sensor": "bebae836f5806c58",
  "R39-motor": "1187fe432066eb8a",
  "R39-glass-door": "128dea8086088782",
- "R40-repair": "931f4fd19688b152",
+ "R40-repair": "bd7d1fa95c1ba12a",
  "R40-install": "7ca1f79b8eea4a7f",
  "R40-sensor": "8fc03634aa277638",
  "R40-motor": "ab1448cfb0474460",
@@ -319,7 +319,7 @@
  "G30": "c1ab6822657ec5dc",
  "H-areas": "bc2ffc3557a2aef5",
  "H-guides": "eb02ce2a3bf61c67",
- "H-cases": "d66cc3a31c074007",
+ "H-cases": "f1a0d9b5b857d55f",
  "H-services": "ed009289be8b963c",
  "S-about": "4d75c1fba0cc6e8e",
  "S-faq": "6b56efc3d33e90e2",
@@ -475,5 +475,8 @@
  "HB-warehouse-entry": "08fe55fb24f87f6e",
  "HB-event-crowd": "79bf08449fc84983",
  "HB-accessible-button-request": "9985428a69a71201",
- "HB-index": "1e6dba74deab86b6"
+ "HB-index": "1e6dba74deab86b6",
+ "CASE-ansan-dust-control-room": "0aebc17c524f207c",
+ "CASE-ansan-stationery-door-conversion": "d82747f22e7b4639",
+ "CASE-siheung-office-double-sliding-door": "d37cf07f11fa1fc5"
 }

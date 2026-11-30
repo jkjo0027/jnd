@@ -14,7 +14,7 @@ import { JsonLd } from '@/lib/seo';
 import { abs } from '@/lib/site';
 import { handbookArticle, handbookPath } from '@/content/handbook';
 import consultationData from '@/content/region-consultation.json';
-import { areaRecords } from '@/content/area-records';
+import { areaCasePath, areaRecords } from '@/content/area-records';
 
 const repairComparisonByTopic: Record<string, string> = {
   access: 'c4',
@@ -146,9 +146,14 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                   <p className="b">기존 홈페이지 시공갤러리에 올렸던 {g.region.name} 현장 기록입니다. 현장마다 조건이 달라, 같은 사양이 맞는지는 실측 후 안내합니다.</p>
                   {records.map(r => <article key={r.source}>
                     <h3 style={{ margin: '24px 0 8px', fontSize: 'var(--fs-b)', fontWeight: 800 }}>{r.site}</h3>
-                    <p className="b">{r.request}</p>
-                    <ul className="b">{r.facts.map(([k, v]) => <li key={k}>{k}: {v}</li>)}</ul>
-                    <p className="b">{r.work}</p>
+                    {isPublicPath(areaCasePath(r.slug)) ? <>
+                      <p className="b">{r.summary}</p>
+                      <Link href={areaCasePath(r.slug)}>{r.title} 작업 기록 보기</Link>
+                    </> : <>
+                      <p className="b">{r.request}</p>
+                      <ul className="b">{r.facts.map(([k, v]) => <li key={k}>{k}: {v}</li>)}</ul>
+                      <p className="b">{r.work}</p>
+                    </>}
                   </article>)}
                   <Link href="/services/install/">자동문 설치 작업 절차와 범위 보기</Link>
                 </>}

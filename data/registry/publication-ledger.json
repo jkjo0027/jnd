@@ -28902,6 +28902,135 @@
     }
    },
    "notes": "2026-11-24: 관련 운영 질문을 작업 단위 안내로 통합. 기존 본문은 주제 앵커로 보존. 검색 색인 여부와 무관한 편집 판단."
+  },
+  {
+   "pageId": "CASE-ansan-dust-control-room",
+   "type": "case",
+   "sourceRows": [
+    "제이앤디시스템 기존 홈페이지 콘텐츠 추출 §8-54"
+   ],
+   "primaryIntent": "안산 공장 방진실 편개형 자동문 설치",
+   "aliases": [],
+   "path": "/cases/ansan-dust-control-room/",
+   "parent": "/cases/",
+   "relatedIds": [
+    "R40-repair",
+    "HB-opening-measure",
+    "C-install"
+   ],
+   "coverageEvidence": "제이앤디시스템 기존 홈페이지 콘텐츠 추출 §8-54",
+   "evidenceIds": [
+    "제이앤디시스템 기존 홈페이지 콘텐츠 추출 §8-54"
+   ],
+   "status": "published",
+   "reviewer": "Codex 원문 대조",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "제이앤디시스템 기존 홈페이지 콘텐츠 추출 §8-54"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/cases/ansan-dust-control-room/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "기존 공개 시공갤러리의 의뢰·사양·작업 기록을 근거로 작성. 고객사명과 작업일을 확인할 수 없는 사진은 표시하지 않음."
+   }
+  },
+  {
+   "pageId": "CASE-ansan-stationery-door-conversion",
+   "type": "case",
+   "sourceRows": [
+    "제이앤디시스템 기존 홈페이지 콘텐츠 추출 §8-58"
+   ],
+   "primaryIntent": "안산 무인 문방구 여닫이 유리문 자동문 교체",
+   "aliases": [],
+   "path": "/cases/ansan-stationery-door-conversion/",
+   "parent": "/cases/",
+   "relatedIds": [
+    "R40-repair",
+    "HB-demolition-scope",
+    "C-install"
+   ],
+   "coverageEvidence": "제이앤디시스템 기존 홈페이지 콘텐츠 추출 §8-58",
+   "evidenceIds": [
+    "제이앤디시스템 기존 홈페이지 콘텐츠 추출 §8-58"
+   ],
+   "status": "published",
+   "reviewer": "Codex 원문 대조",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "제이앤디시스템 기존 홈페이지 콘텐츠 추출 §8-58"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/cases/ansan-stationery-door-conversion/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "기존 공개 시공갤러리의 의뢰·사양·작업 기록을 근거로 작성. 고객사명과 작업일을 확인할 수 없는 사진은 표시하지 않음."
+   }
+  },
+  {
+   "pageId": "CASE-siheung-office-double-sliding-door",
+   "type": "case",
+   "sourceRows": [
+    "제이앤디시스템 기존 홈페이지 콘텐츠 추출 §8-57"
+   ],
+   "primaryIntent": "시흥 사무실 양개형 자동문 및 카드리더기 설치",
+   "aliases": [],
+   "path": "/cases/siheung-office-double-sliding-door/",
+   "parent": "/cases/",
+   "relatedIds": [
+    "R39-repair",
+    "HB-visitor-entry",
+    "C-install"
+   ],
+   "coverageEvidence": "제이앤디시스템 기존 홈페이지 콘텐츠 추출 §8-57",
+   "evidenceIds": [
+    "제이앤디시스템 기존 홈페이지 콘텐츠 추출 §8-57"
+   ],
+   "status": "published",
+   "reviewer": "Codex 원문 대조",
+   "reviewedAt": "2026-11-30",
+   "publishedAt": "2026-11-30",
+   "updatedAt": "2026-11-30",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "제이앤디시스템 기존 홈페이지 콘텐츠 추출 §8-57"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/cases/siheung-office-double-sliding-door/",
+   "reviewNotes": {
+    "audit": "2026-11-30",
+    "why": "기존 공개 시공갤러리의 의뢰·사양·작업 기록을 근거로 작성. 고객사명과 작업일을 확인할 수 없는 사진은 표시하지 않음."
+   }
   }
  ]
 }
