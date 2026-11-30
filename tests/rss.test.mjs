@@ -30,7 +30,8 @@ function fixture() {
 const groups = read('src/content/handbook-groups.json');
 const publicCases = read('data/registry/publication-ledger.json').records.filter(r =>
   r.type === 'case' && r.contentStatus === 'PUBLISHED' && r.indexEligibility);
-const fixedItemCount = groups.length + publicCases.length;
+const equipment = read('src/content/equipment-models.json');
+const fixedItemCount = groups.length + publicCases.length + equipment.items.length;
 const page = (extra = {}) => ({ type: 'guide', path: '/guides/gd-rss-fixture/', status: 'published', title: '공개 RSS 검증 글', summary: '공개된 요약 전체', body: '## 별도 본문\n\n첫 문단입니다.\n\n- 목록 항목입니다.', fields: { answer: '답변 전체', safe: '안전 항목 전체', stop: '중지 기준 전체', pro: '전문가 진단 전체' }, photos: [{ id: 'abcdef123456', sizes: [480, 960], alt: '실제 사진 설명', caption: '사진 설명 전체' }], publishedAt: '2026-11-06', createdAt: '2026-11-05', updatedAt: '2026-11-13', createdBy: 'PRIVATE_AUTHOR', ...extra });
 const escaped = text => text.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[ch]);
 
@@ -94,4 +95,18 @@ test('RSS escapes markup and invalid XML controls instead of executing editor te
   assert.ok(output.includes('검증 &amp; &lt;script&gt; ]]&gt;'));
   assert.ok(!output.includes('\u0001') && !output.includes('<script>'));
   assert.ok(output.includes('&lt;script&gt;alert(&quot;fixture&quot;)&lt;/script&gt;'));
+});
+
+test('Equipment entries contain the model-specific observations and the reviewed source', () => {
+  const { rss } = fixture();
+  const entries = rss.equipmentFeedItems();
+  assert.equal(entries.length, equipment.items.length);
+  for (const item of equipment.items) {
+    const entry = entries.find(candidate => candidate.path === `/equipment/${item.slug}/`);
+    assert.ok(entry, item.slug);
+    const [sourceName, sourceUrl] = equipment.sources[item.source];
+    for (const text of [item.fact, item.decision, ...item.checklist, sourceName, sourceUrl]) {
+      assert.ok(entry.html.includes(escaped(text)), item.slug);
+    }
+  }
 });
