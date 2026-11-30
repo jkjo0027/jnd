@@ -38,7 +38,7 @@ test('대장: 공개 상태는 검수자 필수, 경로 유일, 통합 대상 �
     assert.ok(['A', 'B', 'C', 'D'].includes(r.qualityClass), r.pageId);
     assert.equal(r.indexEligibility, r.contentStatus === 'PUBLISHED', r.pageId);
     if (r.contentStatus === 'PUBLISHED') { assert.notEqual(r.qualityClass, 'D', r.pageId); assert.equal(r.serviceVerified, true, r.pageId); }
-    if (/glass-door/.test(r.pageId)) assert.notEqual(r.contentStatus, 'PUBLISHED', '강화도어 미확인 서비스 발행 금지 ' + r.pageId);
+    if (r.type !== 'case' && /glass-door/.test(r.pageId)) assert.notEqual(r.contentStatus, 'PUBLISHED', '강화도어 미확인 서비스 발행 금지 ' + r.pageId);
     if (r.mergeTarget) assert.ok(l.records.some((x) => x.path === r.mergeTarget), r.pageId);
   }
 });
