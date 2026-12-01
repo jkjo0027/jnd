@@ -6,7 +6,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 import Icon from '@/components/Icon';
 import TelLink from '@/components/TelLink';
 import { RollingPhone } from '@/components/PhoneProvider';
-import { fieldArticleJsonLd, JsonLd, pageMeta } from '@/lib/seo';
+import { fieldArticleJsonLd, pageMeta } from '@/lib/seo';
 import { publicCases, caseById } from '@/lib/gate';
 import { CASE_DETAILS } from '@/content/case-details';
 import { areaCasePath, publicAreaCases } from '@/content/area-records';
@@ -86,11 +86,11 @@ export default async function CaseDetail({ params }: {
     const path = `/cases/${c.id}/`;
     const headline = `${casePlace(c)} ${c.title}`;
     const article = fieldArticleJsonLd({ path, headline, description: caseNotes[id]?.description ?? c.res,
-        section: c.kind === 'repair' ? '자동문 수리' : '자동문 설치·교체', image: c.img });
+        section: c.kind === 'repair' ? '자동문 수리' : '자동문 설치·교체', image: c.img, mentions: [c.svcT] });
     const steps = [{ k: c.kind === 'repair' ? '증상' : '설치 요청', v: c.sym, icon: 'circle-alert', n: '01' }, { k: '점검', v: c.check, icon: 'search', n: '02' }, { k: '조치', v: c.act, icon: 'wrench', n: '03' }, { k: '결과', v: c.res, icon: 'circle-check', n: '04' }];
     return (<PublicShell>
       <main className="page-narrow cased">
-        <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '시공사례', path: '/cases/' }, { name: c.title, path }]}/>
+        <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '시공사례', path: '/cases/' }, { name: c.title, path }]} schema={{ name: headline, description: caseNotes[id]?.description ?? c.res, entities: [article] }} />
         <p className="k">{svcCard?.t || c.svcT} 작업 기록</p>
         <h1>{headline}</h1>
         <div className="photo"><img src={c.img} alt={headline} width={800} height={600} className="img-cover"/></div>
@@ -127,7 +127,6 @@ export default async function CaseDetail({ params }: {
             </div>
           </>)}
       </main>
-      <JsonLd data={article}/>
     </PublicShell>);
 }
 
@@ -139,7 +138,16 @@ function caseNeighborhoods(rid: string, cityPath: string, slug: string) {
         .filter(local => isPublicPath(local.href));
 }
 
+const confirmedCaseParts: Record<string, { href: string; label: string }> = {
+  'byeongjeom-glass-door-lock': { href: '/equipment/parts/155/', label: 'RC-300의 카드 규격과 기존 잠금장치 확인 항목' },
+  'suwon-industrial-center-ps100': { href: '/equipment/parts/244/', label: 'PS-100 감지 범위와 유선·무선 교체 조건' },
+};
+
 function BranchCaseDetail({ record }: { record: BranchCase }) {
+    const path = branchCasePath(record.slug);
+    const confirmedPart = confirmedCaseParts[record.slug];
+    const article = fieldArticleJsonLd({ path, headline: record.title, description: record.summary,
+      section: record.kind === 'repair' ? '자동문 수리' : '자동문 설치·교체', mentions: [record.equipment] });
     const category = casePartGroups[record.category] ?? record.category;
     const group = partGroups[category];
     const guide = group && handbookArticle(group.guide);
@@ -150,7 +158,7 @@ function BranchCaseDetail({ record }: { record: BranchCase }) {
     const neighborhoods = region && city?.published ? caseNeighborhoods(region.rid, city.href, record.slug) : [];
     return <PublicShell>
       <main className="page-narrow cased">
-        <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '시공사례', path: '/cases/' }, { name: record.title, path: branchCasePath(record.slug) }]}/>
+        <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '시공사례', path: '/cases/' }, { name: record.title, path }]} schema={{ description: record.summary, entities: [article] }} />
         <p className="k">{record.kind === 'repair' ? '수리 기록' : '설치·교체 기록'} · {record.equipment}</p>
         <h1>{record.title}</h1>
         <p className="lede">{record.summary}</p>
@@ -158,6 +166,7 @@ function BranchCaseDetail({ record }: { record: BranchCase }) {
         <p>{record.work}</p>
         <h2>작업 뒤 확인한 내용</h2>
         <p>{record.result}</p>
+        {confirmedPart && isPublicPath(confirmedPart.href) && <p><Link href={confirmedPart.href}>{confirmedPart.label}</Link></p>}
         <h2>비슷한 현장에서 상담할 때</h2>
         <p>{record.handoff}</p>
         <p className="ref-note">블로그 게시일 <time dateTime={record.posted}>{record.posted}</time> · <a href={record.source}>제이앤디시스템 화성점 원문과 현장 사진 보기</a></p>
@@ -180,18 +189,17 @@ function BranchCaseDetail({ record }: { record: BranchCase }) {
           </Link>)}</div>
         </section>}
       </main>
-      <JsonLd data={fieldArticleJsonLd({ path: branchCasePath(record.slug), headline: record.title,
-        description: record.summary, section: record.kind === 'repair' ? '자동문 수리' : '자동문 설치·교체' })}/>
     </PublicShell>;
 }
 
 function ArchivedCase({ record }: { record: ReturnType<typeof publicAreaCases>[number] }) {
     const path = areaCasePath(record.slug);
+    const article = fieldArticleJsonLd({ path, headline: record.title, description: record.summary, section: '자동문 설치·교체' });
     const region = regionLink('gyeonggi', record.rid);
     const guide = handbookArticle(record.guide);
     return <PublicShell>
       <main className="page-narrow cased">
-        <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '시공사례', path: '/cases/' }, { name: record.title, path }]}/>
+        <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '시공사례', path: '/cases/' }, { name: record.title, path }]} schema={{ description: record.summary, entities: [article] }} />
         <h1>{record.title}</h1>
         <p className="lede">{record.summary}</p>
         <h2>설치 요청</h2>
@@ -211,6 +219,5 @@ function ArchivedCase({ record }: { record: ReturnType<typeof publicAreaCases>[n
           {guide && <Link href={handbookPath(guide.slug)} className="btn btn-outline">{guide.title}</Link>}
         </div>
       </main>
-      <JsonLd data={fieldArticleJsonLd({ path, headline: record.title, description: record.summary, section: '자동문 설치·교체' })}/>
     </PublicShell>;
 }

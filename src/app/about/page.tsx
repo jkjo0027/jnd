@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
 import Icon from '@/components/Icon';
-import { pageMeta, orgJsonLd, JsonLd } from '@/lib/seo';
+import { pageMeta } from '@/lib/seo';
 import { BRAND, INFO } from '@/lib/site';
 import { AGENCY, HIST, QUOTE, STEPS } from '@/content/site-data';
 import { consultPhones, smsPhone } from '@/lib/gate';
@@ -62,7 +62,6 @@ export default function About() {
           <dt>이메일</dt><dd>{INFO.email}</dd>
         </dl>
       </main>
-      <JsonLd data={orgJsonLd()} />
     </PublicShell>
   );
 }

@@ -18,7 +18,8 @@ import { INFO } from '@/lib/site';
 import { SAFETY } from '@/content/gen/blocks-common';
 import { REGIONS, type ServiceId } from '@/content/gen/compose';
 import { regionPath } from '@/lib/links';
-import { JsonLd, serviceJsonLd } from '@/lib/seo';
+import { serviceJsonLd } from '@/lib/seo';
+import { faqJsonLd } from '@/seo/entity-jsonld';
 import AuthoredPageView from '@/components/AuthoredPage';
 import { liveByPath } from '@/lib/server/content';
 export const dynamicParams = true;
@@ -73,10 +74,11 @@ export default async function ServiceDetail({ params }: {
         .map((r) => ({ t: linkSvc === s.id ? r.short : `${r.short} 자동문 수리`, href: regionPath(r.province, r.rid, linkSvc) })).filter((x) => isPublicPath(x.href.split('#')[0])).slice(0, 8)
         .concat([{ t: '서울 전체 지역', href: '/areas/seoul/' }, { t: '경기 전체 지역', href: '/areas/gyeonggi/' }].filter((x) => isPublicPath(x.href.split('#')[0])));
     const hs = Array.from(s.id).reduce((a, c) => (Math.imul(a, 31) + c.charCodeAt(0)) >>> 0, 7);
-    const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faqIdx.map((i) => FAQ[i]).filter(Boolean).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+    const faqs = s.faqIdx.map(i => FAQ[i]).filter(Boolean);
     return (<PublicShell>
       <main className="page-narrow svcd">
-        <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '서비스', path: '/services/' }, { name: s.h1, path: s.path }]}/>
+        <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '서비스', path: '/services/' }, { name: s.h1, path: s.path }]}
+          schema={{ description: s.lead, entities: [serviceJsonLd(s), ...faqJsonLd(faqs)] }} />
         <span className="ic"><Icon name={s.icon}/></span>
         <h1>{s.h1}</h1>
         <p className="lede">{s.lead}</p>
@@ -145,7 +147,6 @@ export default async function ServiceDetail({ params }: {
           <Link href="/contact/#inquiry" className="btn btn-g100">문의 남기기</Link>
         </div>
       </main>
-      <JsonLd data={[serviceJsonLd(s), faqLd]}/>
     </PublicShell>);
 }
 

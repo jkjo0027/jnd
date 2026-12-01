@@ -3,7 +3,7 @@ import { SITE_URL } from '@/lib/site';
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: ['Yeti', '*'].map(userAgent => ({
+    rules: ['Yeti', 'NaverBot', 'Googlebot', 'Bingbot', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Applebot', '*'].map(userAgent => ({
       userAgent,
       allow: '/',
       disallow: ['/admin/', '/api/', '/preview/'],

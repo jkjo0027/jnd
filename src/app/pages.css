@@ -325,3 +325,9 @@ a.hub-cell:hover{background:var(--blue-50);text-decoration:none;color:var(--ink)
 .au p.b,.au ul.b{font-size:var(--fs-b);line-height:1.8;color:var(--g700);margin:0 0 14px}.au ul.b{padding-left:20px}
 .au-photos{display:grid;grid-template-columns:1fr;gap:16px;margin:24px 0 32px}.au-photos figure{margin:0}.au-photos img{width:100%;height:auto;border-radius:var(--r-l);background:var(--g100)}.au-photos figcaption{margin-top:8px;font-size:var(--fs-c);color:var(--g600)}
 .au dl.meta{display:grid;grid-template-columns:120px 1fr;gap:8px 16px;margin:0 0 32px;font-size:var(--fs-s)}.au dl.meta dt{font-weight:700;color:var(--g600)}.au dl.meta dd{margin:0}
+
+.rd-table-wrap { overflow-x: auto; margin: 16px 0; }
+.rd-checks { width: 100%; min-width: 34rem; border-collapse: collapse; text-align: left; }
+.rd-checks caption { text-align: left; font-weight: 700; margin-bottom: 8px; }
+.rd-checks th, .rd-checks td { padding: 12px; border: 1px solid var(--g200); vertical-align: top; }
+.rd-checks thead th { background: var(--g50); }

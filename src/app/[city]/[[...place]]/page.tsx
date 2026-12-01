@@ -12,7 +12,8 @@ import { neighborhoodCases, neighborhoodPath, neighborhoodsFor } from '@/content
 import { publicCases } from '@/lib/gate';
 import { isPublicPath } from '@/lib/registry';
 import { pageMeta } from '@/lib/seo';
-import { INFO } from '@/lib/site';
+import { abs, INFO } from '@/lib/site';
+import { ORGANIZATION_ID } from '@/seo/entity-jsonld';
 
 type Route = { city: string; place?: string[] };
 
@@ -63,23 +64,26 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
   const cases = [...neighborhoodCases(local.cases), ...publicCases().filter(c => local.cases.includes(c.id))
     .map(c => ({ href: `/cases/${c.id}/`, title: `${c.place} ${c.title}`, work: c.act }))];
   const cityName = region.label;
+  const title = `${cityName} ${local.name} 자동문 수리·설치`;
+  const lead = local.repair;
   return <PublicShell pinned={pinned}>
     <main className="page-narrow svcd">
       <Breadcrumb items={[
         { name: '홈', path: '/' }, { name: '경기도 출장 지역', path: '/areas/gyeonggi/' },
         { name: cityName, path: cityPath }, { name: local.name, path },
-      ]} />
-      <h1>{cityName} {local.name} 자동문 수리·설치</h1>
-      <p className="lede">{local.site}에 맞춘 출장 상담과 설치 실측 안내입니다. 방문 일정을 잡을 때는 도로명 주소와 출입구 위치를 알려 주세요.</p>
+      ]} schema={{ name: title, description: lead, entities: [{
+        '@type': 'Service', '@id': abs(path) + '#service', name: title, description: lead, url: abs(path),
+        provider: { '@id': ORGANIZATION_ID }, areaServed: { '@type': 'AdministrativeArea', name: `${cityName} ${local.name}` },
+      }] }} />
+      <h1>{title}</h1>
+      <p id="repair" className="lede">{lead}</p>
       <dl className="meta"><dt>출장 지역</dt><dd>{region.name} {region.regionId === 'r48' ? local.group + ' ' : ''}{local.name}</dd>
         <dt>상담 시간</dt><dd>{INFO.hours}</dd><dt>출장비</dt><dd>{INFO.fee}</dd></dl>
       <nav className="related" aria-label="수리·설치 바로가기">
         <a href="#repair">고장 접수</a><a href="#install">설치·교체 실측</a>
         {cases.length > 0 && <a href="#local-cases">공개 작업 사례</a>}
       </nav>
-      <h2 id="repair">{local.site} 수리 접수</h2>
-      <p className="a">{local.repair}</p>
-      <h2 id="install">자동문 설치·교체 실측 준비</h2>
+      <h2 id="install">{local.site}에서 설치할 때 무엇을 확인하나요?</h2>
       <p className="a">{local.install}</p>
       {cases.length > 0 && <section id="local-cases"><h2>{local.name} 공개 작업 사례</h2>
         <div className="case-list-sm">{cases.map(c => <Link key={c.href} className="case-sm" href={c.href}>
@@ -88,7 +92,7 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
       </section>}
       {guides.length > 0 && <section><h2>출입구 상태에 맞는 추가 점검</h2>
         <div className="case-list-sm">{guides.map(article => article && <Link key={article.slug} className="case-sm" href={handbookPath(article.slug)}>
-          <span className="tx"><strong>{article.title}</strong><span style={{ display: 'block', marginTop: 6 }}>{article.answer}</span></span>
+          <span className="tx"><strong>{article.title}</strong></span>
         </Link>)}</div>
       </section>}
       <p><Link href={`${cityPath}#neighborhoods`}>{cityName} 전체 읍·면·동 자동문 출장 안내</Link></p>

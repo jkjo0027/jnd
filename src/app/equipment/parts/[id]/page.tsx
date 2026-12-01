@@ -4,9 +4,23 @@ import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
 import { partGroups, partPath, partVariants, publicParts } from '@/content/parts';
 import { partComparisons } from '@/content/part-comparisons';
-import { branchCasePath, casesForPartGroup } from '@/content/branch-cases';
+import { branchCasePath, casesForPartGroup, publicBranchCases } from '@/content/branch-cases';
 import { pageMeta } from '@/lib/seo';
+import { abs } from '@/lib/site';
+import { handbookArticle, handbookPath } from '@/content/handbook';
+import partEditorial from '@/content/part-editorial.json';
+import { faqJsonLd } from '@/seo/entity-jsonld';
 import '../../../handbook/handbook.css';
+
+type Editorial = {
+  lead: string;
+  decision: string;
+  specs?: { label: string; value: string; source: string }[];
+  references?: { id: string; reason: string }[];
+  cases?: string[];
+  faq?: { q: string; a: string }[];
+};
+const editorialById: Record<string, Editorial | undefined> = partEditorial;
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -18,7 +32,7 @@ export async function generateMetadata({ params }: Props) {
   const part = publicParts.find(item => item.id === id);
   return part ? pageMeta({
     title: `${part.title} 식별과 점검`,
-    description: partComparisons[id]?.check ?? `${part.title}의 사진과 판매 목록 표기를 확인하세요. ${partGroups[part.category].role}`,
+    description: editorialById[id]?.lead ?? partComparisons[id]?.check ?? `${part.title}의 사진과 판매 목록 표기를 확인하세요. ${partGroups[part.category].role}`,
     path: partPath(id),
     image: { src: part.photo, alt: `${part.title} 제이앤디몰 제품 사진`, width: 1024, height: 1024 },
   }) : {};
@@ -30,10 +44,17 @@ export default async function CatalogPartPage({ params }: Props) {
   if (!part) notFound();
   const group = partGroups[part.category];
   const comparison = partComparisons[id];
+  const editorial = editorialById[id];
+  const guide = editorial && handbookArticle(group.guide);
   const variants = comparison?.alternatives.length
     ? comparison.alternatives.flatMap(peer => publicParts.filter(item => item.id === peer))
     : partVariants(part).slice(0, 2);
   const brand = part.brand;
+  const description = editorial?.lead ?? comparison?.check ?? group.role;
+  const sourcedCases = editorial?.cases?.flatMap(path =>
+    publicBranchCases.filter(record => branchCasePath(record.slug) === path)) ?? [];
+  const references = editorial?.references?.flatMap(ref =>
+    publicParts.filter(part => part.id === ref.id).map(part => ({ ...ref, title: part.title }))) ?? [];
   const relatedCase = brand
     ? casesForPartGroup(part.category).find(record => record.equipment.includes(brand))
     : undefined;
@@ -42,17 +63,22 @@ export default async function CatalogPartPage({ params }: Props) {
       { name: '홈', path: '/' },
       { name: '장비 모델 확인', path: '/equipment/' },
       { name: part.title, path: partPath(id) },
-    ]}/>
+    ]} schema={{ description, entities: [{
+      '@type': 'Product', '@id': abs(partPath(id)) + '#product', name: part.title, description,
+      image: abs(part.photo), sku: id,
+      ...(brand ? { brand: { '@type': 'Brand', name: brand } } : {}),
+      ...(part.models.length === 1 ? { model: part.models[0] } : {}),
+    }, ...faqJsonLd(editorial?.faq ?? [])] }} />
     <p className="handbook-eyebrow">{group.title}</p>
     <h1>{part.title}</h1>
-    {comparison && <p className="handbook-lead">{comparison.check}</p>}
+    {(editorial || comparison) && <p className="handbook-lead">{editorial?.lead ?? comparison?.check}</p>}
     <section className="handbook-topic">
-      <h2>기존 부품과 대조할 정보</h2>
+      <h2>{editorial ? '교체 범위를 어떻게 정하나요?' : '기존 부품과 대조할 정보'}</h2>
+      {editorial && <p>{editorial.decision}</p>}
       <figure className="equipment-photo">
         {/* The same business publishes this product photo in its public Cafe24 catalog. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={part.photo} alt={`${part.title} 제이앤디몰 제품 사진`} width={520} height={364} referrerPolicy="no-referrer"/>
-        <figcaption>제이앤디몰에 공개된 제품 사진</figcaption>
+        {!editorial && <figcaption>제이앤디몰에 공개된 제품 사진</figcaption>}
       </figure>
       <dl className="equipment-facts">
         <dt>제품 표기</dt><dd>{part.title}</dd>
@@ -61,7 +87,20 @@ export default async function CatalogPartPage({ params }: Props) {
         {part.variants.length > 0 && <><dt>표기된 구성과 옵션</dt><dd>{part.variants.join(' · ')}</dd></>}
         <dt>공개 원자료</dt><dd><a href={part.source}>제이앤디몰에서 해당 제품 상세 보기</a> · 상품 번호 {id}</dd>
       </dl>
-      {variants.length > 0 && <>
+      {!!editorial?.specs?.length && <>
+        <h2>제조사 자료에서 확인되는 항목</h2>
+        <dl className="equipment-facts">{editorial.specs.map(spec => <div key={spec.label} style={{ display: 'contents' }}>
+          <dt>{spec.label}</dt><dd>{spec.value}</dd>
+        </div>)}</dl>
+        <ul className="handbook-checks">{[...new Set(editorial.specs.map(spec => spec.source))].map(source =>
+          <li key={source}><a href={source}>제조사 사양과 설치 조건 확인</a></li>)}</ul>
+      </>}
+      {references.length > 0 ? <>
+        <h2>주문 전에 비교할 부품</h2>
+        <ul className="handbook-checks">{references.map(ref => <li key={ref.id}>
+          <Link href={partPath(ref.id)}>{ref.title}</Link><p>{ref.reason}</p>
+        </li>)}</ul>
+      </> : variants.length > 0 && <>
         <h2>함께 대조할 부품</h2>
         <ul className="handbook-checks">{variants.map(item => <li key={item.id}>
           <Link href={partPath(item.id)}>{item.title}</Link>
@@ -69,14 +108,25 @@ export default async function CatalogPartPage({ params }: Props) {
       </>}
       <div className="handbook-links">
         <Link href={`/equipment/#parts-${part.category}`}>{group.title} 선택 기준과 목록</Link>
+        {guide && <Link href={handbookPath(guide.slug)}>{guide.title}</Link>}
         <Link href="/contact/#inquiry">점검 문의</Link>
       </div>
     </section>
-    {relatedCase && <section className="handbook-category">
-      <h2>{group.title} 관련 작업 기록</h2>
+    {sourcedCases.length > 0 ? <section className="handbook-category">
+      <h2>이 모델을 사용한 작업 기록</h2>
+      {sourcedCases.map(record => <article key={record.slug}>
+        <h3><Link href={branchCasePath(record.slug)}>{record.title}</Link></h3>
+        <p>{record.work}</p><p>{record.result}</p>
+      </article>)}
+    </section> : relatedCase && <section className="handbook-category">
+      <h2>{group.title} {editorial ? '작업 유형 참고' : '관련 작업 기록'}</h2>
       <Link className="handbook-card" href={branchCasePath(relatedCase.slug)}>
-        <h3>{relatedCase.title}</h3><p>{relatedCase.summary}</p>
+        <h3>{relatedCase.title}</h3>{!editorial && <p>{relatedCase.summary}</p>}
       </Link>
+    </section>}
+    {!!editorial?.faq?.length && <section className="handbook-category">
+      <h2>{part.models[0] ?? part.title} 교체 전 자주 묻는 질문</h2>
+      {editorial.faq.map(({ q, a }) => <article key={q}><h3>{q}</h3><p>{a}</p></article>)}
     </section>}
   </main></PublicShell>;
 }
