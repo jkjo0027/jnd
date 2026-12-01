@@ -16,6 +16,9 @@ import { SVCS } from '@/content/site-data';
 import { SERVICES } from '@/content/services';
 import { isPublicPath } from '@/lib/registry';
 import { handbookArticle, handbookPath } from '@/content/handbook';
+import { gyeonggiRegionForCase } from '@/content/gyeonggi-fieldwork';
+import { GYEONGGI } from '@/content/gen/regions-gyeonggi';
+import { neighborhoodPath, neighborhoodsFor } from '@/content/local-neighborhoods';
 import { regionLink } from '@/lib/links';
 import AuthoredPageView from '@/components/AuthoredPage';
 import { liveByPath } from '@/lib/server/content';
@@ -75,6 +78,7 @@ export default async function CaseDetail({ params }: {
     const svcPage = SERVICES.find((s) => s.id === c.svc && isPublicPath(s.path));
     const others = publicCases().filter((x) => x.id !== c.id && x.kind === c.kind).slice(0, 3);
     const rl = regionLink(c.province, c.regionId);
+    const neighborhoods = c.regionId ? caseNeighborhoods(c.regionId, rl.href, c.id) : [];
     const steps = [{ k: c.kind === 'repair' ? '증상' : '설치 요청', v: c.sym, icon: 'circle-alert', n: '01' }, { k: '점검', v: c.check, icon: 'search', n: '02' }, { k: '조치', v: c.act, icon: 'wrench', n: '03' }, { k: '결과', v: c.res, icon: 'circle-check', n: '04' }];
     return (<PublicShell>
       <main className="page-narrow cased">
@@ -103,6 +107,7 @@ export default async function CaseDetail({ params }: {
           <TelLink className="btn btn-primary"><Icon name="phone" size={20}/>전화 상담 <RollingPhone h={24}/></TelLink>
           {svcPage && <Link href={svcPage.path} className="btn btn-outline">{svcPage.h1} 안내</Link>}
           <Link href={rl.href} className="btn btn-outline">{c.area} 지역 안내 보기</Link>
+          {neighborhoods.map(local => <Link key={local.href} href={local.href} className="btn btn-outline">{local.name} 자동문 출장 안내</Link>)}
         </div>
         {others.length > 0 && (<>
             <h2>다른 사례</h2>
@@ -119,11 +124,21 @@ export default async function CaseDetail({ params }: {
 
 export const dynamic = 'force-dynamic';
 
+function caseNeighborhoods(rid: string, cityPath: string, slug: string) {
+    return neighborhoodsFor(rid).filter(local => local.cases.includes(slug))
+        .map(local => ({ name: local.name, href: neighborhoodPath(cityPath, local.name) }))
+        .filter(local => isPublicPath(local.href));
+}
+
 function BranchCaseDetail({ record }: { record: BranchCase }) {
     const category = casePartGroups[record.category] ?? record.category;
     const group = partGroups[category];
     const guide = group && handbookArticle(group.guide);
     const related = casesForPartGroup(category).filter(item => item.slug !== record.slug).slice(0, 3);
+    const rid = gyeonggiRegionForCase(record.slug);
+    const region = GYEONGGI.find(item => item.rid === rid);
+    const city = region && regionLink('gyeonggi', region.rid);
+    const neighborhoods = region && city?.published ? caseNeighborhoods(region.rid, city.href, record.slug) : [];
     return <PublicShell>
       <main className="page-narrow cased">
         <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '시공사례', path: '/cases/' }, { name: record.title, path: branchCasePath(record.slug) }]}/>
@@ -137,6 +152,13 @@ function BranchCaseDetail({ record }: { record: BranchCase }) {
         <h2>비슷한 현장에서 상담할 때</h2>
         <p>{record.handoff}</p>
         <p className="ref-note">블로그 게시일 <time dateTime={record.posted}>{record.posted}</time> · <a href={record.source}>제이앤디시스템 화성점 원문과 현장 사진 보기</a></p>
+        {region && city?.published && <section aria-label="이 사례의 출장 지역">
+          <h2>같은 지역의 출장 안내</h2>
+          <div className="related">
+            <Link href={city.href}>{region.short} 자동문 수리·설치</Link>
+            {neighborhoods.map(local => <Link key={local.href} href={local.href}>{local.name} 자동문 출장 안내</Link>)}
+          </div>
+        </section>}
         <div className="cta-box">
           <Link href={record.kind === 'repair' ? '/services/repair/' : '/services/install/'} className="btn btn-outline">서비스 안내</Link>
           {group && <Link href={`/equipment/#parts-${category}`} className="btn btn-outline">{group.title} 확인</Link>}
