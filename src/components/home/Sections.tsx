@@ -113,6 +113,7 @@ export function Areas({ number = '06' }: { number?: string }) {
           <div><p className="sec-num">{number}</p><h2 className="sec-h2">출장 지역</h2></div>
           <p className="sec-lede">평택 본사에서 화성·수원·용인을 주로 다니고, 서울·경기 수도권과 충청권까지 출장 가요. 경기도권은 당일·긴급 출장이 가능해요. 지역을 누르면 해당 지역 안내로 이동해요.</p>
         </div>
+        <p><Link href="/areas/gyeonggi/" className="btn btn-outline">경기도 31개 시·군 자동문 출장 안내</Link></p>
         <div className="areas-cols">
           {CITIES.map((c) => {
             const cl = cityLink(c);

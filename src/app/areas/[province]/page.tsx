@@ -17,7 +17,7 @@ import { gyeonggiCasesFor, gyeonggiFieldwork } from '@/content/gyeonggi-fieldwor
 import { REGIONS, SERVICE_IDS, SERVICE_BLOCKS } from '@/content/gen/compose';
 const P = {
     seoul: { name: '서울', path: '/areas/seoul/', title: '서울 자동문 수리·설치 | 25개 자치구 출장 안내 | 제이앤디시스템', description: '서울 25개 자치구 상가·병원·사무실·공용현관 자동문 수리와 설치. 자치구별 현장 특성, 출장 범위, 수리·설치 상담과 확인된 센서·모터 작업 안내. 평택 본사 기사 직접 출장.', lead: '서울 25개 자치구 전역에 평택 본사 기사가 직접 출장해요. 테헤란로 오피스, 홍대·연남 상권, 노원·목동 대단지 아파트, 가산·구로 지식산업센터처럼 자치구마다 현장 특성이 달라 자치구별 안내 페이지를 따로 두었어요. 금천구·용산구 등 실제 수리 사례가 있어요.' },
-    gyeonggi: { name: '경기', path: '/areas/gyeonggi/', title: '경기 자동문 수리·설치 | 31개 시·군 출장 안내 | 제이앤디시스템', description: '경기 31개 시·군 자동문 수리·설치. 평택 본사에서 31개 시·군 출장 상담. 용인·평택 읍·면·동별 수리·설치 준비와 수원·화성·성남 등 지역별 공개 작업 기록을 확인하세요.', lead: '평택 진위면 본사에서 경기도 31개 시·군의 자동문 수리·설치를 상담합니다. 용인과 평택은 읍·면·동별로 출입구 조건과 접수 방법을 안내합니다. 수원·화성·오산 등에서 진행한 공개 작업은 해당 시·군 안내에서 확인할 수 있습니다. 당일 방문 가능 여부는 접수할 때 안내해요.' },
+    gyeonggi: { name: '경기도', path: '/areas/gyeonggi/', title: '경기도 자동문 수리·설치 | 31개 시·군 출장 | 제이앤디시스템', description: '경기도 31개 시·군 자동문 출장 수리·설치. 용인·평택 읍·면·동별 접수와 수원·화성·성남 등 지역별 시공사례를 확인하세요.', lead: '평택 진위면 본사에서 경기도 31개 시·군의 자동문 수리·설치를 상담합니다. 문이 안 열리거나 닫히다 다시 열린다면 해당 지역의 고장 접수 안내를, 새 문이나 교체를 알아본다면 설치 실측 항목을 확인하세요. 당일 방문 가능 여부는 접수할 때 안내해요.' },
 } as const;
 type Prov = keyof typeof P;
 export const dynamicParams = false;
@@ -50,12 +50,13 @@ export default async function ProvinceHub({ params }: {
         <h1 style={{ margin: '0 0 16px', fontSize: 'var(--fs-d)', letterSpacing: '-0.035em', fontWeight: 800, lineHeight: 1.2 }}>{p.name} 자동문 수리·설치</h1>
         <p style={{ margin: '0 0 40px', fontSize: 'var(--fs-3)', lineHeight: 1.6, color: 'var(--g600)', maxWidth: 760 }}>{p.lead}</p>
         {prov === 'gyeonggi' && <div className="related">
-          <Link href="/용인/#neighborhoods">용인 읍·면·동 안내</Link>
-          <Link href="/평택/#neighborhoods">평택 읍·면·동 안내</Link>
+          <Link href="/용인/#neighborhoods">용인 39개 읍·면·동 출장 안내</Link>
+          <Link href="/평택/#neighborhoods">평택 26개 읍·면·동 출장 안내</Link>
+          <a href="#local-areas">31개 시·군에서 출장 지역 찾기</a>
         </div>}
         <h2 style={{ margin: '0 0 16px', fontSize: 'var(--fs-3)', fontWeight: 800 }}>서비스</h2>
         <div className="related">{svcs.map((s) => <Link key={s.id} href={s.path}>{s.h1}<Icon name="arrow-right" size={14}/></Link>)}</div>
-        <h2 style={{ margin: '0 0 8px', fontSize: 'var(--fs-3)', fontWeight: 800 }}>{p.name} 지역별 안내</h2>
+        <h2 id="local-areas" style={{ margin: '0 0 8px', fontSize: 'var(--fs-3)', fontWeight: 800 }}>{p.name} 지역별 안내</h2>
         <p style={{ margin: '0 0 24px', fontSize: 'var(--fs-s)', lineHeight: 1.6, color: 'var(--g600)' }}>지역 이름을 누르면 수리·설치 상담을 함께 볼 수 있어요. 설치 링크는 같은 지역 안내의 설치 준비 항목으로 이동하며, 공개된 전문 작업 안내가 있으면 함께 표시합니다.</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(100%,320px),1fr))', gap: 12, marginBottom: 48 }}>
           {regions.map((r) => {
@@ -70,7 +71,7 @@ export default async function ProvinceHub({ params }: {
                 <p style={{ margin: '0 0 12px', fontSize: 'var(--fs-s)', lineHeight: 1.65, color: 'var(--g700)' }}>{r.profile.split('. ')[0]}.</p>
                 {field && main && <p><Link href={`${main.p}#field-checks`}>{field.check.site} 점검·실측 안내</Link></p>}
                 {example && <p><Link href={example.href}>{example.title}</Link></p>}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{links.map((x) => <Link key={x.p} href={x.p} className="tag" style={{ textDecoration: 'none' }}>{SERVICE_BLOCKS[x.s].label.replace('자동문 ', '')}</Link>)}</div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{links.map((x) => <Link key={x.p} href={x.p} className="tag" style={{ textDecoration: 'none' }}>{prov === 'gyeonggi' && (x.s === 'repair' || x.s === 'install') ? `${r.short} ${SERVICE_BLOCKS[x.s].label}` : SERVICE_BLOCKS[x.s].label.replace('자동문 ', '')}</Link>)}</div>
               </article>);
         })}
         </div>

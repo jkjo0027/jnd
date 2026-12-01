@@ -93,6 +93,7 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
       { ...s, n: cityCases.length || records.length ? '09-1' : s.n },
     ] : [s]).filter(s => (s.id !== 's-faq' || questions.length) && (s.id !== 's-case' || referenceCases.length))
     .map(s => s.id === 's-case' ? { ...s, h2: localEvidence ? '이 지역 작업 사진과 비교 사례' : '작업 범위를 비교할 다른 지역 사례' } : s);
+  const caseAnchor = cityCases.length ? 'local-cases' : records.length ? 's-record' : 's-case';
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
   const serviceLd = { '@context': 'https://schema.org', '@type': 'Service', name: g.h1, serviceType: g.label, areaServed: { '@type': 'AdministrativeArea', name: `${provName} ${g.region.name}` }, provider: { '@id': abs('/#org') }, url: abs(g.path), availableChannel: { '@type': 'ServiceChannel', serviceUrl: abs('/contact/'), servicePhone: { '@type': 'ContactPoint', telephone: '+82-' + pinned, availableLanguage: ['ko'] } } };
   return (
@@ -111,6 +112,12 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                   <a href={'tel:' + pinned} className="btn btn-primary"><Icon name="phone" />전화 상담 {pinned}</a>
                   <Link href="/contact/#inquiry" className="btn ghost">문의 남기기</Link>
                 </div>
+                {fieldwork && <nav className="acts" aria-label="수리·설치 바로가기">
+                  <a className="btn ghost" href="#field-checks">수리 접수</a>
+                  <a className="btn ghost" href="#install">설치 견적 준비</a>
+                  {(cityCases.length > 0 || records.length > 0 || localEvidence) && <a className="btn ghost" href={`#${caseAnchor}`}>이 지역 작업 사례</a>}
+                  {neighborhoods.length > 0 && <a className="btn ghost" href="#neighborhoods">읍·면·동별 출장</a>}
+                </nav>}
               </div>
               <dl>
                 <div><dt>출장 범위</dt><dd>{g.region.name} 전체{g.aliases.length ? ` · ${g.aliases.slice(0, 4).join('·')}${g.aliases.length > 4 ? ' 등' : ''}` : ''}</dd></div>
@@ -140,7 +147,7 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                 </>}
                 {s.id === 'neighborhoods' && neighborhoodGroups.map(group => <div key={group} id={group}>
                   <h3>{g.rid === 'r53' ? `${group} 생활권` : group}</h3>
-                  <div className="related">{neighborhoods.filter(r => r.group === group).map(r => <Link key={r.name} href={neighborhoodPath(g.path, r.name)}>{r.name}</Link>)}</div>
+                  <div className="related">{neighborhoods.filter(r => r.group === group).map(r => <Link key={r.name} href={neighborhoodPath(g.path, r.name)} aria-label={`${g.region.short} ${r.name} 자동문 출장 안내`}>{r.name}</Link>)}</div>
                 </div>)}
                 {s.id === 'local-cases' && <>
                   <div className="case-list-sm">{cityCases.map(c => <Link key={c.slug} href={c.href} className="case-sm">
