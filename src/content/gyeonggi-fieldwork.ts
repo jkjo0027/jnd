@@ -53,6 +53,25 @@ export const gyeonggiFieldwork: Record<string, RegionFieldwork> = {
 
 const fieldCaseBySlug = new Map(publicBranchCases.map(c => [c.slug, c]));
 
+// One meaningful title detail per city, drawn from the field checks or the published work below.
+export const gyeonggiSearchTopic: Record<string, string> = {
+  r26: '비 맞는 외부 출입구', r27: '일산 전시·상가 출입구', r28: '카드키·잠금 연동',
+  r29: '멈춤·롤러 소음', r30: '상가 문틀·바닥 실측', r31: '공동현관 보행문',
+  r32: '닫힘 불량·안전센서', r33: '산업시설 출입문', r34: '운반 통로 폭 실측',
+  r35: '조명과 센서 반응', r36: '생산동 연결 출입구', r37: '판교 업무시설·카드키',
+  r38: '상가 스위치·슬라이딩', r39: '배곧 상가·정왕 작업장', r40: '바닥 마찰·구동부',
+  r41: '물류·공장 보행 출입구', r42: '유리문 교체·롤러', r43: '적재 구간 센서',
+  r44: '바람·외부 배수', r45: '물류 출입문과 카트', r46: '간헐 고장·공사 준비',
+  r47: '세교 상가·단종 부품', r48: '처인·기흥·수지 출장', r49: '컨트롤러·번호키',
+  r50: '민락 상가 감지 범위', r51: '하역장 보행 출입문', r52: '운정 상가·문 마찰음',
+  r53: '진위 본사 출장', r54: '공장 출입구 바닥 마찰', r55: '미사 상가 센서·에어커튼',
+  r56: '동탄·병점·봉담 출장',
+};
+
+export function gyeonggiRegionForCase(slug: string) {
+  return Object.keys(gyeonggiFieldwork).find(rid => gyeonggiFieldwork[rid].cases?.includes(slug));
+}
+
 export function gyeonggiCasesFor(rid: string) {
   return (gyeonggiFieldwork[rid]?.cases ?? []).flatMap(slug => {
     const record = fieldCaseBySlug.get(slug);
