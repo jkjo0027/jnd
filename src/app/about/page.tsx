@@ -12,6 +12,7 @@ export const metadata: Metadata = pageMeta({
   title: '업체 소개 | 2018년 평택 설립 자동문 설치·수리 전문 | 제이앤디시스템',
   description: '제이앤디시스템은 2018년 평택에서 시작한 자동문 설치·수리 전문기업입니다. 자체 브랜드 스피드자동문 오퍼레이터·컨트롤러·스위치를 설계·공급하고, 수도권 전역 출장과 1년 무상 A/S를 제공합니다.',
   path: '/about/',
+  image: { src: '/photos/about-front-1280.webp', alt: '푸른색 유리 출입구의 정면 자동문과 상부 감지 센서', width: 1280, height: 853 },
 });
 
 export default function About() {
