@@ -30,12 +30,14 @@ export async function generateMetadata({ params }: { params: Promise<Route> }): 
   const result = resolveRoute(await params);
   if (!result) return {};
   const { region, local, path } = result;
+  const matchingPhoto = publicCases().find(c => c.regionId === region.regionId && (!local || local.cases.includes(c.id)));
+  const image = matchingPhoto ? { src: matchingPhoto.img, alt: `${matchingPhoto.place} ${matchingPhoto.title}` } : undefined;
   if (local) {
     const area = region.regionId === 'r48' ? `${local.group} ${local.name}` : local.name;
     return pageMeta({
       title: `${region.label} ${local.name} 자동문 수리·설치 | 제이앤디시스템`,
       description: `${region.label} ${area} 자동문 출장. ${local.site}의 고장 접수와 설치 실측 안내. ${local.repair}`,
-      path,
+      path, image,
     });
   }
   const page = composeRegionPage(region.regionId, 'repair');
@@ -43,7 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<Route> }): 
   const topic = gyeonggiSearchTopic[region.regionId];
   return pageMeta({
     title: topic ? `${region.label} 자동문 수리·설치 · ${topic} | 제이앤디시스템` : page.title,
-    description: page.description, path,
+    description: page.description, path, image,
   });
 }
 
