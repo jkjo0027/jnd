@@ -8,7 +8,7 @@ import AuthoredPageView from '@/components/AuthoredPage';
 import { liveByPath } from '@/lib/server/content';
 export const dynamicParams = true;
 export function generateStaticParams() {
-    return allRegionPages().filter((g) => isPublicPath(g.path)).map((g) => ({ province: g.province, rid: g.rid, service: g.service }));
+    return allRegionPages().filter((g) => g.path.startsWith('/areas/') && isPublicPath(g.path)).map((g) => ({ province: g.province, rid: g.rid, service: g.service }));
 }
 export async function generateMetadata({ params }: {
     params: Promise<{
