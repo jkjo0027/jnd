@@ -2,6 +2,7 @@ import { SEOUL } from './regions-seoul';
 import { GYEONGGI } from './regions-gyeonggi';
 import { visitNotes } from './visit-notes';
 import { areaRecords } from '@/content/area-records';
+import { gyeonggiCityBySlug, gyeonggiCityPath } from '@/content/gyeonggi-paths';
 import { REPAIR } from './blocks-repair';
 import { INSTALL } from './blocks-install';
 import { SENSOR } from './blocks-sensor';
@@ -68,6 +69,11 @@ export function composeRegionPage(rid: string, service: ServiceId): GeneratedPag
   const locations = region.dongs.slice(0, 3).join('·');
   const note = visitNotes[rid];
   const localRecord = service === 'repair' ? areaRecords(rid)[0] : undefined;
+  const cityDescription = rid === 'r48'
+    ? '용인 처인구·기흥구·수지구 자동문 출장 수리·설치. 양지·남사·동천·상하 현장 작업과 39개 읍·면·동별 점검 및 실측 준비를 볼 수 있습니다.'
+    : rid === 'r53'
+      ? '평택 진위면 본사에서 출장 상담. 지산동 구동부 수리, 모터 교체 등 실제 작업과 고덕1·2동·포승읍을 포함한 26개 읍·면·동별 안내를 볼 수 있습니다.'
+      : undefined;
   const firstRepairSentence = note?.repair.split(/(?<=\.)\s/, 1)[0];
   const repairDescription = localRecord
     ? `${localRecord.site} 자동문 설치 기록과 ${region.short} 수리 상담 준비를 확인하세요.`
@@ -81,7 +87,7 @@ export function composeRegionPage(rid: string, service: ServiceId): GeneratedPag
       : undefined;
   const lead = specialtyLead ?? note?.[service === 'install' ? 'install' : 'repair'] ?? region.access;
   const pageId = `${rid.toUpperCase()}-${service}`;
-  const path = `/areas/${region.province}/${rid}/${service}/`;
+  const path = (service === 'repair' ? gyeonggiCityPath(rid) : undefined) ?? `/areas/${region.province}/${rid}/${service}/`;
   const sections: GenSection[] = [
     { id: 's-scope', n: '01', h2: `${region.name} 출장 범위와 지역 특성`, paras: [region.profile] },
     { id: 's-service', n: '02', h2: `${region.short} ${B.label} 안내`, paras: [PARTS_NOTES[service]] },
@@ -98,13 +104,16 @@ export function composeRegionPage(rid: string, service: ServiceId): GeneratedPag
   ];
   return {
     pageId, rid, province: region.province, service, path,
-    h1: service === 'repair' ? `${region.short} 자동문 수리·설치 상담` : `${region.short} ${B.label}`, title: service === 'repair' ? `${region.name} 자동문 수리·설치 | 출장 범위와 현장 준비 | 제이앤디시스템` : service === 'install' ? `${region.name} 자동문 설치 | 출입구 실측·설치 범위 | 제이앤디시스템` : fill(pick(TITLE_FRAMES, 19), m), description: service === 'repair' ? repairDescription : service === 'install' ? `${region.name} ${B.label}. ${locations} 등 출장 범위와 출입구 실측, 기존 문 철거 범위, 설치 견적 준비를 확인하세요.` : `${region.name} ${B.label}. ${locations} 등 출장 범위와 현장 점검, 부품 교체 판단 및 상담 준비물을 확인하세요.`,
+    h1: service === 'repair' ? `${region.short} 자동문 수리·설치 상담` : `${region.short} ${B.label}`, title: service === 'repair' ? `${region.name} 자동문 수리·설치 | 출장 범위와 현장 준비 | 제이앤디시스템` : service === 'install' ? `${region.name} 자동문 설치 | 출입구 실측·설치 범위 | 제이앤디시스템` : fill(pick(TITLE_FRAMES, 19), m), description: service === 'repair' ? (cityDescription ?? repairDescription) : service === 'install' ? `${region.name} ${B.label}. ${locations} 등 출장 범위와 출입구 실측, 기존 문 철거 범위, 설치 견적 준비를 확인하세요.` : `${region.name} ${B.label}. ${locations} 등 출장 범위와 현장 점검, 부품 교체 판단 및 상담 준비물을 확인하세요.`,
     lead, region, label: service === 'repair' ? '자동문 수리·설치' : B.label, noun: B.noun, icon: B.icon, aliases, sections, related: B.related,
   };
 }
 
 export const allRegionPages = (): GeneratedPage[] => REGIONS.flatMap((r) => SERVICE_IDS.map((s) => composeRegionPage(r.rid, s)!));
 export function regionPageByPath(path: string) {
+  const city = /^\/([^/]+)\/$/.exec(path)?.[1];
+  const region = city && gyeonggiCityBySlug.get(city);
+  if (region) return composeRegionPage(region.regionId, 'repair');
   const match = /^\/areas\/(seoul|gyeonggi)\/(r\d\d)\/([a-z-]+)\/$/.exec(path);
   if (!match || !SERVICE_IDS.includes(match[3] as ServiceId)) return null;
   const page = composeRegionPage(match[2], match[3] as ServiceId);

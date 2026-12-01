@@ -12,6 +12,7 @@ const facts = fs.existsSync(path.join(ROOT, 'data/registry/fact-ledger.json')) ?
 const CSTATUS = new Set(['DRAFT', 'REVIEW_REQUIRED', 'VERIFIED', 'PUBLISHED', 'HOLD']);
 const QCLASS = new Set(['A', 'B', 'C', 'D']);
 const PATH_RE = /^\/([a-z0-9-]+\/)*$/;
+const PUBLISHED_PATH_RE = /^\/([a-z0-9가-힣-]+\/)*$/;
 const ids = new Set(), paths = new Set();
 for (const p of cand.pages) {
   if (ids.has(p.pageId)) err(`중복 페이지ID ${p.pageId}`); ids.add(p.pageId);
@@ -37,7 +38,7 @@ const lp = new Set(), lid = new Set();
 for (const r of led.records) {
   if (lid.has(r.pageId)) err(`대장 중복 ID ${r.pageId}`); lid.add(r.pageId);
   if (lp.has(r.path)) err(`대장 중복 경로 ${r.path}`); lp.add(r.path);
-  if (!PATH_RE.test(r.path)) err(`대장 경로 정책 위반 ${r.pageId} ${r.path}`);
+  if (!PUBLISHED_PATH_RE.test(r.path)) err(`대장 경로 정책 위반 ${r.pageId} ${r.path}`);
   if (!STATUS.has(r.status)) err(`대장 상태값 오류 ${r.pageId} ${r.status}`);
   if ((r.status === 'approved' || r.status === 'published') && !r.reviewer) err(`검수자 없는 승인 ${r.pageId}`);
   if (!CSTATUS.has(r.contentStatus)) err(`contentStatus 오류 ${r.pageId} ${r.contentStatus}`);

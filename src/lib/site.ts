@@ -38,4 +38,4 @@ export const DOOR_INTRO_MS = 700;
 export const LOOP_TOTAL = 18.5;
 export const STILL_FRAME = 17.2;
 
-export const abs = (path: string) => (path.startsWith('/') ? SITE_URL + path : path);
+export const abs = (path: string) => (path.startsWith('/') ? SITE_URL + path.replace(/[가-힣]+/g, encodeURIComponent) : path);

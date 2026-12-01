@@ -1,13 +1,14 @@
 import type { NextConfig } from 'next';
 import ledger from './data/registry/publication-ledger.json';
 import handbookGroups from './src/content/handbook-groups.json';
+import { legacyGyeonggiRepairPaths } from './src/content/gyeonggi-paths';
 
 /** 품질 감사에서 통합(C/HOLD) 판정된 지역 센서·모터 URL → 지역 수리 페이지로 영구 리디렉션. D(사실 미확인) 페이지는 리디렉션 없이 404 */
 const mergeRedirects = ledger.records
   .filter((r) => r.contentStatus === 'HOLD' && r.qualityClass === 'C' && r.mergeTarget)
   .map((r) => ({
     source: r.path,
-    destination: r.mergeTarget + (r.type === 'handbook' && handbookGroups.some(g => g.topics.includes(r.path.split('/')[2]))
+    destination: encodeURI(r.mergeTarget!) + (r.type === 'handbook' && handbookGroups.some(g => g.topics.includes(r.path.split('/')[2]))
       ? `#${r.path.split('/')[2]}` : r.type === 'region-service' && r.path.endsWith('/install/') ? '#install' : ''),
     permanent: true,
   }));
@@ -15,18 +16,19 @@ const mergeRedirects = ledger.records
 // Region IDs are unique across provinces. Old URLs using the other province
 // used to serve the same HTML as the published region.
 const provinceRedirects = ledger.records
-  .filter(r => r.type === 'region-service' && ((r.contentStatus === 'PUBLISHED' && r.indexEligibility) || (r.status === 'merged' && r.path.endsWith('/install/'))))
+  .filter(r => r.path.startsWith('/areas/') && r.type === 'region-service' && ((r.contentStatus === 'PUBLISHED' && r.indexEligibility) || (r.status === 'merged' && r.path.endsWith('/install/'))))
   .map(r => ({
     source: r.path.replace(/^\/areas\/(seoul|gyeonggi)\//, (_, province) =>
       province === 'seoul' ? '/areas/gyeonggi/' : '/areas/seoul/'),
-    destination: r.status === 'merged' && r.mergeTarget ? `${r.mergeTarget}#install` : r.path,
+    destination: r.status === 'merged' && r.mergeTarget ? `${encodeURI(r.mergeTarget)}#install` : r.path,
     permanent: true,
   }));
 
 // Reuse anonymous HTML for deployment-owned details. CMS-only pages keep their live responses.
 const publicDetailPaths = ledger.records
   .filter(r => r.contentStatus === 'PUBLISHED' && r.indexEligibility &&
-    /^(?:\/areas\/[^/]+\/r\d+\/[^/]+|\/guides\/g\d+|\/cases\/c\d+|\/services\/[^/]+)\/$/.test(r.path))
+    (r.type === 'local-area' || r.type === 'region-service' ||
+      /^(?:\/guides\/g\d+|\/cases\/c\d+|\/services\/[^/]+)\/$/.test(r.path)))
   .map(r => r.path);
 const requestVariants = ['authorization', 'rsc', 'next-router-state-tree', 'next-router-prefetch', 'next-router-segment-prefetch'];
 const privateCookies = ['jnd_admin', '__prerender_bypass'];
@@ -47,6 +49,11 @@ const nextConfig: NextConfig = {
       },
       ...mergeRedirects,
       ...provinceRedirects,
+      ...legacyGyeonggiRepairPaths().flatMap(({ source, destination }) => [source, source.replace('/gyeonggi/', '/seoul/')].map(path => ({
+        source: path,
+        destination: encodeURI(destination),
+        permanent: true,
+      }))),
     ];
   },
   async headers() {

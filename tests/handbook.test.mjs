@@ -110,8 +110,10 @@ test('지역 설치 안내는 같은 지역의 공개 대표 안내로 통합되
   const published = ledger.filter(r => r.contentStatus === 'PUBLISHED' && r.indexEligibility);
   assert.equal(new Set(published.map(r => r.path)).size, published.length);
   for (const r of ledger.filter(r => r.type === 'region-service' && r.path.endsWith('/install/'))) {
-    assert.equal(r.mergeTarget, r.path.replace('/install/', '/repair/'));
-    assert.ok(published.some(p => p.path === r.mergeTarget));
+    const repairId = r.pageId.replace(/-install$/, '-repair');
+    const representative = published.find(page => page.pageId === repairId);
+    assert.ok(representative, repairId);
+    assert.equal(r.mergeTarget, representative.path);
   }
   assert.equal(facts.services['glass-door'].verified, false);
   assert.ok(!published.some(r => r.path.includes('/glass-door/')));

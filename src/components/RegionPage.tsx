@@ -5,7 +5,7 @@ import Icon from '@/components/Icon';
 import { CONSULT_PHONES, INFO } from '@/lib/site';
 import { CITIES, type Case } from '@/content/site-data';
 import { REGION_PAGES } from '@/content/regions';
-import { SERVICE_IDS, SERVICE_BLOCKS, composeRegionPage, type GeneratedPage } from '@/content/gen/compose';
+import { SERVICE_IDS, SERVICE_BLOCKS, composeRegionPage, type GeneratedPage, type GenSection } from '@/content/gen/compose';
 import { SERVICES } from '@/content/services';
 import { pinIndex, isPublicPath, ops, isPreview } from '@/lib/registry';
 import { regionPath } from '@/lib/links';
@@ -15,6 +15,8 @@ import { abs } from '@/lib/site';
 import { handbookArticle, handbookPath } from '@/content/handbook';
 import consultationData from '@/content/region-consultation.json';
 import { areaCasePath, areaRecords } from '@/content/area-records';
+import { gyeonggiCasesFor, gyeonggiFieldwork } from '@/content/gyeonggi-fieldwork';
+import { neighborhoodPath, neighborhoodsFor } from '@/content/local-neighborhoods';
 
 const repairComparisonByTopic: Record<string, string> = {
   access: 'c4',
@@ -42,7 +44,7 @@ export function pinnedPhone(rid: string) {
 }
 
 export default function RegionPageView({ g, draft = false }: { g: GeneratedPage; draft?: boolean }) {
-  const hand = REGION_PAGES.find((r) => r.path === g.path);
+  const hand = REGION_PAGES.find((r) => r.pageId === g.pageId);
   const city = CITIES.find((c) => c.regionId === g.rid);
   const pinned = pinnedPhone(g.rid);
   const pool = publicCases();
@@ -73,11 +75,23 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
   }
   const comparison = referenceIds.map(id => pool.find(c => c.id === id && c.regionId !== g.rid)).find(Boolean);
   const referenceCases = comparison ? [...exact, comparison] : exact;
+  const fieldwork = g.province === 'gyeonggi' && g.service === 'repair' ? gyeonggiFieldwork[g.rid] : undefined;
+  const cityCases = fieldwork ? gyeonggiCasesFor(g.rid) : [];
+  const neighborhoods = fieldwork ? neighborhoodsFor(g.rid).filter(r => isPublicPath(neighborhoodPath(g.path, r.name))) : [];
+  const neighborhoodGroups = [...new Set(neighborhoods.map(r => r.group))];
   const localEvidence = exact.length > 0;
   const records = g.service === 'repair' || g.service === 'install' ? areaRecords(g.rid) : [];
   const localWork = [...records.map(r => `${r.site} ${r.facts.find(f => f[0] === '문 방식')?.[1] ?? ''} 자동문 설치`.replace('  ', ' ')), ...(records.length ? exact.map(c => `${c.place} ${c.title}`) : [])];
   const lead = localWork.length ? `${g.region.name}에서 진행한 작업 기록이 있어요: ${localWork.join(', ')}. 비슷한 증상이나 출입구 조건이라면 이 기록과 비교해 상담할 수 있어요.` : g.lead;
-  const sections = [...g.sections.slice(0, 3), ...(installation ? [{ id: 'install', n: '03-1', h2: `${g.region.short} 자동문 설치 준비` }] : []), ...g.sections.slice(3)].flatMap(s => s.id === 's-case' && records.length ? [{ id: 's-record', n: '09', h2: `${g.region.name} 작업 기록` }, { ...s, n: '09-1' }] : [s]).filter(s => (s.id !== 's-faq' || questions.length) && (s.id !== 's-case' || referenceCases.length))
+  const localSections: GenSection[] = [
+    ...(fieldwork ? [{ id: 'field-checks', n: '03-1', h2: `${g.region.short} 현장 유형별 접수와 실측` }] : []),
+    ...(neighborhoods.length ? [{ id: 'neighborhoods', n: '03-2', h2: `${g.region.short} 읍·면·동별 출장 안내` }] : []),
+  ];
+  const sections = [...g.sections.slice(0, 3), ...localSections, ...(installation ? [{ id: 'install', n: fieldwork ? '03-3' : '03-1', h2: `${g.region.short} 자동문 설치 준비` }] : []), ...g.sections.slice(3)].flatMap(s => s.id === 's-case' ? [
+      ...(cityCases.length ? [{ id: 'local-cases', n: '09', h2: `${g.region.name}에서 진행한 실제 작업` }] : []),
+      ...(records.length ? [{ id: 's-record', n: '09', h2: `${g.region.name} 작업 기록` }] : []),
+      { ...s, n: cityCases.length || records.length ? '09-1' : s.n },
+    ] : [s]).filter(s => (s.id !== 's-faq' || questions.length) && (s.id !== 's-case' || referenceCases.length))
     .map(s => s.id === 's-case' ? { ...s, h2: localEvidence ? '이 지역 작업 사진과 비교 사례' : '작업 범위를 비교할 다른 지역 사례' } : s);
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
   const serviceLd = { '@context': 'https://schema.org', '@type': 'Service', name: g.h1, serviceType: g.label, areaServed: { '@type': 'AdministrativeArea', name: `${provName} ${g.region.name}` }, provider: { '@id': abs('/#org') }, url: abs(g.path), availableChannel: { '@type': 'ServiceChannel', serviceUrl: abs('/contact/'), servicePhone: { '@type': 'ContactPoint', telephone: '+82-' + pinned, availableLanguage: ['ko'] } } };
@@ -116,6 +130,25 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
             {sections.map((s) => (
               <section key={s.id} id={s.id} className={`rd-sec${s.id === 's-faq' ? ' rd-faq' : ''}`}>
                 <div className="h"><span className="n">{s.n}</span><h2>{s.h2}</h2></div>
+                {s.id === 'field-checks' && fieldwork && <>
+                  {[fieldwork.check, ...(fieldwork.additional ?? [])].map(check => <article key={check.site}>
+                    <h3>{check.site}</h3>
+                    <p className="b"><strong>수리 접수</strong> · {check.repair}</p>
+                    <p className="b"><strong>설치 준비</strong> · {check.install}</p>
+                  </article>)}
+                  <Link href="/contact/#photo">출입구 사진으로 상담하기</Link>
+                </>}
+                {s.id === 'neighborhoods' && neighborhoodGroups.map(group => <div key={group} id={group}>
+                  <h3>{g.rid === 'r53' ? `${group} 생활권` : group}</h3>
+                  <div className="related">{neighborhoods.filter(r => r.group === group).map(r => <Link key={r.name} href={neighborhoodPath(g.path, r.name)}>{r.name}</Link>)}</div>
+                </div>)}
+                {s.id === 'local-cases' && <>
+                  <div className="case-list-sm">{cityCases.map(c => <Link key={c.slug} href={c.href} className="case-sm">
+                    <span className="tx"><span className="k" style={{ display: 'block' }}>{c.kind === 'install' ? '설치·교체' : '수리'}</span>
+                      <strong>{c.title}</strong><span style={{ display: 'block', marginTop: 6 }}>{c.work}</span></span>
+                    <Icon name="chevron-right" />
+                  </Link>)}</div>
+                </>}
                 {s.id === 'install' && installation && <>
                   <p className="b">{installation.lead}</p><p className="b">{installNote?.note}</p>
                   {installHand && <><p className="b">{installHand.lead}</p><ul className="b">{[...installHand.siteNotes, ...installHand.prepare, ...installHand.quoteFactors].map((x, i) => <li key={i}>{x}</li>)}</ul></>}
