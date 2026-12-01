@@ -1,7 +1,7 @@
 import { branchCasePath, publicBranchCases } from './branch-cases';
 
 type SiteCheck = { site: string; repair: string; install: string };
-type RegionFieldwork = { check: SiteCheck; additional?: SiteCheck[]; cases?: string[] };
+type RegionFieldwork = { check: SiteCheck; summary?: string; additional?: SiteCheck[]; cases?: string[] };
 
 export const gyeonggiFieldwork: Record<string, RegionFieldwork> = {
   r26: { check: { site: '가평읍·설악면 외부 출입구', repair: '비에 젖은 쪽과 문이 닫히다 되돌아가는 위치를 구분해 주세요. 천장이나 문틀에서 물이 떨어지는 흔적은 센서 위치와 함께 찍어 주세요.', install: '처마가 덮는 구간과 물이 빠지는 방향을 사진에 표시해 주세요. 실외에 남는 부품과 실내에 둘 부품의 위치를 실측에서 나눕니다.' } },
@@ -16,7 +16,7 @@ export const gyeonggiFieldwork: Record<string, RegionFieldwork> = {
   r35: { check: { site: '보산·생연동 야간 운영 매장', repair: '조명이 바뀐 뒤 사람이 없어도 문이 열렸다면 문제가 생긴 시점과 출입문 쪽으로 비치는 조명 위치를 전달해 주세요.', install: '밤에 점등되는 간판 위치와 사람이 문에 접근하는 방향을 함께 표시해 주세요. 출입구 앞 조명 배치가 바뀔 예정인지도 실측 때 알려 주세요.' } },
   r36: { check: { site: '오정 작업장과 생산·사무동 연결문', repair: '설비 번호와 문짝이 움직이는 방향이 보이는 사진을 문별로 남겨 주세요. 장비 외형이 비슷해도 교체 부품은 현장에서 모델을 식별해 확인합니다.', install: '공사 구간을 돌아갈 통로가 생산 설비나 운반 동선과 겹치는지 확인해 주세요. 출입 중단이 가능한 작업 시간대를 별도로 잡습니다.' } },
   r37: { check: { site: '수정구 공공시설·판교 업무시설', repair: '상부 센서에서 접근을 감지하지 못하는 상황과 카드 승인이 됐는데 문이 움직이지 않는 상황을 나누어 알려 주세요.', install: '실측할 출입구가 공용 로비인지 입주사 전용인지 구분해 주세요. 개방 가능한 시간과 기존 출입통제 연동 담당을 각각 확인합니다.' }, cases: ['seongnam-public-tc500'] },
-  r38: { check: { site: '평동·금곡동 실내 출입구와 영통 업무시설', repair: '문짝 흔들림, 터치 미응답, 소음이 함께 나타나면 시작 순서를 알려 주세요. 부품을 주문하기 전에 어떤 반응까지 정상인지 현장에서 확인합니다.', install: '기존 여닫이문이 밖의 보행이나 안쪽 집기를 가리는지, 옆으로 열리는 문을 놓을 벽이 비어 있는지 함께 봅니다.' }, cases: ['suwon-office-new-sliding-door', 'suwon-academy-door-remodel', 'suwon-industrial-center-ps100', 'suwon-floor-guide-play', 'suwon-bakery-outside-switch', 'suwon-market-control-impact', 'suwon-public-door-open-signal'] },
+  r38: { summary: '수원에서 여닫이문을 슬라이딩 자동문으로 바꾸려면 문짝이 옆으로 이동할 벽면과 실제 통과 폭부터 확인합니다. 사용 중인 문에 문제가 생겼다면 흔들림, 터치 미응답, 소음 중 어느 증상이 먼저 나타났는지 알려 주세요.', check: { site: '평동·금곡동 실내 출입구와 영통 업무시설', repair: '문짝 흔들림, 터치 미응답, 소음이 함께 나타나면 시작 순서를 알려 주세요. 부품을 주문하기 전에 어떤 반응까지 정상인지 현장에서 확인합니다.', install: '기존 여닫이문이 밖의 보행이나 안쪽 집기를 가리는지, 옆으로 열리는 문을 놓을 벽이 비어 있는지 함께 봅니다.' }, cases: ['suwon-office-new-sliding-door', 'suwon-academy-door-remodel', 'suwon-industrial-center-ps100', 'suwon-floor-guide-play', 'suwon-bakery-outside-switch', 'suwon-market-control-impact', 'suwon-public-door-open-signal'] },
   r39: { check: { site: '정왕동 작업장과 배곧 상가', repair: '카트 바퀴 흔적이 보이는 구간과 문이 되돌아가는 구간이 같은지 표시해 주세요. 가루의 출처는 점검 전에는 판단하지 않아도 됩니다.', install: '바닥 물청소 경로와 카트가 지나는 방향을 알려 주세요. 문턱·버튼 위치는 고객 보행과 작업 동선을 함께 확인해 정합니다.' } },
   r40: { check: { site: '단원구 아파트·상록구 상가 출입구', repair: '바닥을 긁는 소리와 화면에 나타난 오류를 함께 전달해 주세요. 오류 번호만으로 구동부 전체 교체가 필요한지 결정하지 않습니다.', install: '정전이나 소방 연동을 위해 전원을 추가하려면 문 구동장치 모델과 건물 소방 신호 담당자를 먼저 확인해 주세요.' }, cases: ['ansan-e3-floor-drag', 'ansan-apartment-taeyang-operator', 'ansan-apartment-three-components', 'ansan-residence-motor-noise', 'ansan-hanjin-backup-addition'] },
   r41: { check: { site: '공도·원곡 창고와 출입동', repair: '하역장 장비와 출입동 보행문 중 고장 지점을 사진에 표시해 주세요. 출입 통제 중이면 만날 위치와 경비실 연락 경로도 알려 주세요.', install: '공용 진입로의 차량 시간과 작업자 보행 시간을 따로 알려 주세요. 설치 중 열어 둘 통로를 정한 뒤 철거·반입 순서를 협의합니다.' } },
@@ -27,6 +27,7 @@ export const gyeonggiFieldwork: Record<string, RegionFieldwork> = {
   r46: { check: { site: '전곡·연천읍 점포와 시설 출입구', repair: '정상으로 돌아간 뒤 재현이 어렵다면 특정 요일이나 시간대, 날씨와 마지막 이용 방식을 기록해 주세요. 문제가 없던 시간도 비교 자료가 됩니다.', install: '기존 문을 빼는 시간과 새 장비를 시험할 시간을 분리해 주세요. 현장 열쇠 담당과 공사 중 대체 출입구를 먼저 정합니다.' } },
   r47: { check: { site: '세교 상가와 오산 공동현관', repair: '오래된 구동부는 제품 외부 표시와 이전 교체 기록을 먼저 보내 주세요. 현장에서 단종 여부와 유지 가능한 장치를 확인해 교체 범위를 나눕니다.', install: '신규 상가의 외부 잠금 해제와 안쪽 퇴실 동작을 구분해 알려 주세요. 번호키·터치·감지 장치가 각각 수행할 역할을 확인합니다.' }, cases: ['osan-store-entry-system', 'osan-discontinued-drive-controls'] },
   r48: {
+    summary: '용인에서 자동문이 간헐적으로 안 열리면 안쪽 버튼, 바깥쪽 버튼, 센서 중 어느 입력에서 문제가 생기는지 알려 주세요. 양지읍 빌라에서는 구동장치가 정상임을 확인한 뒤 무선터치 스위치만 교체했습니다. 처인·기흥·수지는 읍·면·동별로 출장 접수와 설치 실측을 안내합니다.',
     check: { site: '수지·상현·동천 상가와 공동현관', repair: '실내 퇴실 버튼만 늦게 반응하는지, 밖 버튼과 센서 입력도 함께 안 되는지 구분해 주세요. 상현동 사례처럼 장애인 출입 버튼은 접근 높이와 위치도 확인합니다.', install: '점포 대기 줄과 유모차·휠체어 사용자가 문을 통과하는 경로를 평면이나 사진에 표시해 주세요. 기존 문틀, 버튼 위치, 안쪽 퇴실 방법을 실측에서 나눕니다.' },
     additional: [
       { site: '기흥·동백 생활권의 상가·주거 공동현관', repair: '주출입문과 주차장 연결문의 문 번호를 각각 알려 주세요. 경비실이나 시설팀이 관찰한 카드 승인·잠금 해제·문 움직임을 별도로 전달합니다.', install: '같은 단지의 공용 출입구를 바꿀 때 평소 가장 많이 이용하는 방향과 공사 중 쓸 대체 경로를 관리실과 먼저 확인해 주세요.' },
@@ -39,6 +40,7 @@ export const gyeonggiFieldwork: Record<string, RegionFieldwork> = {
   r51: { check: { site: '부발·마장·호법 출입동과 하역 구역', repair: '문짝에 물류 장비 접촉 흔적이 있으면 어떤 쪽에 생겼는지 표시해 주세요. 유리가 손상된 경우 현장 통행을 우선 관리합니다.', install: '하역 구간에서 사용하는 비접촉 버튼과 접근 보조 버튼을 누가 쓰는지 구분해 주세요. 보행문까지의 접근 경로를 함께 실측합니다.' } },
   r52: { check: { site: '파주출판단지·운정 상가', repair: '운반 카트가 멈춰 있을 때도 문 자체에서 마찰음이 나는지 기록해 주세요. 소리가 나는 위치가 상부인지 바닥 쪽인지 알면 점검을 준비할 수 있어요.', install: '일상 통행과 행사 때 자재를 들이는 경로가 같으면 행사 시 임시 경로를 정해 주세요. 가장 큰 운반물이 방향을 돌리는 구간도 필요합니다.' } },
   r53: {
+    summary: '평택은 진위면 본사에서 자동문 수리·설치 상담을 받습니다. 지산동 사례처럼 구동부 여러 곳이 닳았다면 남길 수 있는 문짝과 레일, 교체할 부품을 현장 점검에서 구분합니다. 산업시설은 출입 게이트와 고장 난 보행문의 위치를 함께 알려 주세요.',
     check: { site: '진위·고덕 산업시설과 물류 동선', repair: '진위면 본사에서 접수합니다. 정문이 여러 곳이면 방문 등록에 쓸 게이트, 건물 동, 고장 난 보행 출입문의 번호를 알려 주세요. 장비 표시는 현장 담당자가 외부에서 확인할 수 있는 범위면 충분해요.', install: '보행문과 차량·운반 통로를 표시하고, 생산·하역을 멈출 수 있는 시간과 전원 작업 담당자를 구분해 주세요.' },
     additional: [
       { site: '송탄·지산·서정 공동현관과 매장', repair: '지산동 사례처럼 여러 구동부가 닳았을 때는 문짝과 레일을 포함해 유지할 범위를 확인합니다. 스위치만 안 되는 상황이라면 밖 버튼과 실내 입력을 각각 기록해 주세요.', install: '기존 유리·문틀을 재사용하려면 마감 손상과 가동 폭이 보이는 사진을 보내 주세요. 바닥 복구가 필요한지도 실측에서 확인합니다.' },
@@ -48,7 +50,7 @@ export const gyeonggiFieldwork: Record<string, RegionFieldwork> = {
   },
   r54: { check: { site: '가산·신북 제조시설과 소흘 상가', repair: '바닥 자국을 발견한 날과 최초 마찰음이 난 때가 다르다면 두 시점을 구분해 주세요. 자재 접촉이 확인되면 적재 위치도 알려 주세요.', install: '반출 차량과 작업 장비가 진입할 문을 분리할 수 있는지 공장 담당자와 확인해 주세요. 롤러나 문틀이 닿는 바닥 마감 일정도 공유합니다.' } },
   r55: { check: { site: '미사강변 상가와 감일 공동현관', repair: '에어커튼이 꺼진 시간에도 문이 다시 열렸는지 관찰을 나누어 남겨 주세요. 감지 위치는 출입구 사진에서 표시합니다.', install: '유모차가 안쪽 대기 줄을 지나 출입문으로 접근하는 방향을 확인해 주세요. 넓이와 함께 버튼에 손이 닿는 위치를 실측합니다.' } },
-  r56: { check: { site: '동탄·병점 매장, 봉담·남양 출입구', repair: '동탄 유선터치 사례처럼 안팎 입력을 따로 살펴보고 장갑 착용 등 실제 사용 조건도 알려 주세요. 접촉 불량과 구동 소음은 발생 지점을 분리해 기록합니다.', install: '봉담 사례처럼 여닫이 강화유리문을 옆으로 열리게 바꾼다면 철거할 부분과 새 문짝이 움직일 벽면을 확인해 주세요.' }, cases: ['dongtan-dual-touch-circuit', 'bongdam-store-sliding-conversion', 'dongtan-office-two-worn-rollers', 'dongtan-sports-hall-safety-beam', 'dongtan-unattended-shop-motor', 'byeongjeom-apartment-motor-vibration', 'byeongjeom-study-cafe-hanger', 'dongtan-branch-damaged-glass', 'hwaseong-one-damaged-leaf', 'byeongjeom-glass-door-lock', 'hwaseong-proximity-button-response'] },
+  r56: { summary: '화성에서 자동문이 터치에 반응하지 않으면 실내와 실외 버튼의 증상을 구분해 알려 주세요. 동탄 음식점에서는 구동부와 배선을 확인한 뒤 안팎 유선터치를 교체했습니다. 봉담 상가처럼 여닫이문을 편개형으로 바꾸려면 철거 범위와 옆 벽면을 실측합니다.', check: { site: '동탄·병점 매장, 봉담·남양 출입구', repair: '동탄 유선터치 사례처럼 안팎 입력을 따로 살펴보고 장갑 착용 등 실제 사용 조건도 알려 주세요. 접촉 불량과 구동 소음은 발생 지점을 분리해 기록합니다.', install: '봉담 사례처럼 여닫이 강화유리문을 옆으로 열리게 바꾼다면 철거할 부분과 새 문짝이 움직일 벽면을 확인해 주세요.' }, cases: ['dongtan-dual-touch-circuit', 'bongdam-store-sliding-conversion', 'dongtan-office-two-worn-rollers', 'dongtan-sports-hall-safety-beam', 'dongtan-unattended-shop-motor', 'byeongjeom-apartment-motor-vibration', 'byeongjeom-study-cafe-hanger', 'dongtan-branch-damaged-glass', 'hwaseong-one-damaged-leaf', 'byeongjeom-glass-door-lock', 'hwaseong-proximity-button-response'] },
 };
 
 const fieldCaseBySlug = new Map(publicBranchCases.map(c => [c.slug, c]));
