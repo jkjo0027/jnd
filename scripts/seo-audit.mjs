@@ -15,6 +15,7 @@ const E = ledger.filter((r) => r.contentStatus === 'PUBLISHED' && r.indexEligibi
 const lastmod = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/registry/content-lastmod.json'), 'utf8'));
 const byPath = new Map(ledger.map((r) => [r.path, r]));
 const get = async (u) => { const r = await fetch(u, { redirect: 'manual', headers: { 'user-agent': 'jnd-seo-audit/1' } }); return { status: r.status, headers: Object.fromEntries(r.headers), body: await r.text(), location: r.headers.get('location') }; };
+const publicPathname = url => decodeURI(new URL(url, CANON_HOST).pathname);
 const attr = (tag, a) => { const m = tag.match(new RegExp(`${a}=["']([^"']*)["']`, 'i')); return m ? m[1] : null; };
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const issues = [];
@@ -22,7 +23,7 @@ const pages = [];
 const sm = await get(BASE + '/sitemap.xml');
 if (sm.status !== 200) { console.error('sitemap.xml not 200:', sm.status); process.exit(1); }
 const smUrls = [...sm.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-const smPaths = smUrls.map((u) => new URL(u).pathname);
+const smPaths = smUrls.map(publicPathname);
 for (const u of smUrls) if (!u.startsWith(CANON_HOST + '/')) issues.push({ type: 'sitemap-host', url: u });
 for (const p of E) if (!smPaths.includes(p)) issues.push({ type: 'sitemap-missing', path: p });
 for (const p of smPaths) if (!E.includes(p)) issues.push({ type: 'sitemap-extra', path: p });
@@ -60,7 +61,7 @@ for (const p of smPaths) {
   const row = { path: p, status: r.status, title, desc, canon, robotsMeta, xRobots: r.headers['x-robots-tag'] || '', h1: h1s, lang, bodyLen, links: [...new Set(links)].length, ldTypes, imgs: imgs.length, imgNoDims, lastmod: lastmod[byPath.get(p)?.pageId] || null };
   pages.push(row);
   if (r.status !== 200) issues.push({ type: 'status', path: p, status: r.status });
-  if (canon !== CANON_HOST + p) issues.push({ type: 'canonical', path: p, canon });
+  if (!canon.startsWith(CANON_HOST + '/') || new URL(canon).search || new URL(canon).hash || publicPathname(canon) !== p) issues.push({ type: 'canonical', path: p, canon });
   if (/noindex/i.test(robotsMeta) || /noindex/i.test(row.xRobots)) issues.push({ type: 'noindex', path: p });
   if (h1s.length !== 1) issues.push({ type: 'h1', path: p, count: h1s.length });
   if (!title) issues.push({ type: 'title-missing', path: p });
@@ -71,7 +72,8 @@ for (const p of smPaths) {
   if (titles.has(title)) issues.push({ type: 'dup-title', path: p, other: titles.get(title) }); else titles.set(title, p);
   if (descs.has(desc)) issues.push({ type: 'dup-desc', path: p, other: descs.get(desc) }); else descs.set(desc, p);
   for (const l of new Set(links)) {
-    const lp = l.endsWith('/') || /\.[a-z0-9]+$/i.test(l) ? l : l + '/';
+    const linkedPath = publicPathname(l);
+    const lp = linkedPath.endsWith('/') || /\.[a-z0-9]+$/i.test(linkedPath) ? linkedPath : linkedPath + '/';
     if (inbound.has(lp)) inbound.set(lp, inbound.get(lp) + 1);
     if (!linkStatus.has(lp)) {
       const lr = await get(BASE + lp);
@@ -90,10 +92,10 @@ for (const [p, n] of inbound) if (n === 0 && p !== '/') issues.push({ type: 'orp
 const held = ledger.filter((r) => r.contentStatus !== 'PUBLISHED');
 for (const r of held) {
   const res = await get(BASE + r.path);
-  if (r.qualityClass === 'C' && r.mergeTarget) { const loc = res.location ? new URL(res.location, BASE).pathname : null; if (![301, 308].includes(res.status) || loc !== r.mergeTarget) issues.push({ type: 'merge-redirect', path: r.path, status: res.status, loc, expect: r.mergeTarget }); }
+  if (r.qualityClass === 'C' && r.mergeTarget) { const loc = res.location ? publicPathname(res.location) : null; if (![301, 308].includes(res.status) || loc !== r.mergeTarget) issues.push({ type: 'merge-redirect', path: r.path, status: res.status, loc, expect: r.mergeTarget }); }
   else if (res.status !== 404) issues.push({ type: 'held-not-404', path: r.path, status: res.status });
 }
-const smLast = new Map([...sm.body.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [new URL(m[1]).pathname, m[2]]));
+const smLast = new Map([...sm.body.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [publicPathname(m[1]), m[2]]));
 for (const p of smPaths) { const rec = byPath.get(p); const exp = rec && lastmod[rec.pageId]; if (exp && Date.parse(smLast.get(p)) !== Date.parse(exp)) issues.push({ type: 'sitemap-lastmod', path: p, got: smLast.get(p), expect: exp }); }
 // 404 동작: 미지 경로
 for (const p of ['/areas/gyeonggi/r99/repair/', '/guides/g99/', '/cases/c99/', '/regions/', '/nope/']) { const r = await get(BASE + p); if (r.status !== 404) issues.push({ type: 'expect-404', path: p, status: r.status }); }
