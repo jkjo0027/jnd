@@ -2,39 +2,83 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import Icon from '@/components/Icon';
-import type { Case } from '@/content/site-data';
 
-/** 시공사례 목록 필터(지역·서비스). 필터 상태는 URL 로 발행하지 않는다 */
-export default function CaseList({ cases }: { cases: Case[] }) {
-  const FR = ['전체', ...new Set(cases.map((c) => c.area))];
-  const ORDER = ['센서', '스위치', '컨트롤러', '번호키', '설치'];
-  const FS = ['전체', ...ORDER.filter((t) => cases.some((c) => c.svcT === t)), ...new Set(cases.map((c) => c.svcT).filter((t) => !ORDER.includes(t)))];
-  const [fr, setFr] = useState('전체');
-  const [fs, setFs] = useState('전체');
-  const list = cases.filter((c) => (fr === '전체' || c.area === fr) && (fs === '전체' || c.svcT === fs));
+export type CaseListEntry = {
+  href: string;
+  title: string;
+  summary: string;
+  result?: string;
+  kind: 'repair' | 'install';
+  topic?: string;
+  area: string;
+  areaHref?: string;
+  photo?: string;
+};
+
+const workNames = { repair: '수리', install: '설치·교체' } as const;
+const priority = ['용인', '평택', '화성', '수원'];
+const areaAnchor = (area: string) => `case-area-${area.replaceAll(' ', '-')}`;
+
+/** All published records are in the first HTML response. Filters narrow the existing list. */
+export default function CaseList({ cases }: { cases: CaseListEntry[] }) {
+  const [region, setRegion] = useState('');
+  const [work, setWork] = useState('');
+  const areas = [...new Set(cases.map(item => item.area))];
+  const orderedAreas = [...priority.filter(area => areas.includes(area)), ...areas.filter(area => !priority.includes(area)).sort((a, b) => a.localeCompare(b, 'ko'))];
+  const topics = [...new Set(cases.flatMap(item => item.topic ? [item.topic] : []))].sort((a, b) => a.localeCompare(b, 'ko'));
+  const list = cases.filter(item => (!region || item.area === region) && (!work || work === item.kind || work === `topic:${item.topic}`));
   return (
     <>
       <div className="filters">
-        <div className="row" role="group" aria-label="지역 필터"><span className="k">지역</span>{FR.map((t) => <button type="button" key={t} className={`f${fr === t ? ' on' : ''}`} aria-pressed={fr === t} onClick={() => setFr(t)}>{t}</button>)}</div>
-        <div className="row" role="group" aria-label="서비스 필터"><span className="k">서비스</span>{FS.map((t) => <button type="button" key={t} className={`f${fs === t ? ' on' : ''}`} aria-pressed={fs === t} onClick={() => setFs(t)}>{t}</button>)}</div>
+        <div className="row">
+          <label htmlFor="case-region" className="k">지역</label>
+          <select id="case-region" className="f" value={region} onChange={e => setRegion(e.target.value)}>
+            <option value="">전체 지역</option>
+            {orderedAreas.map(area => <option key={area}>{area}</option>)}
+          </select>
+        </div>
+        <div className="row">
+          <label htmlFor="case-work" className="k">작업</label>
+          <select id="case-work" className="f" value={work} onChange={e => setWork(e.target.value)}>
+            <option value="">전체 작업</option>
+            <option value="repair">수리</option>
+            <option value="install">설치·교체</option>
+            {topics.length > 0 && <optgroup label="부품·작업 주제">
+              {topics.map(topic => <option key={topic} value={`topic:${topic}`}>{topic}</option>)}
+            </optgroup>}
+          </select>
+        </div>
       </div>
-      {list.length ? (
-        <div className="cases-grid">
-          {list.map((c) => (
-            <Link key={c.id} href={`/cases/${c.id}/`} className="case-tile">
-              <span className="th"><img src={c.img} alt={`${c.place} ${c.title}`} loading="lazy" width={800} height={600} className="img-cover" /></span>
-              <span className="tx"><span className="k" style={{ display: 'block' }}>{c.place} · {c.svcT}</span><span className="t" style={{ display: 'block' }}>{c.title}</span><span className="s" style={{ display: 'block' }}>증상 · {c.sym}</span></span>
-            </Link>
-          ))}
-        </div>
-      ) : (
-        <div className="cases-empty" role="status">
-          <Icon name="search-x" />
-          <p className="t">조건에 맞는 사례가 아직 없어요</p>
-          <p className="d">비슷한 고장이라면 전화로 먼저 물어보셔도 돼요.</p>
-          <button type="button" className="btn btn-ink" onClick={() => { setFr('전체'); setFs('전체'); }}>필터 초기화</button>
-        </div>
-      )}
+      <p aria-live="polite">공개 작업 기록 {list.length}건</p>
+      {!region && !work && list.length > 0 && <nav className="related" aria-label="지역별 시공사례 바로가기">
+        {orderedAreas.map(area => <a key={area} href={`#${areaAnchor(area)}`}>{area}</a>)}
+      </nav>}
+      {orderedAreas.map(area => {
+        const local = list.filter(item => item.area === area);
+        if (!local.length) return null;
+        const id = areaAnchor(area);
+        return <section key={area} id={id} aria-labelledby={`${id}-heading`} style={{ scrollMarginTop: 100 }}>
+          <h2 id={`${id}-heading`}>{area} 자동문 시공사례</h2>
+          {local[0].areaHref && <p><Link href={local[0].areaHref}>{area} 자동문 수리·설치 출장 안내</Link></p>}
+          <div className="case-list-sm">
+            {local.map(item => <Link key={item.href} href={item.href} className="case-sm">
+              {item.photo && <span className="th"><img src={item.photo} alt={item.title} loading="lazy" width={800} height={600} className="img-cover" /></span>}
+              <span className="tx">
+                <span className="k" style={{ display: 'block' }}>{workNames[item.kind]}</span>
+                <strong className="t">{item.title}</strong>
+                <span style={{ display: 'block', marginTop: 4 }}>{item.summary}</span>
+                {item.result && <span style={{ display: 'block', marginTop: 4 }}>결과 · {item.result}</span>}
+              </span>
+              <Icon name="chevron-right" className="ch" />
+            </Link>)}
+          </div>
+        </section>;
+      })}
+      {list.length === 0 && <div className="cases-empty" role="status">
+        <Icon name="search-x" />
+        <p className="t">선택한 지역과 작업에 해당하는 공개 사례가 없어요</p>
+        <button type="button" className="btn btn-ink" onClick={() => { setRegion(''); setWork(''); }}>전체 사례 보기</button>
+      </div>}
     </>
   );
 }
