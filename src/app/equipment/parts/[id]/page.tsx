@@ -5,8 +5,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 import { partGroups, partPath, partVariants, publicParts } from '@/content/parts';
 import { partComparisons } from '@/content/part-comparisons';
 import { branchCasePath, casesForPartGroup, publicBranchCases } from '@/content/branch-cases';
-import { pageMeta } from '@/lib/seo';
-import { abs } from '@/lib/site';
+import { fieldArticleJsonLd, pageMeta } from '@/lib/seo';
 import { handbookArticle, handbookPath } from '@/content/handbook';
 import partEditorial from '@/content/part-editorial.json';
 import { faqJsonLd } from '@/seo/entity-jsonld';
@@ -64,10 +63,9 @@ export default async function CatalogPartPage({ params }: Props) {
       { name: '장비 모델 확인', path: '/equipment/' },
       { name: part.title, path: partPath(id) },
     ]} schema={{ description, entities: [{
-      '@type': 'Product', '@id': abs(partPath(id)) + '#product', name: part.title, description,
-      image: abs(part.photo), sku: id,
-      ...(brand ? { brand: { '@type': 'Brand', name: brand } } : {}),
-      ...(part.models.length === 1 ? { model: part.models[0] } : {}),
+      ...fieldArticleJsonLd({ path: partPath(id), headline: part.title, description, section: group.title, image: part.photo }),
+      '@type': 'TechArticle',
+      about: { '@type': 'Thing', name: part.title, identifier: id, url: part.source },
     }, ...faqJsonLd(editorial?.faq ?? [])] }} />
     <p className="handbook-eyebrow">{group.title}</p>
     <h1>{part.title}</h1>
