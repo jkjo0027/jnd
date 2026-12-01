@@ -101,7 +101,7 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
   const localEvidence = exact.length > 0;
   const records = g.service === 'repair' || g.service === 'install' ? areaRecords(g.rid) : [];
   const localWork = [...records.map(r => `${r.site} ${r.facts.find(f => f[0] === '문 방식')?.[1] ?? ''} 자동문 설치`.replace('  ', ' ')), ...(records.length ? exact.map(c => `${c.place} ${c.title}`) : [])];
-  const lead = localWork.length ? `${g.region.name}에서 진행한 작업 기록이 있어요: ${localWork.join(', ')}. 비슷한 증상이나 출입구 조건이라면 이 기록과 비교해 상담할 수 있어요.` : g.lead;
+  const lead = fieldwork?.summary ?? (localWork.length ? `${g.region.name}에서 진행한 작업 기록이 있어요: ${localWork.join(', ')}. 비슷한 증상이나 출입구 조건이라면 이 기록과 비교해 상담할 수 있어요.` : g.lead);
   const localSections: GenSection[] = [
     ...(fieldwork ? [{ id: 'field-checks', n: '03-1', h2: `${g.region.short} 현장 유형별 접수와 실측` }] : []),
     ...(neighborhoods.length ? [{ id: 'neighborhoods', n: '03-2', h2: `${g.region.short} 읍·면·동별 출장 안내` }] : []),
