@@ -5,6 +5,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 import PublicShell from '@/components/PublicShell';
 import RegionPageView, { pinnedPhone } from '@/components/RegionPage';
 import { composeRegionPage } from '@/content/gen/compose';
+import { gyeonggiSearchTopic } from '@/content/gyeonggi-fieldwork';
 import { gyeonggiCityBySlug, gyeonggiCityPath } from '@/content/gyeonggi-paths';
 import { handbookArticle, handbookPath } from '@/content/handbook';
 import { neighborhoodCases, neighborhoodPath, neighborhoodsFor } from '@/content/local-neighborhoods';
@@ -30,14 +31,20 @@ export async function generateMetadata({ params }: { params: Promise<Route> }): 
   if (!result) return {};
   const { region, local, path } = result;
   if (local) {
+    const area = region.regionId === 'r48' ? `${local.group} ${local.name}` : local.name;
     return pageMeta({
-      title: `${region.label} ${local.name} 자동문 수리·설치 | ${local.site} | 제이앤디시스템`,
-      description: `${region.name} ${local.name} 출장 상담. ${local.repair}`,
+      title: `${region.label} ${local.name} 자동문 수리·설치 | 제이앤디시스템`,
+      description: `${region.label} ${area} 자동문 출장. ${local.site}의 고장 접수와 설치 실측 안내. ${local.repair}`,
       path,
     });
   }
   const page = composeRegionPage(region.regionId, 'repair');
-  return page ? pageMeta({ title: page.title, description: page.description, path }) : {};
+  if (!page) return {};
+  const topic = gyeonggiSearchTopic[region.regionId];
+  return pageMeta({
+    title: topic ? `${region.label} 자동문 수리·설치 · ${topic} | 제이앤디시스템` : page.title,
+    description: page.description, path,
+  });
 }
 
 export default async function KoreanRegionRoute({ params }: { params: Promise<Route> }) {
@@ -64,11 +71,15 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
       <p className="lede">{local.site}에 맞춘 출장 상담과 설치 실측 안내입니다. 방문 일정을 잡을 때는 도로명 주소와 출입구 위치를 알려 주세요.</p>
       <dl className="meta"><dt>출장 지역</dt><dd>{region.name} {region.regionId === 'r48' ? local.group + ' ' : ''}{local.name}</dd>
         <dt>상담 시간</dt><dd>{INFO.hours}</dd><dt>출장비</dt><dd>{INFO.fee}</dd></dl>
-      <h2>수리 접수 전 확인</h2>
+      <nav className="related" aria-label="수리·설치 바로가기">
+        <a href="#repair">고장 접수</a><a href="#install">설치·교체 실측</a>
+        {cases.length > 0 && <a href="#local-cases">공개 작업 사례</a>}
+      </nav>
+      <h2 id="repair">{local.site} 수리 접수</h2>
       <p className="a">{local.repair}</p>
-      <h2>자동문 설치·교체 실측 준비</h2>
+      <h2 id="install">자동문 설치·교체 실측 준비</h2>
       <p className="a">{local.install}</p>
-      {cases.length > 0 && <section><h2>{local.name} 공개 작업 사례</h2>
+      {cases.length > 0 && <section id="local-cases"><h2>{local.name} 공개 작업 사례</h2>
         <div className="case-list-sm">{cases.map(c => <Link key={c.href} className="case-sm" href={c.href}>
           <span className="tx"><strong>{c.title}</strong><span style={{ display: 'block', marginTop: 6 }}>{c.work}</span></span>
         </Link>)}</div>
@@ -78,7 +89,7 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
           <span className="tx"><strong>{article.title}</strong><span style={{ display: 'block', marginTop: 6 }}>{article.answer}</span></span>
         </Link>)}</div>
       </section>}
-      <p><Link href={`${cityPath}#neighborhoods`}>{cityName} 전체 읍·면·동 안내</Link></p>
+      <p><Link href={`${cityPath}#neighborhoods`}>{cityName} 전체 읍·면·동 자동문 출장 안내</Link></p>
       <div className="cta-box"><p className="q">{local.name} 출장 상담</p>
         <a className="btn btn-primary" href={`tel:${pinned}`}>전화 상담 {pinned}</a>
         <Link className="btn btn-g100" href="/contact/#photo">사진으로 상담</Link>
