@@ -6,7 +6,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 import Icon from '@/components/Icon';
 import TelLink from '@/components/TelLink';
 import { RollingPhone } from '@/components/PhoneProvider';
-import { pageMeta } from '@/lib/seo';
+import { fieldArticleJsonLd, JsonLd, pageMeta } from '@/lib/seo';
 import { publicCases, caseById } from '@/lib/gate';
 import { CASE_DETAILS } from '@/content/case-details';
 import { areaCasePath, publicAreaCases } from '@/content/area-records';
@@ -23,7 +23,7 @@ import { regionLink } from '@/lib/links';
 import AuthoredPageView from '@/components/AuthoredPage';
 import { liveByPath } from '@/lib/server/content';
 const caseNotes: Record<string, { description: string; guide: string }> = {
-    c1: { description: '용인 양지면 빌라에서 문이 간헐적으로 열리지 않았습니다. 구동장치를 점검한 뒤 무선터치 스위치만 교체하고 반복 작동을 확인했습니다.', guide: 'switch-replacement-record' },
+    c1: { description: '용인 양지읍(당시 양지면) 빌라에서 문이 간헐적으로 열리지 않았습니다. 구동장치를 점검한 뒤 무선터치 스위치만 교체하고 반복 작동을 확인했습니다.', guide: 'switch-replacement-record' },
     c2: { description: '서울 시흥동 빌라에서 닫히던 문이 반복해서 열렸습니다. 안전빔 계통을 점검하고 센서 렌즈를 교체해 문이 끝까지 닫히는지 확인했습니다.', guide: 'sensor-identification' },
     c3: { description: '서울 용산 쇼핑몰 주차장에서 자동문이 충격음을 내며 저절로 열렸습니다. 컨트롤러를 교체한 뒤 반복 개폐 시험으로 동작을 확인했습니다.', guide: 'repeat-impact' },
     c4: { description: '화성 동탄 지식산업센터에서 기존 방화문을 유지하고 안쪽에 편개형 자동문을 설치했습니다. 카드리더기와 안팎의 무선터치 스위치를 연동했습니다.', guide: 'visitor-entry' },
@@ -32,6 +32,7 @@ const caseNotes: Record<string, { description: string; guide: string }> = {
     c7: { description: '경기광주 주택상가의 인테리어 공사 중 출입구를 실측하고 스테인리스 프레임과 투명유리로 자동문을 새로 설치했습니다.', guide: 'opening-measure' },
     c8: { description: '화성 교회에서 어르신들이 열기 힘들었던 강화도어 두 짝을 편개형 자동문으로 교체하고 기존 바닥 힌지 자리를 마감했습니다.', guide: 'elderly-route' },
 };
+const casePlace = (c: NonNullable<ReturnType<typeof caseById>>) => c.id === 'c1' ? '용인 처인구 양지읍 빌라' : c.place;
 /** 레지스트리 사례는 빌드 시 생성, 운영자가 관리자에서 발행한 사례는 요청 시 저장소에서 찾는다(없으면 404) */
 export const dynamicParams = true;
 export function generateStaticParams() {
@@ -46,13 +47,16 @@ export async function generateMetadata({ params }: {
     const c = caseById(id);
     if (!c) {
         const record = publicAreaCases().find(x => x.slug === id);
-        if (record) return pageMeta({ title: record.title, description: record.summary, path: areaCasePath(record.slug) });
+        if (record) return pageMeta({ title: record.title, description: record.summary, path: areaCasePath(record.slug), article: true });
         const branchCase = publicBranchCases.find(x => x.slug === id);
-        if (branchCase) return pageMeta({ title: branchCase.title, description: branchCase.summary, path: branchCasePath(id) });
+        if (branchCase) return pageMeta({ title: branchCase.title, description: branchCase.summary, path: branchCasePath(id), article: true });
         const a = (await liveByPath(`/cases/${id}/`));
-        return a ? pageMeta({ title: a.seoTitle || `${a.title} | 제이앤디시스템`, description: a.seoDesc || a.summary, path: a.path, image: a.photos[0] ? `/uploads/${a.photos[0].id}-${a.photos[0].sizes[a.photos[0].sizes.length - 1]}.webp` : undefined }) : {};
+        const photo = a?.photos[0];
+        const image = photo ? { src: `/uploads/${photo.id}-${photo.sizes.at(-1)}.webp`, alt: photo.alt } : undefined;
+        return a ? pageMeta({ title: a.seoTitle || `${a.title} | 제이앤디시스템`, description: a.seoDesc || a.summary, path: a.path, image, article: true }) : {};
     }
-    return pageMeta({ title: `${c.place} ${c.title} 시공사례 | 제이앤디시스템`, description: caseNotes[id]?.description ?? `${c.place} · ${c.title}. ${c.res}`, path: `/cases/${c.id}/`, image: c.img });
+    const headline = `${casePlace(c)} ${c.title}`;
+    return pageMeta({ title: `${headline} 시공사례 | 제이앤디시스템`, description: caseNotes[id]?.description ?? `${headline}. ${c.res}`, path: `/cases/${c.id}/`, article: true, image: { src: c.img, alt: headline } });
 }
 export default async function CaseDetail({ params }: {
     params: Promise<{
@@ -79,18 +83,22 @@ export default async function CaseDetail({ params }: {
     const others = publicCases().filter((x) => x.id !== c.id && x.kind === c.kind).slice(0, 3);
     const rl = regionLink(c.province, c.regionId);
     const neighborhoods = c.regionId ? caseNeighborhoods(c.regionId, rl.href, c.id) : [];
+    const path = `/cases/${c.id}/`;
+    const headline = `${casePlace(c)} ${c.title}`;
+    const article = fieldArticleJsonLd({ path, headline, description: caseNotes[id]?.description ?? c.res,
+        section: c.kind === 'repair' ? '자동문 수리' : '자동문 설치·교체', image: c.img });
     const steps = [{ k: c.kind === 'repair' ? '증상' : '설치 요청', v: c.sym, icon: 'circle-alert', n: '01' }, { k: '점검', v: c.check, icon: 'search', n: '02' }, { k: '조치', v: c.act, icon: 'wrench', n: '03' }, { k: '결과', v: c.res, icon: 'circle-check', n: '04' }];
     return (<PublicShell>
       <main className="page-narrow cased">
-        <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '시공사례', path: '/cases/' }, { name: c.title, path: `/cases/${c.id}/` }]}/>
-        <p className="k">{c.place} · {svcCard?.t || c.svcT}</p>
-        <h1>{c.title}</h1>
-        <div className="photo"><img src={c.img} alt={`${c.place} ${c.title}`} width={800} height={600} className="img-cover"/></div>
+        <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '시공사례', path: '/cases/' }, { name: c.title, path }]}/>
+        <p className="k">{svcCard?.t || c.svcT} 작업 기록</p>
+        <h1>{headline}</h1>
+        <div className="photo"><img src={c.img} alt={headline} width={800} height={600} className="img-cover"/></div>
         {detail && <p className="lede" style={{ fontSize: 'var(--fs-c)' }}>{detail.caption}</p>}
         <ol className="steps4">{steps.map((t) => <li key={t.k}><span className="ic"><Icon name={t.icon}/></span><div><p className="kk">{t.n} {t.k}</p><p className="v">{t.v}</p></div></li>)}</ol>
         <h2>현장 정보</h2>
         <dl className="meta">
-          <dt>현장 유형</dt><dd>{c.place}</dd>
+          <dt>현장 유형</dt><dd>{casePlace(c)}</dd>
           <dt>지역</dt><dd>{c.city}{c.gu !== '전체' ? ' ' + c.gu : ''} (익명화)</dd>
           <dt>제품·부품</dt><dd>{c.brand} · {c.svcT}</dd>
           <dt>작업 구분</dt><dd>{c.kind === 'repair' ? '수리' : '설치·교체'}</dd>
@@ -119,6 +127,7 @@ export default async function CaseDetail({ params }: {
             </div>
           </>)}
       </main>
+      <JsonLd data={article}/>
     </PublicShell>);
 }
 
@@ -171,6 +180,8 @@ function BranchCaseDetail({ record }: { record: BranchCase }) {
           </Link>)}</div>
         </section>}
       </main>
+      <JsonLd data={fieldArticleJsonLd({ path: branchCasePath(record.slug), headline: record.title,
+        description: record.summary, section: record.kind === 'repair' ? '자동문 수리' : '자동문 설치·교체' })}/>
     </PublicShell>;
 }
 
@@ -200,5 +211,6 @@ function ArchivedCase({ record }: { record: ReturnType<typeof publicAreaCases>[n
           {guide && <Link href={handbookPath(guide.slug)} className="btn btn-outline">{guide.title}</Link>}
         </div>
       </main>
+      <JsonLd data={fieldArticleJsonLd({ path, headline: record.title, description: record.summary, section: '자동문 설치·교체' })}/>
     </PublicShell>;
 }
