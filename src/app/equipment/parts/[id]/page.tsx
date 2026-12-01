@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: Props) {
     title: `${part.title} 식별과 점검`,
     description: partComparisons[id]?.check ?? `${part.title}의 사진과 판매 목록 표기를 확인하세요. ${partGroups[part.category].role}`,
     path: partPath(id),
+    image: { src: part.photo, alt: `${part.title} 제이앤디몰 제품 사진`, width: 1024, height: 1024 },
   }) : {};
 }
 
