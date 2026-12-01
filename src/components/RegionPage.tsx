@@ -37,6 +37,12 @@ const comparisonFocus: Record<string, string> = {
   c8: '기존 문틀과 철거할 범위가 보이도록 출입구 전체를 찍어 주세요.',
 };
 
+const featuredCityWork: Record<string, string[]> = {
+  r48: ['c1'],
+  r53: ['pyeongtaek-jisan-multiple-wear'],
+  r56: ['dongtan-dual-touch-circuit', 'c4'],
+};
+
 /** 지역 상세: 고정 지역 키(rNN) 해시로 상담번호 1개 배정 → 헤더·모바일바·본문 CTA 모두 같은 번호 */
 export function pinnedPhone(rid: string) {
   const phones = isPreview || ops.phonesVerified ? [...CONSULT_PHONES] : [CONSULT_PHONES[0]];
@@ -77,6 +83,19 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
   const referenceCases = comparison ? [...exact, comparison] : exact;
   const fieldwork = g.province === 'gyeonggi' && g.service === 'repair' ? gyeonggiFieldwork[g.rid] : undefined;
   const cityCases = fieldwork ? gyeonggiCasesFor(g.rid) : [];
+  const featuredWork = (fieldwork ? featuredCityWork[g.rid] ?? [] : []).map(id => {
+    const photoCase = exact.find(c => c.id === id);
+    if (photoCase) return {
+      href: `/cases/${photoCase.id}/`, kind: photoCase.kind, image: photoCase.id === 'c1' ? photoCase.img : undefined,
+      title: `${photoCase.id === 'c1' ? '용인 양지읍 빌라' : photoCase.place} ${photoCase.title}`,
+      finding: photoCase.check, work: photoCase.act, result: photoCase.res,
+    };
+    const branchCase = cityCases.find(c => c.slug === id);
+    if (branchCase) return {
+      href: branchCase.href, kind: branchCase.kind, image: undefined,
+      title: branchCase.title, finding: branchCase.summary, work: branchCase.work, result: branchCase.result,
+    };
+  }).filter(c => c !== undefined);
   const neighborhoods = fieldwork ? neighborhoodsFor(g.rid).filter(r => isPublicPath(neighborhoodPath(g.path, r.name))) : [];
   const neighborhoodGroups = [...new Set(neighborhoods.map(r => r.group))];
   const localEvidence = exact.length > 0;
@@ -87,13 +106,14 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
     ...(fieldwork ? [{ id: 'field-checks', n: '03-1', h2: `${g.region.short} 현장 유형별 접수와 실측` }] : []),
     ...(neighborhoods.length ? [{ id: 'neighborhoods', n: '03-2', h2: `${g.region.short} 읍·면·동별 출장 안내` }] : []),
   ];
-  const sections = [...g.sections.slice(0, 3), ...localSections, ...(installation ? [{ id: 'install', n: fieldwork ? '03-3' : '03-1', h2: `${g.region.short} 자동문 설치 준비` }] : []), ...g.sections.slice(3)].flatMap(s => s.id === 's-case' ? [
+  const highlight: GenSection[] = featuredWork.length ? [{ id: 'featured-work', n: '', h2: `${g.region.short} 자동문 현장 사례` }] : [];
+  const sections = [...highlight, ...g.sections.slice(0, 3), ...localSections, ...(installation ? [{ id: 'install', n: fieldwork ? '03-3' : '03-1', h2: `${g.region.short} 자동문 설치 준비` }] : []), ...g.sections.slice(3)].flatMap(s => s.id === 's-case' ? [
       ...(cityCases.length ? [{ id: 'local-cases', n: '09', h2: `${g.region.name}에서 진행한 실제 작업` }] : []),
       ...(records.length ? [{ id: 's-record', n: '09', h2: `${g.region.name} 작업 기록` }] : []),
       { ...s, n: cityCases.length || records.length ? '09-1' : s.n },
     ] : [s]).filter(s => (s.id !== 's-faq' || questions.length) && (s.id !== 's-case' || referenceCases.length))
     .map(s => s.id === 's-case' ? { ...s, h2: localEvidence ? '이 지역 작업 사진과 비교 사례' : '작업 범위를 비교할 다른 지역 사례' } : s);
-  const caseAnchor = cityCases.length ? 'local-cases' : records.length ? 's-record' : 's-case';
+  const caseAnchor = featuredWork.length ? 'featured-work' : cityCases.length ? 'local-cases' : records.length ? 's-record' : 's-case';
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
   const serviceLd = { '@context': 'https://schema.org', '@type': 'Service', name: g.h1, serviceType: g.label, areaServed: { '@type': 'AdministrativeArea', name: `${provName} ${g.region.name}` }, provider: { '@id': abs('/#org') }, url: abs(g.path), availableChannel: { '@type': 'ServiceChannel', serviceUrl: abs('/contact/'), servicePhone: { '@type': 'ContactPoint', telephone: '+82-' + pinned, availableLanguage: ['ko'] } } };
   return (
@@ -136,7 +156,20 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
           <div style={{ minWidth: 0 }}>
             {sections.map((s) => (
               <section key={s.id} id={s.id} className={`rd-sec${s.id === 's-faq' ? ' rd-faq' : ''}`}>
-                <div className="h"><span className="n">{s.n}</span><h2>{s.h2}</h2></div>
+                <div className="h">{s.id !== 'featured-work' && <span className="n">{s.n}</span>}<h2>{s.h2}</h2></div>
+                {s.id === 'featured-work' && <div className="case-list-sm">
+                  {featuredWork.map(c => <Link key={c.href} href={c.href} className="case-sm">
+                    {c.image && <span className="th"><img src={c.image} alt={c.title} loading="lazy" width={800} height={600} className="img-cover" /></span>}
+                    <span className="tx">
+                      <span className="k" style={{ display: 'block' }}>{c.kind === 'install' ? '설치 사례' : '수리 사례'}</span>
+                      <strong>{c.title}</strong>
+                      <span style={{ display: 'block', marginTop: 6 }}>{c.finding}</span>
+                      <span style={{ display: 'block', marginTop: 6 }}><strong>작업</strong> · {c.work}</span>
+                      <span style={{ display: 'block', marginTop: 6 }}><strong>확인 결과</strong> · {c.result}</span>
+                    </span>
+                    <Icon name="chevron-right" />
+                  </Link>)}
+                </div>}
                 {s.id === 'field-checks' && fieldwork && <>
                   {[fieldwork.check, ...(fieldwork.additional ?? [])].map(check => <article key={check.site}>
                     <h3>{check.site}</h3>
