@@ -1,9 +1,23 @@
 import Link from 'next/link';
 import Icon from './Icon';
-import { JsonLd, breadcrumbJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/lib/seo';
+import { buildEntityJsonLd, type BreadcrumbItem, type SchemaNode } from '@/seo/entity-jsonld';
 
-export default function Breadcrumb({ items, dark = false }: { items: { name: string; path: string }[]; dark?: boolean }) {
+export default function Breadcrumb({ items, dark = false, schema }: {
+  items: BreadcrumbItem[];
+  dark?: boolean;
+  schema?: false | { name?: string; description?: string; entities?: SchemaNode[] };
+}) {
+  const current = items.at(-1);
+  const graph = current && schema !== false ? buildEntityJsonLd({
+    path: current.path,
+    name: schema?.name ?? current.name,
+    description: schema?.description,
+    breadcrumbs: items,
+    entities: schema?.entities,
+  }) : null;
   return (
+    <>
     <nav aria-label="현재 위치" className={`crumbs${dark ? ' dark' : ''}`}>
       <ol>
         {items.map((it, i) => (
@@ -13,7 +27,8 @@ export default function Breadcrumb({ items, dark = false }: { items: { name: str
           </li>
         ))}
       </ol>
-      <JsonLd data={breadcrumbJsonLd(items)} />
     </nav>
+    {graph && <JsonLd data={graph} />}
+    </>
   );
 }

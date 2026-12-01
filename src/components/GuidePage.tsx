@@ -10,7 +10,7 @@ import { isPublicPath } from '@/lib/registry';
 import { publicCases } from '@/lib/gate';
 import { branchCaseEvidence } from '@/content/branch-cases';
 import { handbookArticle, handbookPath } from '@/content/handbook';
-import { JsonLd } from '@/lib/seo';
+import { faqJsonLd } from '@/seo/entity-jsonld';
 
 export default function GuidePageView({ g, draft = false }: { g: Guide; draft?: boolean }) {
   const svcs = SERVICES.filter((s) => g.serviceIds.includes(s.id) && isPublicPath(s.path));
@@ -20,12 +20,12 @@ export default function GuidePageView({ g, draft = false }: { g: Guide; draft?: 
   const svcOf = (id?: string) => (id ? SERVICES.find((s) => s.id === id && isPublicPath(s.path)) : undefined);
   const article = handbookArticle(handbookSlugByGuide[g.id]);
   const questions = g.detail?.faq || [];
-  const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ q: g.question, a: g.answer }, ...questions].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
   return (
     <PublicShell>
       {draft && <div className="draft-banner"><span>기술 검수 대기 초안 · 공개 전</span><span>{g.pageId}</span></div>}
       <main className="page-narrow guide">
-        <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '증상 가이드', path: '/guides/' }, { name: g.h1, path: g.path }]} />
+        <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '증상 가이드', path: '/guides/' }, { name: g.h1, path: g.path }]}
+          schema={draft ? false : { description: g.answer, entities: faqJsonLd([{ q: g.question, a: g.answer }, ...questions]) }} />
         <h1>{g.h1}</h1>
         <p className="q">Q. {g.question}</p>
         <p className="a">{g.answer}</p>
@@ -70,7 +70,6 @@ export default function GuidePageView({ g, draft = false }: { g: Guide; draft?: 
           <Link href="/contact/#inquiry" className="btn btn-g100">문의 남기기</Link>
         </div>
       </main>
-      <JsonLd data={faqLd} />
     </PublicShell>
   );
 }

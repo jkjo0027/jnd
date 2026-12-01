@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
-import { JsonLd, pageMeta } from '@/lib/seo';
-import { abs, MAIN_PHONE } from '@/lib/site';
+import { fieldArticleJsonLd, pageMeta } from '@/lib/seo';
+import { MAIN_PHONE } from '@/lib/site';
 import { handbookArticle, handbookArticles, handbookTopics, handbookCategory, handbookPath, handbookEditorial, detachedHandbookTopics, originalHandbookGroup } from '@/content/handbook';
 import { caseById } from '@/lib/gate';
 import { ALL_GUIDES, handbookSlugByGuide } from '@/content/guides';
@@ -34,7 +34,9 @@ export default async function HandbookArticle({ params }: { params: Promise<{ sl
     return record ? [[record.id, record] as const] : [];
   })).values()];
   return <PublicShell><main className="page-narrow handbook">
-    <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '설치·관리 안내', path: '/handbook/' }, { name: a.title, path: handbookPath(a.slug) }]} />
+    <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '설치·관리 안내', path: '/handbook/' }, { name: a.title, path: handbookPath(a.slug) }]}
+      schema={{ description: a.answer, entities: [fieldArticleJsonLd({ path: handbookPath(a.slug), headline: a.title,
+        description: a.answer, section: c.title, publishedAt: a.publishedAt, modifiedAt: a.updatedAt })] }} />
     <p className="handbook-eyebrow">{c.title}</p><h1>{a.title}</h1>
     <p className="handbook-lead">{a.answer}</p>
     <p className="handbook-date">제이앤디시스템 · 안내 갱신 <time dateTime={a.updatedAt}>{a.updatedAt}</time></p>
@@ -65,6 +67,5 @@ export default async function HandbookArticle({ params }: { params: Promise<{ sl
     </article>)}</div></section>}
     <section className="handbook-contact"><h2>현장 자료를 준비했다면</h2><p>보이지 않는 장치는 열지 말고 현장 점검에 맡겨 주세요. 사진과 메모에서 얼굴·출입 비밀번호·카드 정보는 가려 주세요.</p><a className="btn btn-primary" href={`tel:${MAIN_PHONE.replace(/-/g, '')}`}>전화 상담 {MAIN_PHONE}</a><Link className="btn btn-g100" href="/contact/#inquiry">상담 방법 보기</Link></section>
     <section><h2>다음 작업에 필요한 안내</h2><nav aria-label="관련 설치·관리 안내"><div className="handbook-grid">{related.map(x => <Link className="handbook-card" key={x.slug} href={handbookPath(x.slug)}><h3>{x.title}</h3><p>{x.answer}</p></Link>)}</div><div className="handbook-links"><Link href={`/handbook/#${c.id}`}>{c.title} 전체 안내</Link><Link href={`/services/${c.service}/`}>{serviceNames[c.service]} 서비스 범위</Link><Link href="/guides/">증상별 원인 가이드</Link></div></nav></section>
-    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.answer, inLanguage: 'ko-KR', datePublished: a.publishedAt, dateModified: a.updatedAt, mainEntityOfPage: abs(handbookPath(a.slug)), author: { '@type': 'Organization', name: '제이앤디시스템', url: abs('/about/') }, publisher: { '@id': abs('/#org') } }} />
   </main></PublicShell>;
 }

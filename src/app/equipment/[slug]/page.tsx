@@ -4,7 +4,7 @@ import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
 import { equipmentCategories, equipmentPath, equipmentSource, publicEquipment } from '@/content/equipment';
 import { handbookArticle, handbookPath } from '@/content/handbook';
-import { pageMeta } from '@/lib/seo';
+import { fieldArticleJsonLd, pageMeta } from '@/lib/seo';
 import '../../handbook/handbook.css';
 
 export const dynamicParams = false;
@@ -24,7 +24,9 @@ export default async function EquipmentDetail({ params }: { params: Promise<{ sl
   const related = handbookArticle(item.related);
   const [sourceTitle, sourceUrl] = equipmentSource(item.source);
   return <PublicShell><main className="page-narrow handbook">
-    <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '장비 모델 확인', path: '/equipment/' }, { name: item.model, path: equipmentPath(slug) }]} />
+    <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '장비 모델 확인', path: '/equipment/' }, { name: item.model, path: equipmentPath(slug) }]}
+      schema={{ name: item.title, description: item.summary, entities: [{ ...fieldArticleJsonLd({ path: equipmentPath(slug),
+        headline: item.title, description: item.summary, section: group.title, mentions: [item.model] }), '@type': 'TechArticle' }] }} />
     <p className="handbook-eyebrow">{group.title}</p>
     <h1>{item.title}</h1>
     <p className="handbook-lead">{item.summary}</p>

@@ -18,6 +18,11 @@ const get = async (u) => { const r = await fetch(u, { redirect: 'manual', header
 const publicPathname = url => decodeURI(new URL(url, CANON_HOST).pathname);
 const attr = (tag, a) => { const m = tag.match(new RegExp(`${a}=["']([^"']*)["']`, 'i')); return m ? m[1] : null; };
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+function graphNodes(value) {
+  if (Array.isArray(value)) return value.flatMap(graphNodes);
+  if (Array.isArray(value?.['@graph'])) return value['@graph'].flatMap(graphNodes);
+  return [value];
+}
 const issues = [];
 const pages = [];
 const sm = await get(BASE + '/sitemap.xml');
@@ -41,13 +46,24 @@ for (const p of smPaths) {
   const main = (h.match(/<main[\s\S]*?<\/main>/i) || [''])[0];
   const bodyLen = text(main).length;
   const links = [...h.matchAll(/<a[^>]+href=["']([^"'#?]+)[^"']*["']/gi)].map((m) => m[1]).filter((x) => x.startsWith('/') && !x.startsWith('//'));
-  // 구조화 데이터: 파싱 가능·@type 존재·FAQPage 는 질문 1개 이상·LocalBusiness 는 홈에만
   const lds = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((x) => x[1]);
   const ldTypes = [];
-  for (const s of lds) { try { const j = JSON.parse(s); for (const o of Array.isArray(j) ? j : [j]) { if (!o['@type']) issues.push({ type: 'jsonld-notype', path: p }); ldTypes.push(o['@type']); if (o['@type'] === 'FAQPage' && !(o.mainEntity || []).length) issues.push({ type: 'jsonld-faq-empty', path: p }); if (o['@type'] === 'BreadcrumbList' && !(o.itemListElement || []).length) issues.push({ type: 'jsonld-breadcrumb-empty', path: p }); } } catch { issues.push({ type: 'jsonld-parse', path: p }); } }
+  for (const script of lds) {
+    try {
+      for (const node of graphNodes(JSON.parse(script))) {
+        const types = Array.isArray(node?.['@type']) ? node['@type'] : [node?.['@type']].filter(Boolean);
+        if (!types.length) issues.push({ type: 'jsonld-notype', path: p });
+        ldTypes.push(...types);
+        if (types.includes('FAQPage') && !node.mainEntity?.length) issues.push({ type: 'jsonld-faq-empty', path: p });
+        if (types.includes('BreadcrumbList') && !node.itemListElement?.length) issues.push({ type: 'jsonld-breadcrumb-empty', path: p });
+      }
+    } catch {
+      issues.push({ type: 'jsonld-parse', path: p });
+    }
+  }
   if (!lds.length && p !== '/privacy/') issues.push({ type: 'jsonld-missing', path: p });
-  if (p === '/' && (!ldTypes.includes('LocalBusiness') || !ldTypes.includes('WebSite'))) issues.push({ type: 'jsonld-home', path: p, ldTypes });
-  if (p !== '/' && p !== '/about/' && ldTypes.includes('LocalBusiness')) issues.push({ type: 'jsonld-localbusiness-dup', path: p });
+  if (p === '/' && (!ldTypes.some(type => ['Organization', 'LocalBusiness', 'HomeAndConstructionBusiness'].includes(type)) ||
+      !ldTypes.includes('WebSite'))) issues.push({ type: 'jsonld-home', path: p, ldTypes });
   // 이미지: main 안의 img 는 alt 와 width/height(또는 사이즈 지정 컨테이너)를 가진다
   const imgs = [...main.matchAll(/<img[^>]*>/gi)].map((x) => x[0]);
   const imgNoAlt = imgs.filter((t) => !/\salt="[^"]+"/i.test(t)).length, imgNoDims = imgs.filter((t) => !/\swidth="/i.test(t) || !/\sheight="/i.test(t)).length;

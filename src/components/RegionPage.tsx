@@ -10,10 +10,11 @@ import { SERVICES } from '@/content/services';
 import { pinIndex, isPublicPath, ops, isPreview } from '@/lib/registry';
 import { regionPath } from '@/lib/links';
 import { publicCases } from '@/lib/gate';
-import { JsonLd } from '@/lib/seo';
+import { faqJsonLd, ORGANIZATION_ID, type SchemaNode } from '@/seo/entity-jsonld';
 import { abs } from '@/lib/site';
 import { handbookArticle, handbookPath } from '@/content/handbook';
 import consultationData from '@/content/region-consultation.json';
+import cityConsultation from '@/content/gyeonggi-consultation.json';
 import { areaCasePath, areaRecords } from '@/content/area-records';
 import { gyeonggiCasesFor, gyeonggiFieldwork } from '@/content/gyeonggi-fieldwork';
 import { neighborhoodPath, neighborhoodsFor } from '@/content/local-neighborhoods';
@@ -71,7 +72,11 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
   const installNote = installation ? consultationData[g.rid as keyof typeof consultationData]?.install : undefined;
   const installHand = installation && REGION_PAGES.find(r => r.path === installation.path);
   const installArticles = (installNote?.guides ?? []).map(handbookArticle).filter(a => !!a);
-  const questions = [...(hand?.faq || []), ...(installHand?.faq || [])].filter((f, i, all) => all.findIndex(x => x.q === f.q) === i);
+  const editorial = g.province === 'gyeonggi' && g.service === 'repair'
+    ? cityConsultation[g.rid as keyof typeof cityConsultation]
+    : undefined;
+  const questions = editorial?.faq ?? [...(hand?.faq || []), ...(installHand?.faq || [])]
+    .filter((f, i, all) => all.findIndex(x => x.q === f.q) === i);
   const preparation = [...new Set(articles.flatMap(a => a.handoff))];
   const referenceIds = articles.flatMap(a => a.fieldCase ? [a.fieldCase.id] : []);
   const showPhotoEvidence = g.service === 'repair' || g.service === 'install';
@@ -103,7 +108,7 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
   const localWork = [...records.map(r => `${r.site} ${r.facts.find(f => f[0] === '문 방식')?.[1] ?? ''} 자동문 설치`.replace('  ', ' ')), ...(records.length ? exact.map(c => `${c.place} ${c.title}`) : [])];
   const lead = fieldwork?.summary ?? (localWork.length ? `${g.region.name}에서 진행한 작업 기록이 있어요: ${localWork.join(', ')}. 비슷한 증상이나 출입구 조건이라면 이 기록과 비교해 상담할 수 있어요.` : g.lead);
   const localSections: GenSection[] = [
-    ...(fieldwork ? [{ id: 'field-checks', n: '03-1', h2: `${g.region.short} 현장 유형별 접수와 실측` }] : []),
+    ...(fieldwork ? [{ id: 'field-checks', n: '03-1', h2: editorial?.question ?? `${g.region.short} 현장 유형별 접수와 실측` }] : []),
     ...(neighborhoods.length ? [{ id: 'neighborhoods', n: '03-2', h2: `${g.region.short} 읍·면·동별 출장 안내` }] : []),
   ];
   const highlight: GenSection[] = featuredWork.length ? [{ id: 'featured-work', n: '', h2: `${g.region.short} 자동문 현장 사례` }] : [];
@@ -114,15 +119,15 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
     ] : [s]).filter(s => (s.id !== 's-faq' || questions.length) && (s.id !== 's-case' || referenceCases.length))
     .map(s => s.id === 's-case' ? { ...s, h2: localEvidence ? '이 지역 작업 사진과 비교 사례' : '작업 범위를 비교할 다른 지역 사례' } : s);
   const caseAnchor = featuredWork.length ? 'featured-work' : cityCases.length ? 'local-cases' : records.length ? 's-record' : 's-case';
-  const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
-  const serviceLd = { '@context': 'https://schema.org', '@type': 'Service', name: g.h1, serviceType: g.label, areaServed: { '@type': 'AdministrativeArea', name: `${provName} ${g.region.name}` }, provider: { '@id': abs('/#org') }, url: abs(g.path), availableChannel: { '@type': 'ServiceChannel', serviceUrl: abs('/contact/'), servicePhone: { '@type': 'ContactPoint', telephone: '+82-' + pinned, availableLanguage: ['ko'] } } };
+  const serviceLd: SchemaNode = { '@type': 'Service', name: g.h1, serviceType: g.label, areaServed: { '@type': 'AdministrativeArea', name: `${provName} ${g.region.name}` }, provider: { '@id': ORGANIZATION_ID }, url: abs(g.path), availableChannel: { '@type': 'ServiceChannel', serviceUrl: abs('/contact/'), servicePhone: { '@type': 'ContactPoint', telephone: '+82-' + pinned, availableLanguage: ['ko'] } } };
   return (
     <PublicShell pinned={pinned}>
       {draft && <div className="draft-banner"><span>검수 대기 초안 · 공개 전</span><span>{g.pageId}</span><span>상담번호 고정 배정: {pinned}</span></div>}
       <main>
         <section className="rd-hero">
           <div className="wrap">
-            <Breadcrumb dark items={[{ name: '홈', path: '/' }, { name: '출장 지역', path: '/areas/' }, { name: provName, path: `/areas/${g.province}/` }, { name: g.h1, path: g.path }]} />
+            <Breadcrumb dark items={[{ name: '홈', path: '/' }, { name: '출장 지역', path: '/areas/' }, { name: provName, path: `/areas/${g.province}/` }, { name: g.h1, path: g.path }]}
+              schema={draft ? false : { description: lead, entities: [serviceLd, ...faqJsonLd(questions)] }} />
             <div className="grid">
               <div>
                 <p className="k"><i className="ln" /><span>{g.region.name}</span><span className="sl">/</span><span>{city?.tag && city.tag !== '출장' ? `${city.tag} · ` : ''}출장 지역</span></p>
@@ -171,11 +176,19 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                   </Link>)}
                 </div>}
                 {s.id === 'field-checks' && fieldwork && <>
-                  {[fieldwork.check, ...(fieldwork.additional ?? [])].map(check => <article key={check.site}>
-                    <h3>{check.site}</h3>
-                    <p className="b"><strong>수리 접수</strong> · {check.repair}</p>
-                    <p className="b"><strong>설치 준비</strong> · {check.install}</p>
-                  </article>)}
+                  {editorial && <p className="b">{editorial.answer}</p>}
+                  <div className="rd-table-wrap">
+                    <table className="rd-checks">
+                      <caption>{g.region.short} 권역별 수리·설치 상담 자료</caption>
+                      <thead><tr><th scope="col">권역과 출입구</th><th scope="col">고장 접수</th><th scope="col">설치 실측</th></tr></thead>
+                      <tbody>{[fieldwork.check, ...(fieldwork.additional ?? [])].map(check =>
+                        <tr key={check.site}><th scope="row">{check.site}</th><td>{check.repair}</td><td>{check.install}</td></tr>
+                      )}</tbody>
+                    </table>
+                  </div>
+                  {editorial && <ul className="b">{editorial.references
+                    .filter(ref => isPublicPath(ref.href.split('#')[0]))
+                    .map(ref => <li key={ref.href}><Link href={ref.href}>{ref.label}</Link> <small>({ref.scope})</small></li>)}</ul>}
                   <Link href="/contact/#photo">출입구 사진으로 상담하기</Link>
                 </>}
                 {s.id === 'neighborhoods' && neighborhoodGroups.map(group => <div key={group} id={group}>
@@ -190,15 +203,14 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                   </Link>)}</div>
                 </>}
                 {s.id === 'install' && installation && <>
-                  <p className="b">{installation.lead}</p><p className="b">{installNote?.note}</p>
-                  {installHand && <><p className="b">{installHand.lead}</p><ul className="b">{[...installHand.siteNotes, ...installHand.prepare, ...installHand.quoteFactors].map((x, i) => <li key={i}>{x}</li>)}</ul></>}
+                  <p className="b">{installNote?.note ?? installation.lead}</p>
+                  {installHand && <ul className="b">{[...installHand.siteNotes, ...installHand.prepare, ...installHand.quoteFactors].map((x, i) => <li key={i}>{x}</li>)}</ul>}
                   <div className="case-list-sm">{installArticles.map(a => <Link className="case-sm" key={a.slug} href={handbookPath(a.slug)}><span className="tx"><strong>{a.title}</strong></span><Icon name="chevron-right" /></Link>)}</div>
-                  <h3>설치 상담에 함께 전달할 자료</h3><ul className="b">{[...new Set(installArticles.flatMap(a => a.handoff))].map(x => <li key={x}>{x}</li>)}</ul>
-                  <p className="b">확정 견적은 출입구 실측 후 안내합니다. 기존 문 철거와 바닥 복구, 전원·출입통제 연결의 포함 범위를 확인하세요.</p><Link href="/services/install/">자동문 설치 작업 절차와 범위 보기</Link>
+                  <Link href="/services/install/">철거·전원·출입통제까지 설치 견적 범위 보기</Link>
                 </>}
                 {s.id === 's-service' && consultation
                   ? <p className="b">{consultation.note}</p>
-                  : s.paras?.map((p, i) => <p key={i} className="b">{p}</p>)}
+                  : s.id !== 's-cost' ? s.paras?.map((p, i) => <p key={i} className="b">{p}</p>) : null}
                 {s.id === 's-scope' && (
                   <>
                     {hand && <p className="b">{hand.lead}</p>}
@@ -208,11 +220,12 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                 )}
                 {s.id === 's-service' && !exact.length && <p className="ref-note">{svc && <><Link href={svc.path}>{svc.h1} 작업 절차</Link> · </>}<Link href="/cases/">다른 지역의 시공 사진과 작업 결과</Link></p>}
                 {s.items && <ul className="b">{s.items.map((it) => <li key={it}>{it}</li>)}</ul>}
-                                {s.id === 's-sym' && <div className="case-list-sm">{articles.map(a =>
+                {s.id === 's-sym' && <div className="case-list-sm">{articles.map(a =>
                   <Link key={a.slug} href={handbookPath(a.slug)} className="case-sm"><span className="tx"><strong>{a.title}</strong></span><Icon name="chevron-right" /></Link>
                 )}</div>}
                 {s.id === 's-parts' && <div className="related"><Link href="/services/sensor/">감지센서와 안전센서 점검</Link><Link href="/services/motor/">모터·컨트롤러 교체 판단</Link><Link href="/services/switch/">스위치·수신기 점검</Link></div>}
-                {hand?.prepare.length && s.id === 's-cost' && (<><h3 style={{ margin: '24px 0 8px', fontSize: 'var(--fs-b)', fontWeight: 800 }}>상담 때 알려주시면 빨라요</h3><ul className="b">{hand.prepare.map(item => <li key={item}>{item}</li>)}</ul></>)}
+                {s.id === 's-cost' && <Link href={g.service === 'install' ? '/services/install/' : '/services/repair/'}>{g.service === 'install' ? '실측과 설치 견적 범위' : '수리 비용과 작업 범위 확인'}</Link>}
+                {!!hand?.prepare.length && s.id === 's-cost' && (<><h3 style={{ margin: '24px 0 8px', fontSize: 'var(--fs-b)', fontWeight: 800 }}>상담 때 알려주시면 빨라요</h3><ul className="b">{hand.prepare.map(item => <li key={item}>{item}</li>)}</ul></>)}
                 {s.id === 's-cost' && !hand && preparation.length > 0 && <><h3 style={{ margin: '24px 0 8px', fontSize: 'var(--fs-b)', fontWeight: 800 }}>위 상황을 상담할 때 준비할 자료</h3><ul className="b">{preparation.map(item => <li key={item}>{item}</li>)}</ul><p className="ref-note">외부에서 확인할 수 있는 자료만 준비해 주세요. 장치를 열어야 알 수 있는 정보는 미확인으로 남겨도 됩니다.</p></>}
                 {s.id === 's-cost' && hand && hand.quoteFactors.length > 0 && <ul className="b">{hand.quoteFactors.map((e) => <li key={e}>{e}</li>)}</ul>}
                 {s.id === 's-record' && <>
@@ -232,7 +245,7 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                 </>}
                 {s.id === 's-case' && (
                   <>
-                    {!localEvidence && <p className="b">아래는 표시된 지역에서 작업한 공개 기록입니다. 사진과 작업 범위를 비교하는 참고 사례이며, {g.region.name} 현장의 원인이나 견적은 현장 확인 후 안내합니다.</p>}
+
                     <div className="case-grid">
                       {referenceCases.map(c => {
                         const local = c.regionId === g.rid;
@@ -244,16 +257,16 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                               <p className="s">{local ? `${g.region.name} 실제 ${work} 기록` : `다른 지역의 ${work} 참고 사진`}</p>
                               <p className="k">{c.place}</p>
                               <h3>{c.title}</h3>
-                              <p className="s">{c.kind === 'install' ? '설치 요청' : '증상'} · {c.sym}</p>
+                              {local && <p className="s">{c.kind === 'install' ? '설치 요청' : '증상'} · {c.sym}</p>}
                               {local && <p className="s">작업 · {c.act}</p>}
-                              <p className="s">결과 · {c.res}</p>
+                              {local && <p className="s">결과 · {c.res}</p>}
                               {!local && comparisonFocus[c.id] && <p className="s" style={{ marginTop: 8 }}>{comparisonFocus[c.id]}</p>}
                             </div>
                           </Link>
                         );
                       })}
                     </div>
-                    {svc && <p className="b" style={{ marginTop: 16 }}>작업 절차와 판단 기준의 전체 안내는 <Link href={svc.path} style={{ fontWeight: 700 }}>{svc.h1}</Link>에서 볼 수 있어요.</p>}
+
                   </>
                 )}
                 {s.id === 's-faq' && questions.map(f => <article key={f.q}><h3>{f.q}</h3><p>{f.a}</p></article>)}
@@ -272,7 +285,6 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
           </div>
         </div>
       </main>
-      <JsonLd data={questions.length ? [serviceLd, faqLd] : serviceLd} />
     </PublicShell>
   );
 }

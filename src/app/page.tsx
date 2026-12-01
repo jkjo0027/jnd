@@ -8,7 +8,8 @@ import { REVIEW_IMAGES } from '@/content/review-images';
 import PhoneBand from '@/components/home/PhoneBand';
 import { Targets, Overview, ServicesGrid, Steps, CasesSection, Reviews, Areas, Clients, FaqTop, AboutBand } from '@/components/home/Sections';
 import { publicCases, publicClients, smsPhone } from '@/lib/gate';
-import { pageMeta, orgJsonLd, websiteJsonLd, JsonLd } from '@/lib/seo';
+import { pageMeta, JsonLd } from '@/lib/seo';
+import { buildEntityJsonLd } from '@/seo/entity-jsonld';
 import { CITIES } from '@/content/site-data';
 import { cityLink } from '@/lib/links';
 
@@ -42,7 +43,7 @@ export default function Home() {
         <AboutBand />
         <PhoneBand />
       </main></HomePhonesProvider>
-      <JsonLd data={[orgJsonLd(), websiteJsonLd()]} />
+      <JsonLd data={buildEntityJsonLd({ path: '/', name: '제이앤디시스템', description: metadata.description ?? undefined })} />
     </PublicShell>
   );
 }

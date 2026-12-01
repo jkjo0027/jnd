@@ -4,7 +4,8 @@ import Breadcrumb from '@/components/Breadcrumb';
 import Icon from '@/components/Icon';
 import TelLink from '@/components/TelLink';
 import { RollingPhone } from '@/components/PhoneProvider';
-import { JsonLd } from '@/lib/seo';
+import { fieldArticleJsonLd, serviceJsonLd } from '@/lib/seo';
+import { faqJsonLd, type SchemaNode } from '@/seo/entity-jsonld';
 import { abs, MAIN_PHONE } from '@/lib/site';
 import { parseBody, FIELDS, TYPE_LABEL } from '@/lib/content-body';
 import { pinnedPhone } from '@/components/RegionPage';
@@ -49,16 +50,20 @@ export default async function AuthoredPageView({ p, draft = false }: {
         label: string;
     }[];
     const crumbs = [{ name: '홈', path: '/' }, ...(p.hub.startsWith('/areas/') ? [{ name: '출장 지역', path: '/areas/' }] : []), { name: HUB_NAME[p.hub] || p.hub, path: p.hub }, { name: p.title, path: p.path }];
-    const ld: object[] = [];
+    const ld: SchemaNode[] = [];
+    if (p.type === 'case' && !draft) ld.push(fieldArticleJsonLd({ path: p.path, headline: p.title, description: p.summary,
+      section: '자동문 시공사례', image: cover ? srcOf(cover, 1600) : undefined,
+      publishedAt: p.publishedAt ?? undefined, modifiedAt: p.updatedAt }));
+    if (p.type === 'service') ld.push(serviceJsonLd({ path: p.path, h1: p.title, lead: p.summary }));
     if (p.type === 'guide' && p.fields.answer)
-        ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: p.title, acceptedAnswer: { '@type': 'Answer', text: p.fields.answer } }] });
+        ld.push(...faqJsonLd([{ q: p.title, a: p.fields.answer }]));
     if (p.type === 'region' && region && svc)
-        ld.push({ '@context': 'https://schema.org', '@type': 'Service', name: p.title, serviceType: svc.h1, areaServed: { '@type': 'AdministrativeArea', name: `${region.province === 'seoul' ? '서울' : '경기'} ${region.name}` }, provider: { '@id': abs('/#org') }, url: abs(p.path), telephone: '+82-' + (pinned || MAIN_PHONE) });
+        ld.push({ '@type': 'Service', name: p.title, serviceType: svc.h1, areaServed: { '@type': 'AdministrativeArea', name: `${region.province === 'seoul' ? '서울' : '경기'} ${region.name}` }, provider: { '@id': abs('/#org') }, url: abs(p.path), telephone: '+82-' + (pinned || MAIN_PHONE) });
     const metaLine = p.showMeta ? `작성 ${p.createdAt.slice(0, 10)}${p.reviewedAt ? ` · 검토 ${p.reviewedAt.slice(0, 10)}` : ''}` : null;
     return (<PublicShell pinned={pinned}>
       {draft && <div className="draft-banner"><span>미리보기 · {STATUS_LABEL[p.status]}</span><span>{p.id}</span><span>{p.path || '주소 미정'}</span></div>}
       <main className={`page-narrow au au-${p.type}${p.type === 'case' ? ' cased' : ''}`}>
-        <Breadcrumb items={crumbs}/>
+        <Breadcrumb items={crumbs} schema={draft ? false : { description: p.summary, entities: ld }} />
         <p className="k">{TYPE_LABEL[p.type]}{p.type === 'case' && p.fields.place ? ` · ${p.fields.place}` : ''}{region ? ` · ${region.name}` : ''}{svc && p.type === 'region' ? ` · ${svc.h1}` : ''}</p>
         <h1>{p.title}</h1>
         <p className="lede">{p.summary}</p>
@@ -102,6 +107,5 @@ export default async function AuthoredPageView({ p, draft = false }: {
         </div>
         {FIELDS[p.type].length > 0 && null}
       </main>
-      {ld.length > 0 && <JsonLd data={ld}/>}
     </PublicShell>);
 }
