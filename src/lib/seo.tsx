@@ -13,16 +13,21 @@ const searchSummaries: Record<string, string> = {
   '/faq/': '자동문 고장 원인, 수리 비용 기준, 출장 지역과 상담 시간, 타사 제품 수리와 설치 후 A/S에 답합니다.',
 };
 
-export function pageMeta(o: { title: string; description: string; path: string; image?: string; noindex?: boolean }): Metadata {
+type PreferredImage = { src: string; alt: string; width?: number; height?: number };
+
+export function pageMeta(o: { title: string; description: string; path: string; image?: PreferredImage; article?: boolean; noindex?: boolean }): Metadata {
   const url = abs(o.path);
   const title = searchTitle(o.title, o.path);
   const description = searchDescription(searchSummaries[o.path] || o.description);
+  const image = o.image ?? { src: '/og.png', alt: `${BRAND} 자동문 설치·수리`, width: 1200, height: 630 };
+  const { src, ...imageProperties } = image;
+  const socialImage = { url: abs(src), ...imageProperties };
   return {
     title: { absolute: title }, description,
     alternates: { canonical: url, types: { 'application/rss+xml': abs('/rss.xml') } },
     robots: o.noindex ? { index: false, follow: false } : { index: true, follow: true },
-    openGraph: { title, description, url, siteName: BRAND, locale: 'ko_KR', type: 'website', images: [{ url: abs(o.image || '/og.png'), width: 1200, height: 630, alt: `${BRAND} 자동문 설치·수리` }] },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { title, description, url, siteName: BRAND, locale: 'ko_KR', type: o.article ? 'article' : 'website', images: [socialImage] },
+    twitter: { card: 'summary_large_image', title, description, images: [socialImage] },
   };
 }
 
@@ -42,6 +47,16 @@ export const websiteJsonLd = () => ({ '@context': 'https://schema.org', '@type':
 export const breadcrumbJsonLd = (items: { name: string; path: string }[]) => ({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: abs(it.path) })),
+});
+
+/** Search metadata for published field records whose author is the company. */
+export const fieldArticleJsonLd = (article: { path: string; headline: string; description: string; section: string; image?: string }) => ({
+  '@context': 'https://schema.org', '@type': 'Article', '@id': abs(article.path) + '#article',
+  headline: article.headline, description: article.description, articleSection: article.section, inLanguage: 'ko-KR',
+  mainEntityOfPage: { '@type': 'WebPage', '@id': abs(article.path) },
+  author: { '@type': 'Organization', '@id': abs('/#org'), name: BRAND, url: abs('/about/') },
+  publisher: { '@id': abs('/#org') },
+  ...(article.image ? { image: abs(article.image) } : {}),
 });
 /** Matches the visible service lead and the verified business entity. */
 export const serviceJsonLd = (s: { h1: string; lead: string; path: string }) => ({
