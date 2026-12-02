@@ -29,6 +29,39 @@ export default function GuidePageView({ g, draft = false }: { g: Guide; draft?: 
         <h1>{g.h1}</h1>
         <p className="q">Q. {g.question}</p>
         <p className="a">{g.answer}</p>
+        {g.id === 'g18' && <section>
+          <h2>자동문 설치 견적에서 어떤 항목을 비교하나요?</h2>
+          <div className="rd-table-wrap">
+            <table className="rd-checks">
+              <caption>신규 설치와 기존 문 교체의 견적 항목</caption>
+              <thead><tr><th scope="col">비교 항목</th><th scope="col">빈 출입구에 신규 설치</th><th scope="col">기존 문을 자동문으로 교체</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">문짝과 프레임</th><td>완성된 바닥 기준 통과 폭과 문짝 이동 공간을 재고 제작 사양을 정합니다.</td><td>기존 유리와 프레임의 재사용 가능 여부를 확인한 뒤 제작 범위를 정합니다.</td></tr>
+                <tr><th scope="row">철거와 마감</th><td>새 프레임 고정과 전원 인입을 누가 맡는지 확인합니다.</td><td>힌지 탈거, 바닥 매립자리 복구, 폐자재 반출의 포함 여부를 살핍니다.</td></tr>
+                <tr><th scope="row">출입과 안전</th><td>안전 감지와 개폐 시험, 안팎 입력 방법을 견적에서 확인합니다.</td><td>기존 번호키·스위치를 유지할 수 있는지와 안전 장치의 상태를 각각 확인합니다.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="a">견적서 두 장의 합계가 다르면 철거·마감과 전원 공사, 유지할 장치가 같은 조건인지부터 보세요. <Link href="/cases/c7/">경기광주 상가 신규 설치</Link>와 <Link href="/cases/c6/">안양 상가 여닫이문 교체</Link>에서는 견적에 영향을 주는 기존 출입구 조건이 달랐습니다.</p>
+        </section>}
+        {g.id === 'g04' && <section>
+          <h2>자동문 센서와 버튼 중 어디에 문제가 있을까요?</h2>
+          <dl className="causes">
+            <div className="cause">
+              <dt className="t">버튼으로는 열리는데 사람이 접근하면 열리지 않음</dt>
+              <dd className="d">어느 방향에서 접근했는지와 다른 입력은 정상인지 기록해 열림 감지 쪽부터 확인합니다.</dd>
+            </div>
+            <div className="cause">
+              <dt className="t">닫히다가 특정 위치에서 다시 열림</dt>
+              <dd className="d">바닥 장애물, 안전 감지, 문짝이 걸리는 위치를 나눠 확인합니다.</dd>
+            </div>
+            <div className="cause">
+              <dt className="t">버튼과 센서 모두 반응하지 않음</dt>
+              <dd className="d">센서 단품 교체를 결정하기 전에 전원 상태와 제어기 입력, 구동 상태를 기사에게 함께 점검받습니다.</dd>
+            </div>
+          </dl>
+          <p className="a">사람이 지나가는 중 문이 닫히거나 문짝에 접촉했다면 통행을 관리하고 현장 점검을 요청하세요. <Link href="/cases/c2/">금천구 빌라 안전센서 렌즈 교체</Link>는 닫힘 중 재개방을 확인한 실제 수리 사례입니다.</p>
+        </section>}
         {g.detail && <section style={{ margin: '0 0 40px' }}><h2>자세히 알아보기</h2>{g.detail.paras.map((t, i) => <p key={i} className="a" style={{ marginBottom: 16 }}>{t}</p>)}</section>}
         <h2>{g.serviceIds[0] === 'install' ? '설치 조건과 선택 기준' : '확인할 항목'}</h2>
         <div className="causes">
