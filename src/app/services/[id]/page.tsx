@@ -92,7 +92,7 @@ export default async function ServiceDetail({ params }: {
               {symsOf(s).map((y) => <div key={y.id} className="sym-card"><p className="t"><Icon name={y.icon}/>{y.t}</p><p className="d">{y.cause}</p></div>)}
             </div>
           </>)}
-        <h2>작업 절차</h2>
+        <h2>{s.id === 'install' ? '자동문 설치 방법과 6단계 시공 절차' : '작업 절차'}</h2>
         <ol className="proc">{s.procedure.map((p, i) => <li key={p.t}><i>{i + 1}</i><div><p className="t">{p.t}</p><p className="d">{p.d}</p></div></li>)}</ol>
         <h2>수리·교체 판단</h2>
         <div className="decide">{s.decision.map((d) => <div key={d.t}><p className="t">{d.t}</p><p className="d">{d.d}</p></div>)}</div>
@@ -105,7 +105,8 @@ export default async function ServiceDetail({ params }: {
         </section>}
         <div className="cost">
           <p className="k">비용</p>
-          <p>출장비 {INFO.fee} · 부품비와 작업비는 현장 점검 후 먼저 안내해 드려요. 비용에 영향을 주는 조건:</p>
+          {s.id === 'install' ? <p>출입구 사진과 대략 치수로 공사 범위를 안내하고, 현장 실측으로 설치 견적을 확정합니다. 철거·마감과 전원 공사까지 비교하려면 <Link href="/guides/g18/">자동문 설치 비용과 견적 항목</Link>을 확인하세요.</p>
+            : <p>출장비 {INFO.fee} · 부품비와 작업비는 현장 점검 후 먼저 안내해 드려요. 비용에 영향을 주는 조건:</p>}
           <ul>{s.quoteFactors.map((f) => <li key={f}>{f}</li>)}</ul>
         </div>
         <h2>상담 때 알려주시면 빨라요</h2>
