@@ -17,6 +17,7 @@ import consultationData from '@/content/region-consultation.json';
 import cityConsultation from '@/content/gyeonggi-consultation.json';
 import { areaCasePath, areaRecords } from '@/content/area-records';
 import { gyeonggiCasesFor, gyeonggiFieldwork } from '@/content/gyeonggi-fieldwork';
+import { nearbyGyeonggiCities } from '@/content/gyeonggi-paths';
 import { neighborhoodPath, neighborhoodsFor } from '@/content/local-neighborhoods';
 
 const repairComparisonByTopic: Record<string, string> = {
@@ -87,6 +88,7 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
   const comparison = referenceIds.map(id => pool.find(c => c.id === id && c.regionId !== g.rid)).find(Boolean);
   const referenceCases = comparison ? [...exact, comparison] : exact;
   const fieldwork = g.province === 'gyeonggi' && g.service === 'repair' ? gyeonggiFieldwork[g.rid] : undefined;
+  const nearbyCities = fieldwork ? nearbyGyeonggiCities(g.rid).filter(neighbor => isPublicPath(neighbor.path)) : [];
   const cityCases = fieldwork ? gyeonggiCasesFor(g.rid) : [];
   const featuredWork = (fieldwork ? featuredCityWork[g.rid] ?? [] : []).map(id => {
     const photoCase = exact.find(c => c.id === id);
@@ -271,10 +273,18 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                 )}
                 {s.id === 's-faq' && questions.map(f => <article key={f.q}><h3>{f.q}</h3><p>{f.a}</p></article>)}
                 {s.id === 's-near' && (
-                  <div className="near-grid">
-                    {siblings.map((x) => <Link key={x.p} href={x.p} className="near">{g.region.short} {SERVICE_BLOCKS[x.s].label}<Icon name="arrow-up-right" /></Link>)}
-                    <Link href={`/areas/${g.province}/`} className="near">{provName} 전체 지역<Icon name="arrow-up-right" /></Link>
-                  </div>
+                  <>
+                    <div className="near-grid">
+                      {siblings.map((x) => <Link key={x.p} href={x.p} className="near">{g.region.short} {SERVICE_BLOCKS[x.s].label}<Icon name="arrow-up-right" /></Link>)}
+                      <Link href={`/areas/${g.province}/`} className="near">{provName} 전체 지역<Icon name="arrow-up-right" /></Link>
+                    </div>
+                    {nearbyCities.length > 0 && <>
+                      <h3>주소가 인접 시·군에 있나요?</h3>
+                      <div className="near-grid">{nearbyCities.map(neighbor =>
+                        <Link key={neighbor.path} href={neighbor.path} className="near">{neighbor.label} 자동문 수리·설치 안내<Icon name="arrow-up-right" /></Link>
+                      )}</div>
+                    </>}
+                  </>
                 )}
               </section>
             ))}

@@ -1,6 +1,19 @@
 /** Keep search summaries concise while retaining the original page-specific wording. */
-export function searchDescription(value: string): string {
+export function searchDescription(value: string, context: readonly string[] = []): string {
   const text = value.replace(/\s+/g, ' ').trim();
+  if (context.length) {
+    // A regional snippet can include a distinct site check or installation decision.
+    const sentences = new Intl.Segmenter('ko', { granularity: 'sentence' });
+    const candidates = [...new Set([text, ...context].flatMap(part =>
+      Array.from(sentences.segment(part.replace(/\s+/gu, ' ').trim()), ({ segment }) => segment.trim())))];
+    let summary = '';
+    for (const sentence of candidates) {
+      if (summary.length >= 110) break;
+      const joined = [summary, sentence].filter(Boolean).join(' ');
+      if (joined.length <= 155 && !summary.includes(sentence)) summary = joined;
+    }
+    if (summary.length >= 65) return summary;
+  }
   if (Array.from(text).length <= 80) return text;
 
   // Prefer complete sentences; abbreviations and a long opening sentence use a word boundary.
