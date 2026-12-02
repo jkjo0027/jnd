@@ -14,6 +14,8 @@ import AuthoredList from '@/components/AuthoredList';
 import { livePages } from '@/lib/server/content';
 import { publicCases } from '@/lib/gate';
 import { gyeonggiCasesFor, gyeonggiFieldwork } from '@/content/gyeonggi-fieldwork';
+import { gyeonggiCityPath } from '@/content/gyeonggi-paths';
+import { neighborhoodCases, neighborhoodPath, neighborhoodsFor } from '@/content/local-neighborhoods';
 import { REGIONS, SERVICE_IDS, SERVICE_BLOCKS } from '@/content/gen/compose';
 const P = {
     seoul: { name: '서울', path: '/areas/seoul/', title: '서울 자동문 수리·설치 | 25개 자치구 출장 안내 | 제이앤디시스템', description: '서울 25개 자치구 상가·병원·사무실·공용현관 자동문 수리와 설치. 자치구별 현장 특성, 출장 범위, 수리·설치 상담과 확인된 센서·모터 작업 안내. 평택 본사 기사 직접 출장.', lead: '서울 25개 자치구 전역에 평택 본사 기사가 직접 출장해요. 테헤란로 오피스, 홍대·연남 상권, 노원·목동 대단지 아파트, 가산·구로 지식산업센터처럼 자치구마다 현장 특성이 달라 자치구별 안내 페이지를 따로 두었어요. 금천구·용산구 등 실제 수리 사례가 있어요.' },
@@ -27,10 +29,14 @@ export async function generateMetadata({ params }: {
         province: string;
     }>;
 }): Promise<Metadata> {
-    const p = P[(await params).province as Prov];
+    const province = (await params).province as Prov;
+    const p = P[province];
     if (!p)
         return {};
-    return pageMeta({ title: p.title, description: p.description, path: p.path });
+    return pageMeta({ title: p.title, description: p.description, path: p.path,
+        descriptionContext: province === 'gyeonggi'
+            ? ['문이 안 열리거나 닫히다 다시 열릴 때 확인할 항목과 교체·설치 전 실측 기준을 지역별로 안내합니다.']
+            : undefined });
 }
 export default async function ProvinceHub({ params }: {
     params: Promise<{
@@ -44,6 +50,15 @@ export default async function ProvinceHub({ params }: {
     const regions = REGIONS.filter((r) => r.province === prov);
     const cases = publicCases().filter((c) => c.province === prov);
     const svcs = SERVICES.filter((s) => isPublicPath(s.path));
+    const neighborhoodCaseLinks = prov === 'gyeonggi' ? regions.flatMap(region => {
+        const cityPath = gyeonggiCityPath(region.rid);
+        if (!cityPath) return [];
+        return neighborhoodsFor(region.rid).flatMap(local => {
+            const href = neighborhoodPath(cityPath, local.name);
+            const hasCase = neighborhoodCases(local.cases).length > 0 || cases.some(record => local.cases.includes(record.id));
+            return hasCase && isPublicPath(href) ? [{ href, label: `${region.short} ${local.name}`, site: local.site }] : [];
+        });
+    }) : [];
     return (<PublicShell>
       <main className="page">
         <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '출장 지역', path: '/areas/' }, { name: p.name, path: p.path }]}/>
@@ -54,6 +69,12 @@ export default async function ProvinceHub({ params }: {
           <Link href="/평택/#neighborhoods">평택 26개 읍·면·동 출장 안내</Link>
           <a href="#local-areas">31개 시·군에서 출장 지역 찾기</a>
         </div>}
+        {neighborhoodCaseLinks.length > 0 && <section aria-labelledby="neighborhood-cases" style={{ margin: '24px 0 32px' }}>
+          <h2 id="neighborhood-cases">시공사례가 있는 용인·평택 세부 지역</h2>
+          <ul>{neighborhoodCaseLinks.map(({ href, label, site }) => <li key={href}>
+            <Link href={href}>{label} 자동문 수리·설치 안내</Link> · {site}
+          </li>)}</ul>
+        </section>}
         <h2 style={{ margin: '0 0 16px', fontSize: 'var(--fs-3)', fontWeight: 800 }}>서비스</h2>
         <div className="related">{svcs.map((s) => <Link key={s.id} href={s.path}>{s.h1}<Icon name="arrow-right" size={14}/></Link>)}</div>
         <h2 id="local-areas" style={{ margin: '0 0 8px', fontSize: 'var(--fs-3)', fontWeight: 800 }}>{p.name} 지역별 안내</h2>
