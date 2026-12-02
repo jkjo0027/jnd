@@ -34,11 +34,11 @@ const focusedSearchPages: Record<string, { title?: string; description: string }
 
 type PreferredImage = { src: string; alt: string; width?: number; height?: number };
 
-export function pageMeta(o: { title: string; description: string; path: string; image?: PreferredImage; article?: boolean; noindex?: boolean }): Metadata {
+export function pageMeta(o: { title: string; description: string; descriptionContext?: readonly string[]; path: string; image?: PreferredImage; article?: boolean; noindex?: boolean }): Metadata {
   const url = abs(o.path);
   const focused = focusedSearchPages[o.path];
   const title = searchTitle(focused?.title ?? o.title, o.path);
-  const description = focused?.description ?? searchDescription(searchSummaries[o.path] || o.description);
+  const description = focused?.description ?? searchDescription(searchSummaries[o.path] || o.description, o.descriptionContext);
   const image = o.image ?? { src: '/og.png', alt: `${BRAND} 자동문 설치·수리`, width: 1200, height: 630 };
   const { src, ...imageProperties } = image;
   const socialImage = { url: abs(src), ...imageProperties };
