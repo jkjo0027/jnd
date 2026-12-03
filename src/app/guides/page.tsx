@@ -9,8 +9,8 @@ import { isPublicPath } from '@/lib/registry';
 import AuthoredList from '@/components/AuthoredList';
 import { liveByType } from '@/lib/server/content';
 export const metadata: Metadata = pageMeta({
-    title: '자동문 증상 가이드 | 안 열림·안 닫힘·반복·소음·충격 | 제이앤디시스템',
-    description: '자동문이 안 열리거나 안 닫힐 때, 열렸다 닫히기를 반복할 때, 센서가 인식하지 못할 때, 소음·충격이 날 때 안전하게 확인할 항목과 전문가 점검이 필요한 신호를 증상별로 정리했습니다.',
+    title: '자동문 고장 증상별 점검 가이드 | 제이앤디시스템',
+    description: '자동문이 안 열리거나 닫히던 문이 다시 열릴 때 원인을 증상별로 찾아보세요. 센서가 인식하지 못하거나 문짝에 소음·충격이 있을 때 안전하게 관찰할 항목과 이용을 멈춰야 할 신호, 전문가에게 전달할 내용을 정리했습니다.',
     path: '/guides/',
 });
 export default async function Guides() {
@@ -22,7 +22,7 @@ export default async function Guides() {
         <p style={{ margin: '0 0 32px', fontSize: 'var(--fs-3)', lineHeight: 1.6, color: 'var(--g600)' }}>증상별로 안전하게 확인할 수 있는 것과 전문가가 봐야 하는 것을 나눠 정리했어요. 전기·구동부 분해나 안전센서 해제는 안내하지 않아요.</p>
         <section style={{ margin: '0 0 32px', padding: '20px 24px', borderRadius: 'var(--r-l)', background: 'var(--g50)', fontSize: 'var(--fs-b)', lineHeight: 1.7, color: 'var(--g700)' }}>
           <p style={{ margin: '0 0 8px' }}><b>가이드를 읽는 법.</b> 각 가이드는 질문에 먼저 답하고, 가능한 원인을 부품별로 나눈 뒤, 이용자가 눈으로 안전하게 확인할 수 있는 항목과 여기서 멈춰야 하는 기준, 그리고 전문가가 계측·교체로 처리하는 진단을 구분해요.</p>
-          <p style={{ margin: 0 }}>원인이 같은 증상은 하나의 가이드로 묶었고, 실제 수리 사례가 있는 경우 사례 기록으로 연결해요. 가이드만으로 해결되지 않으면 증상과 설치 제조사를 알려주시고 전화로 상담하세요.</p>
+          <p style={{ margin: 0 }}>원인이 같은 증상은 하나의 가이드로 묶었고, 실제 수리 사례가 있는 경우 사례 기록으로 연결해요. 기사 점검이 필요하면 <Link href="/services/">자동문 부품별 수리·설치 범위</Link>를 확인하고 증상과 제조사를 알려주세요.</p>
         </section>
         <section style={{ margin: '0 0 32px', padding: 24, border: '1px solid var(--g200)', borderRadius: 'var(--r-l)' }}>
           <h2 style={{ margin: '0 0 12px', fontSize: 'var(--fs-3)' }}>설치 준비부터 유지관리까지</h2>

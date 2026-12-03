@@ -1,15 +1,20 @@
 import { randomUUID } from 'node:crypto';
 import { readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
+import { encodePathname, normalizePathname } from '../src/lib/url-path.ts';
+import { FINGERPRINT_VERSION } from './search-fingerprint.ts';
 
 const SITE = 'https://jndsystem.kr';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 const LASTMOD_REGISTRY = 'data/registry/content-lastmod.json';
 
 type AuditPage = { path: string; canonical: string; hash: string; status: number; noindex: boolean; lastmod: string };
-type Report = { source: string; summary: { errors: number }; pages: AuditPage[] };
+type Report = { source: string; summary: { errors: number }; pages: AuditPage[]; fingerprintVersion: number };
 
 function readPublicUrls(report: Report) {
+  if (report.fingerprintVersion !== FINGERPRINT_VERSION) {
+    throw new Error('기준·현재 보고서를 동일한 최신 검수 버전으로 다시 생성하세요.');
+  }
   if (report.summary?.errors !== 0 || !Array.isArray(report.pages)) {
     throw new Error('기술 오류가 없는 SEO·GEO 검수 보고서가 필요합니다.');
   }
@@ -19,7 +24,8 @@ function readPublicUrls(report: Report) {
     if (url.origin !== SITE || url.search || url.hash || page.status !== 200 ||
         page.noindex || typeof page.lastmod !== 'string' || !Number.isFinite(Date.parse(page.lastmod)) ||
         !/^[a-f0-9]{64}$/u.test(page.hash) ||
-        decodeURI(url.pathname).normalize('NFC') !== page.path || pages.has(url.href)) {
+        normalizePathname(url.pathname) !== page.path || page.canonical !== SITE + encodePathname(url.pathname) ||
+        pages.has(url.href)) {
       throw new Error('변경 비교에 사용할 수 없는 공개 URL입니다. ' + page.path);
     }
     pages.set(url.href, page);

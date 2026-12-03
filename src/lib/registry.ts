@@ -13,6 +13,7 @@ export type LedgerRecord = {
   publishedAt: string | null; updatedAt: string; indexPolicy: 'index' | 'noindex'; mergeTarget: string | null; notes?: string;
   qualityClass?: QualityClass; contentStatus?: ContentStatus; indexEligibility?: boolean; serviceVerified?: boolean; serviceAreaVerified?: boolean;
   evidenceRefs?: string[]; technicalReviewed?: boolean; lastHumanReviewedAt?: string | null; contentOwner?: string; finalPath?: string;
+  answerLead?: string;
   reviewNotes?: { audit?: string; why?: string; manual?: { cls?: QualityClass; status?: ContentStatus; note: string } };
 };
 export type Candidate = (typeof candJson)['pages'][number];

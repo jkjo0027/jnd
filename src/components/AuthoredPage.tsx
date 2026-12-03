@@ -22,11 +22,11 @@ function Body({ src }: {
       {parseBody(src).map((b, i) => b.t === 'h2' ? <h2 key={i}>{b.text}</h2> : b.t === 'ul' ? <ul key={i} className="b">{b.items.map((it, j) => <li key={j}>{it}</li>)}</ul> : <p key={i} className="b">{b.text}</p>)}
     </>);
 }
-function Photos({ photos, skipCover }: {
+function Photos({ photos, coverId }: {
     photos: P['photos'];
-    skipCover?: boolean;
+    coverId?: string;
 }) {
-    const list = skipCover ? photos.filter((p) => !p.cover) : photos;
+    const list = photos.filter((p) => p.id !== coverId);
     if (!list.length)
         return null;
     return (<div className="au-photos">
@@ -68,7 +68,10 @@ export default async function AuthoredPageView({ p, draft = false }: {
         <h1>{p.title}</h1>
         <p className="lede">{p.summary}</p>
         {metaLine && <p className="au-meta">{metaLine}</p>}
-        {cover && <div className="photo"><img src={srcOf(cover, 1600)} srcSet={srcset(cover)} sizes="(max-width: 720px) 100vw, 720px" alt={cover.alt} width={cover.w} height={cover.h} className="img-cover"/></div>}
+        {cover && <figure className="field-photo">
+            <div className="photo"><img src={srcOf(cover, 1600)} srcSet={srcset(cover)} sizes="(max-width: 720px) 100vw, 720px" alt={cover.alt} width={cover.w} height={cover.h} className="img-cover"/></div>
+            {cover.caption && <figcaption>{cover.caption}</figcaption>}
+          </figure>}
         {p.type === 'case' && (<ol className="steps4">
             {[['증상', 'sym', 'circle-alert'], ['확인한 원인', 'check', 'search'], ['실제 조치', 'act', 'wrench'], ['작동 확인 결과', 'res', 'circle-check']].map(([k, f, icon], i) => (<li key={f}><span className="ic"><Icon name={icon}/></span><div><p className="kk">0{i + 1} {k}</p><p className="v">{p.fields[f]}</p></div></li>))}
           </ol>)}
@@ -87,7 +90,7 @@ export default async function AuthoredPageView({ p, draft = false }: {
             <h2>이 지역 작업 근거</h2><ul className="b">{lines(p.fields.evidence).map((x) => <li key={x}>{x}</li>)}</ul>
           </>)}
         <Body src={p.body}/>
-        <Photos photos={p.photos} skipCover/>
+        <Photos photos={p.photos} coverId={cover?.id}/>
         {p.type === 'service' && (<>
             <h2>견적에 영향을 주는 조건</h2><ul className="b">{lines(p.fields.quote).map((x) => <li key={x}>{x}</li>)}</ul>
             <h2>문의 때 알려 주시면 빨라요</h2><ul className="b">{lines(p.fields.prepare).map((x) => <li key={x}>{x}</li>)}</ul>

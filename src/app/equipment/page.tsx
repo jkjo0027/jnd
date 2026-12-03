@@ -9,8 +9,8 @@ import { pageMeta } from '@/lib/seo';
 import '../handbook/handbook.css';
 
 export const metadata = pageMeta({
-  title: '자동문 장비 모델 확인 | 제이앤디시스템',
-  description: '자동문 센서·스위치·출입통제 장치의 명판을 제조사 자료와 대조하고 점검에 전달할 정보를 정리하세요.',
+  title: '자동문 장비 모델·부품 식별 안내 | 제이앤디시스템',
+  description: '자동문 센서·스위치·출입통제 장치, 컨트롤러와 구동부를 이름으로 찾아 제조사 자료와 제이앤디몰 사진을 대조하세요. 같은 제품군에 단품·세트가 함께 있다면 모델 페이지의 표기와 점검 요청에 필요한 정보를 확인할 수 있습니다.',
   path: '/equipment/',
 });
 

@@ -75,11 +75,15 @@
 .diag-card .head .back{width:40px;height:40px;margin-left:-12px;border:0;background:none;border-radius:var(--r-m);display:grid;place-items:center}
 .diag-card .head .back:hover{background:var(--g100)}
 .diag-card .head .k{font-size:var(--fs-s);font-weight:700;white-space:nowrap}
-.diag-card .head .bar{flex:1;height:2px;background:var(--g100)}.diag-card .head .bar i{display:block;height:100%;background:var(--blue);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.diag-card .diag-progress{flex:1;min-width:0;height:8px;accent-color:var(--blue)}
 .diag-card .head .n{font-size:var(--fs-s);font-weight:600;color:var(--g600);font-variant-numeric:tabular-nums}
 .diag-card .body{padding:clamp(20px,3vw,32px)}
 .diag-step{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
-.diag-step h2{margin:0 0 8px;font-size:var(--fs-1);line-height:1.25;letter-spacing:-0.03em;font-weight:800}
+.diag-step h3{margin:0 0 8px;font-size:var(--fs-2);line-height:1.25;letter-spacing:-0.03em;font-weight:800}
+.diag-inline{margin:24px 0 40px}
+.diag-inline h2.t{font-size:var(--fs-2)}
+.diag-inline .lede{max-width:none;margin-bottom:16px}
+.diag-inline .diag-card{border:1px solid var(--line);box-shadow:var(--sh-1)}
 .diag-step .sub{margin:0 0 24px;font-size:var(--fs-b);color:var(--g600);line-height:1.6}
 .sym-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .sym-btn{display:flex;align-items:center;gap:14px;min-height:60px;padding:0 8px;border:0;border-bottom:1px solid var(--line);background:#fff;text-align:left;font-size:var(--fs-b);font-weight:600}

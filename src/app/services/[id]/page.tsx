@@ -37,7 +37,8 @@ export async function generateMetadata({ params }: {
         const a = (await liveByPath(`/services/${id}/`));
         return a ? pageMeta({ title: a.seoTitle || `${a.title} | 제이앤디시스템`, description: a.seoDesc || a.summary, path: a.path }) : {};
     }
-    return isPublicPath(s.path) ? pageMeta({ title: s.title, description: s.description, path: s.path }) : {};
+    return isPublicPath(s.path) ? pageMeta({ title: s.title, description: s.description,
+        descriptionContext: [s.lead, ...s.decision.map(item => item.d), ...s.procedure.map(item => item.d)], path: s.path }) : {};
 }
 export default async function ServiceDetail({ params }: {
     params: Promise<{
@@ -94,8 +95,9 @@ export default async function ServiceDetail({ params }: {
           </>)}
         <h2>{s.id === 'install' ? '자동문 설치 방법과 6단계 시공 절차' : '작업 절차'}</h2>
         <ol className="proc">{s.procedure.map((p, i) => <li key={p.t}><i>{i + 1}</i><div><p className="t">{p.t}</p><p className="d">{p.d}</p></div></li>)}</ol>
+        {s.id === 'install' && <p><Link href="/services/b2b/">자동문 B2B 협업 규격서에서 목공·금속·배선 공정 확인</Link></p>}
         <h2>수리·교체 판단</h2>
-        <div className="decide">{s.decision.map((d) => <div key={d.t}><p className="t">{d.t}</p><p className="d">{d.d}</p></div>)}</div>
+        <dl className="decide">{s.decision.map((d) => <div key={d.t}><dt className="t">{d.t}</dt><dd className="d">{d.d}</dd></div>)}</dl>
         {fieldExamples.length > 0 && <section>
           <h2>{s.id === 'install' ? '출입구 조건에 따라 달라진 설치 사례' : '증상과 점검 결과에 따라 달라진 수리 범위'}</h2>
           <div className="case-list-sm">{fieldExamples.map(example => <Link key={example.href} href={example.href} className="case-sm">

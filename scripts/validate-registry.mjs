@@ -43,6 +43,10 @@ for (const r of led.records) {
   if ((r.status === 'approved' || r.status === 'published') && !r.reviewer) err(`검수자 없는 승인 ${r.pageId}`);
   if (!CSTATUS.has(r.contentStatus)) err(`contentStatus 오류 ${r.pageId} ${r.contentStatus}`);
   if (!QCLASS.has(r.qualityClass)) err(`qualityClass 오류 ${r.pageId} ${r.qualityClass}`);
+  if (r.answerLead !== undefined && (typeof r.answerLead !== 'string' ||
+      Array.from(r.answerLead.trim()).length < 110 || Array.from(r.answerLead.trim()).length > 145)) {
+    err(`우선 답변 길이 오류 ${r.pageId}`);
+  }
   if (r.contentStatus === 'PUBLISHED' && r.indexEligibility !== true) err(`PUBLISHED 인데 indexEligibility!=true ${r.pageId}`);
   if (r.contentStatus !== 'PUBLISHED' && r.indexEligibility === true) err(`미발행인데 indexEligibility=true ${r.pageId}`);
   if (r.contentStatus === 'PUBLISHED' && r.qualityClass === 'D') err(`D 등급 발행 금지 ${r.pageId}`);

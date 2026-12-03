@@ -20,7 +20,9 @@ export async function generateMetadata({ params }: {
     const { province, rid, service } = await params;
     const g = regionPageByPath(`/areas/${province}/${rid}/${service}/`);
     if (g)
-        return isPublicPath(g.path) ? pageMeta({ title: g.title, description: g.description, path: g.path }) : {};
+        return isPublicPath(g.path) ? pageMeta({ title: g.path === '/areas/seoul/r21/motor/'
+            ? '용산 자동문 모터 교체 | 구동부 진단과 출장 상담' : g.title, description: g.description,
+            descriptionContext: [g.lead, g.region.access, ...g.sections.flatMap(s => s.paras ?? [])], path: g.path }) : {};
     const a = (await liveByPath(`/areas/${province}/${rid}/${service}/`));
     return a ? pageMeta({ title: a.seoTitle || `${a.title} | 제이앤디시스템`, description: a.seoDesc || a.summary, path: a.path }) : {};
 }

@@ -7,6 +7,7 @@ import Icon from '@/components/Icon';
 import TelLink from '@/components/TelLink';
 import { RollingPhone } from '@/components/PhoneProvider';
 import { fieldArticleJsonLd, pageMeta } from '@/lib/seo';
+import { answerSummary } from '@/lib/search-description';
 import { publicCases, caseById } from '@/lib/gate';
 import { CASE_DETAILS } from '@/content/case-details';
 import { areaCasePath, publicAreaCases } from '@/content/area-records';
@@ -15,7 +16,7 @@ import { partGroups } from '@/content/parts';
 import { SVCS } from '@/content/site-data';
 import { SERVICES } from '@/content/services';
 import { isPublicPath } from '@/lib/registry';
-import { handbookArticle, handbookPath } from '@/content/handbook';
+import { handbookArticle, handbookEditorial, handbookPath } from '@/content/handbook';
 import { gyeonggiRegionForCase } from '@/content/gyeonggi-fieldwork';
 import { GYEONGGI } from '@/content/gen/regions-gyeonggi';
 import { neighborhoodPath, neighborhoodsFor } from '@/content/local-neighborhoods';
@@ -47,16 +48,20 @@ export async function generateMetadata({ params }: {
     const c = caseById(id);
     if (!c) {
         const record = publicAreaCases().find(x => x.slug === id);
-        if (record) return pageMeta({ title: record.title, description: record.summary, path: areaCasePath(record.slug), article: true });
+        if (record) return pageMeta({ title: record.title, description: record.summary,
+            descriptionContext: [record.work, record.request, ...record.handoff], path: areaCasePath(record.slug), article: true });
         const branchCase = publicBranchCases.find(x => x.slug === id);
-        if (branchCase) return pageMeta({ title: branchCase.title, description: branchCase.summary, path: branchCasePath(id), article: true });
+        if (branchCase) return pageMeta({ title: branchCase.title, description: branchCase.summary,
+            descriptionContext: [branchCase.work, branchCase.result, branchCase.handoff], path: branchCasePath(id), article: true });
         const a = (await liveByPath(`/cases/${id}/`));
         const photo = a?.photos[0];
         const image = photo ? { src: `/uploads/${photo.id}-${photo.sizes.at(-1)}.webp`, alt: photo.alt } : undefined;
         return a ? pageMeta({ title: a.seoTitle || `${a.title} | 제이앤디시스템`, description: a.seoDesc || a.summary, path: a.path, image, article: true }) : {};
     }
     const headline = `${casePlace(c)} ${c.title}`;
-    return pageMeta({ title: `${headline} 시공사례 | 제이앤디시스템`, description: caseNotes[id]?.description ?? `${headline}. ${c.res}`, path: `/cases/${c.id}/`, article: true, image: { src: c.img, alt: headline } });
+    return pageMeta({ title: `${headline} 시공사례 | 제이앤디시스템`, description: caseNotes[id]?.description ?? `${headline}. ${c.res}`,
+        descriptionContext: [c.check, c.act, c.res, CASE_DETAILS[id]?.preparation],
+        path: `/cases/${c.id}/`, article: true, image: { src: c.img, alt: headline } });
 }
 export default async function CaseDetail({ params }: {
     params: Promise<{
@@ -93,8 +98,11 @@ export default async function CaseDetail({ params }: {
         <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '시공사례', path: '/cases/' }, { name: c.title, path }]} schema={{ name: headline, description: caseNotes[id]?.description ?? c.res, entities: [article] }} />
         <p className="k">{svcCard?.t || c.svcT} 작업 기록</p>
         <h1>{headline}</h1>
-        <div className="photo"><img src={c.img} alt={headline} width={800} height={600} className="img-cover"/></div>
-        {detail && <p className="lede" style={{ fontSize: 'var(--fs-c)' }}>{detail.caption}</p>}
+        <p className="lede">{answerSummary(caseNotes[id]?.description ?? c.sym, c.res, c.act)}</p>
+        <figure className="field-photo">
+          <div className="photo"><img src={c.img} alt={headline} width={800} height={600} className="img-cover"/></div>
+          {detail && <figcaption>{detail.caption}</figcaption>}
+        </figure>
         <ol className="steps4">{steps.map((t) => <li key={t.k}><span className="ic"><Icon name={t.icon}/></span><div><p className="kk">{t.n} {t.k}</p><p className="v">{t.v}</p></div></li>)}</ol>
         <h2>현장 정보</h2>
         <dl className="meta">
@@ -138,9 +146,29 @@ function caseNeighborhoods(rid: string, cityPath: string, slug: string) {
         .filter(local => isPublicPath(local.href));
 }
 
+function CaseConsultation({ guide }: { guide: ReturnType<typeof handbookArticle> }) {
+    if (!guide) return null;
+    const detail = handbookEditorial(guide.slug);
+    return <section aria-label="비슷한 출입문에서 비교할 조건">
+      <h3><Link href={handbookPath(guide.slug)}>{guide.title}</Link></h3>
+      <p>{guide.answer}</p>
+      {detail && <p>{detail.explanation}</p>}
+      <ul>{guide.checks.map(check => <li key={check}>{check}</li>)}</ul>
+      {detail && <dl className="meta">{detail.comparisons.map(row => <div key={row.situation} style={{ display: 'contents' }}>
+        <dt>{row.situation}</dt><dd>{row.nextStep}</dd>
+      </div>)}</dl>}
+      <p>{guide.decision}</p>
+    </section>;
+}
+
 const confirmedCaseParts: Record<string, { href: string; label: string }> = {
   'byeongjeom-glass-door-lock': { href: '/equipment/parts/155/', label: 'RC-300의 카드 규격과 기존 잠금장치 확인 항목' },
   'suwon-industrial-center-ps100': { href: '/equipment/parts/244/', label: 'PS-100 감지 범위와 유선·무선 교체 조건' },
+};
+
+const caseFollowup: Record<string, string> = {
+  'incheon-error4-idler-pulley': '이 작업에서 보존한 부품은 모터입니다. 다른 현대자동문에 같은 오류가 보이면 표시 숫자와 문이 멈춘 위치를 함께 전달하고, 점검을 통해 실제 손상 부위를 확인해 주세요.',
+  'seongnam-public-tc500': 'TC-500을 찾는 경우 기존 장치가 상부 감지용인지 확인하세요. 이 현장에서는 해당 센서 한 개를 교체한 뒤 사용자가 다가갔을 때 열리고 통행 후 닫히는 동작을 각각 확인했습니다.',
 };
 
 function BranchCaseDetail({ record }: { record: BranchCase }) {
@@ -161,15 +189,22 @@ function BranchCaseDetail({ record }: { record: BranchCase }) {
         <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '시공사례', path: '/cases/' }, { name: record.title, path }]} schema={{ description: record.summary, entities: [article] }} />
         <p className="k">{record.kind === 'repair' ? '수리 기록' : '설치·교체 기록'} · {record.equipment}</p>
         <h1>{record.title}</h1>
-        <p className="lede">{record.summary}</p>
+        <p className="lede">{answerSummary(record.summary, record.result, record.work)}</p>
+        <dl className="meta">
+          <dt>설비·교체 내역</dt><dd>{record.equipment}</dd>
+          <dt>작업 구분</dt><dd>{record.kind === 'repair' ? '수리' : '설치·교체'}</dd>
+          <dt>원문 게시일</dt><dd><time dateTime={record.posted}>{record.posted}</time></dd>
+        </dl>
         <h2>현장 점검과 작업 범위</h2>
         <p>{record.work}</p>
         <h2>작업 뒤 확인한 내용</h2>
         <p>{record.result}</p>
+        {caseFollowup[record.slug] && <p>{caseFollowup[record.slug]}</p>}
         {confirmedPart && isPublicPath(confirmedPart.href) && <p><Link href={confirmedPart.href}>{confirmedPart.label}</Link></p>}
         <h2>비슷한 현장에서 상담할 때</h2>
         <p>{record.handoff}</p>
-        <p className="ref-note">블로그 게시일 <time dateTime={record.posted}>{record.posted}</time> · <a href={record.source}>제이앤디시스템 화성점 원문과 현장 사진 보기</a></p>
+        <CaseConsultation guide={guide} />
+        <p className="ref-note"><a href={record.source}>제이앤디시스템 화성점 원문과 현장 사진 보기</a></p>
         {region && city?.published && <section aria-label="이 사례의 출장 지역">
           <h2>같은 지역의 출장 안내</h2>
           <div className="related">
@@ -201,7 +236,7 @@ function ArchivedCase({ record }: { record: ReturnType<typeof publicAreaCases>[n
       <main className="page-narrow cased">
         <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '시공사례', path: '/cases/' }, { name: record.title, path }]} schema={{ description: record.summary, entities: [article] }} />
         <h1>{record.title}</h1>
-        <p className="lede">{record.summary}</p>
+        <p className="lede">{answerSummary(record.summary, record.request, record.work)}</p>
         <h2>설치 요청</h2>
         <p>{record.request}</p>
         <h2>현장 확인과 작업</h2>
@@ -212,6 +247,7 @@ function ArchivedCase({ record }: { record: ReturnType<typeof publicAreaCases>[n
         </div>)}</dl>
         <h2>비슷한 현장에서 상담할 때</h2>
         <ul>{record.handoff.map(item => <li key={item}>{item}</li>)}</ul>
+        <CaseConsultation guide={guide} />
         <p className="ref-note">출처 · {record.source}</p>
         <div className="cta-box">
           <Link href="/services/install/" className="btn btn-outline">설치 작업 절차 보기</Link>

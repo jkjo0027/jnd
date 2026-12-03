@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
 import Icon from '@/components/Icon';
@@ -9,8 +10,8 @@ import { consultPhones, smsPhone } from '@/lib/gate';
 import { ops } from '@/lib/registry';
 
 export const metadata: Metadata = pageMeta({
-  title: '업체 소개 | 2018년 평택 설립 자동문 설치·수리 전문 | 제이앤디시스템',
-  description: '제이앤디시스템은 2018년 평택에서 시작한 자동문 설치·수리 전문기업입니다. 자체 브랜드 스피드자동문 오퍼레이터·컨트롤러·스위치를 설계·공급하고, 수도권 전역 출장과 1년 무상 A/S를 제공합니다.',
+  title: '자동문 설치·수리 업체 소개 | 제이앤디시스템',
+  description: '2018년 평택에서 시작한 제이앤디시스템의 자동문 설치·수리, 수도권 출장과 신규 설치 1년 무상 A/S를 안내합니다. 자체 브랜드 스피드자동문의 취급 품목과 현장 실측부터 시공과 점검까지의 설치 과정도 확인할 수 있습니다.',
   path: '/about/',
   image: { src: '/photos/about-front-1280.webp', alt: '푸른색 유리 출입구의 정면 자동문과 상부 감지 센서', width: 1280, height: 853 },
 });
@@ -36,7 +37,7 @@ export default function About() {
           <div>
             <h2>견적은 문자로 빠르게</h2>
             <p className="d">아래 3가지를 보내주시면 사진을 보고 견적을 안내해 드려요.</p>
-            {sms ? <a href={'sms:' + sms} className="btn btn-primary"><Icon name="message-square" />{sms} 문자 보내기</a> : <a href="/contact/#photo" className="btn btn-primary"><Icon name="message-square" />사진 견적 안내 보기</a>}
+            {sms ? <a href={'sms:' + sms} className="btn btn-primary"><Icon name="message-square" />{sms} 문자 보내기</a> : <Link href="/contact/#photo" className="btn btn-primary"><Icon name="message-square" />사진 견적 안내 보기</Link>}
           </div>
           <ol>{QUOTE.map((q) => <li key={q.n}><b className="n">{q.n}</b><span><b className="t">{q.t}</b><span className="s">{q.d}</span></span></li>)}</ol>
         </div>

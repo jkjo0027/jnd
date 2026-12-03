@@ -327,6 +327,9 @@ a.hub-cell:hover{background:var(--blue-50);text-decoration:none;color:var(--ink)
 .au dl.meta{display:grid;grid-template-columns:120px 1fr;gap:8px 16px;margin:0 0 32px;font-size:var(--fs-s)}.au dl.meta dt{font-weight:700;color:var(--g600)}.au dl.meta dd{margin:0}
 
 .rd-table-wrap { overflow-x: auto; margin: 16px 0; }
+.field-photo{margin:0 0 32px}
+.field-photo>.photo{margin-bottom:0}
+.field-photo figcaption{margin-top:8px;color:var(--g600);font-size:var(--fs-c)}
 .rd-checks { width: 100%; min-width: 34rem; border-collapse: collapse; text-align: left; }
 .rd-checks caption { text-align: left; font-weight: 700; margin-bottom: 8px; }
 .rd-checks th, .rd-checks td { padding: 12px; border: 1px solid var(--g200); vertical-align: top; }

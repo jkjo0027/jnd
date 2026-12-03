@@ -7,7 +7,7 @@ import { isPublicPath } from '@/lib/registry';
 import { notFound } from 'next/navigation';
 import './handbook.css';
 
-export const metadata = pageMeta({ title: '자동문 설치·관리 실무 안내 | 제이앤디시스템', description: '설치 준비, 고장 기록, 센서·스위치 관리, 전원과 출입통제, 유지관리, 견적 확인을 질문별로 안내합니다. 안전하게 관찰할 항목과 상담 준비 자료를 확인하세요.', path: '/handbook/' });
+export const metadata = pageMeta({ title: '자동문 설치·관리 실무 안내 | 제이앤디시스템', description: '자동문 설치 실측과 고장 기록, 센서·스위치 관리, 전원과 출입통제, 유지관리와 견적을 질문별로 정리했습니다. 시설 담당자와 매장 운영자가 안전하게 관찰할 항목, 기사에게 전달할 메모, 관련 작업 사례를 찾아보세요.', path: '/handbook/' });
 
 export default function HandbookIndex() {
   if (!isPublicPath('/handbook/')) notFound();

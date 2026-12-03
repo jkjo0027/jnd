@@ -1,31 +1,32 @@
-/** Keep search summaries concise while retaining the original page-specific wording. */
-export function searchDescription(value: string, context: readonly string[] = []): string {
-  const text = value.replace(/\s+/g, ' ').trim();
-  if (context.length) {
-    // A regional snippet can include a distinct site check or installation decision.
-    const sentences = new Intl.Segmenter('ko', { granularity: 'sentence' });
-    const candidates = [...new Set([text, ...context].flatMap(part =>
-      Array.from(sentences.segment(part.replace(/\s+/gu, ' ').trim()), ({ segment }) => segment.trim())))];
-    let summary = '';
-    for (const sentence of candidates) {
-      if (summary.length >= 110) break;
-      const joined = [summary, sentence].filter(Boolean).join(' ');
-      if (joined.length <= 155 && !summary.includes(sentence)) summary = joined;
+const koreanSentences = new Intl.Segmenter('ko', { granularity: 'sentence' });
+
+function excerpts(values: (string | undefined)[], min: number, max: number) {
+  const sentences = [...new Set(values.flatMap(value => Array.from(
+    koreanSentences.segment(value?.replace(/\s+/gu, ' ').trim() ?? ''),
+    ({ segment }) => segment.trim(),
+  )))];
+  if (!sentences.length) return '';
+  let result = sentences[0];
+  if (result.length > max) {
+    const boundary = result.lastIndexOf(' ', max - 1);
+    return result.slice(0, boundary >= min ? boundary : max - 1).replace(/[\s,·:;–—-]+$/u, '') + '…';
+  }
+  for (const sentence of sentences.slice(1)) {
+    if (result.length >= min) break;
+    if (result.length + sentence.length + 1 <= max && !result.includes(sentence)) {
+      result += ' ' + sentence;
     }
-    if (summary.length >= 65) return summary;
   }
-  if (Array.from(text).length <= 80) return text;
+  return result;
+}
 
-  // Prefer complete sentences; abbreviations and a long opening sentence use a word boundary.
-  const sentences = Array.from(new Intl.Segmenter('ko', { granularity: 'sentence' }).segment(text), part => part.segment);
-  let summary = '';
-  for (const sentence of sentences) {
-    if (Array.from((summary + sentence).trim()).length > 80) break;
-    summary += sentence;
-  }
-  if (Array.from(summary.trim()).length >= 30) return summary.trim();
+/** Build a snippet from distinct statements already supported by the page. */
+export function searchDescription(value: string, ...context: (string | undefined)[]): string {
+  return excerpts([value, ...context], 110, 165);
+}
 
-  const prefix = Array.from(text).slice(0, 79).join('');
-  const boundary = prefix.lastIndexOf(' ');
-  return (boundary >= 40 ? prefix.slice(0, boundary) : prefix).replace(/[\s,·:;–—-]+$/u, '') + '…';
+/** Keep the initial answer readable and use only existing case or guide details. */
+export function answerSummary(value: string, ...context: (string | undefined)[]): string {
+  const answer = excerpts([value, ...context], 50, 159);
+  return answer && !/[.!?。]$/u.test(answer) ? answer.replace(/…$/u, '') + '.' : answer;
 }
