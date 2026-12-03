@@ -2,24 +2,44 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
-import { partGroups, partPath, partVariants, publicParts } from '@/content/parts';
+import { nextPartInCategory, partGroups, partPath, partVariants, publicParts } from '@/content/parts';
 import { partComparisons } from '@/content/part-comparisons';
 import { branchCasePath, casesForPartGroup, publicBranchCases } from '@/content/branch-cases';
 import { fieldArticleJsonLd, pageMeta } from '@/lib/seo';
+import { answerSummary } from '@/lib/search-description';
 import { handbookArticle, handbookPath } from '@/content/handbook';
 import partEditorial from '@/content/part-editorial.json';
+import partPhotoOverrides from '@/content/part-photo-overrides.json';
 import { faqJsonLd } from '@/seo/entity-jsonld';
 import '../../../handbook/handbook.css';
 
 type Editorial = {
   lead: string;
   decision: string;
+  verification?: string;
   specs?: { label: string; value: string; source: string }[];
   references?: { id: string; reason: string }[];
   cases?: string[];
   faq?: { q: string; a: string }[];
 };
 const editorialById: Record<string, Editorial | undefined> = partEditorial;
+const localPartPhoto: Record<string, string | undefined> = partPhotoOverrides;
+const catalogSearchTitles: Record<string, string> = {
+  '68': '순흥전기 SH-1220CN·SH-24122CN 어댑터 12V 2A',
+  '98': '태양 SUN-4500BT 비상배터리 | SUN-3500용',
+  '99': '태양 SUN-5000BT 비상배터리 | SUN-4000용',
+  '332': '태양 M-224 리모컨 2개·SUN-205K 수신기 세트',
+  '365': 'TC-2400 무선리모컨 2개·TC-2400 RX 수신기 세트',
+  '372': 'H&T HT-SPRING 리모컨·HT-BR100 수신기 세트',
+  '376': '현대 HD-NWR 무선스위치·HD-N100WR 수신기 세트',
+  '378': 'YC-UT-T1-MG 근접센서·SD-RX1 수신기 세트',
+  '383': 'GN-W IR Mini 근접센서·GN-IR WR 수신기 세트',
+  '385': 'SM6-TC-2600 리모컨·TC-2500RX 수신기 세트',
+  '404': '태양 S-TOL1707 무선스위치·S-REL-1707 수신기 세트',
+  '405': '태양 SUN-2500·3500·4000 안전센서 호환 케이블',
+  '414': '태양 SUN-2500·3500·4000 안전센서 정품 케이블',
+  '504': '건일 KI-BLUE 2026년형 편개 구동장치 2300mm',
+};
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -29,12 +49,17 @@ export const generateStaticParams = () => publicParts.map(part => ({ id: part.id
 export async function generateMetadata({ params }: Props) {
   const { id } = await params;
   const part = publicParts.find(item => item.id === id);
-  return part ? pageMeta({
-    title: `${part.title} 식별과 점검`,
-    description: editorialById[id]?.lead ?? partComparisons[id]?.check ?? `${part.title}의 사진과 판매 목록 표기를 확인하세요. ${partGroups[part.category].role}`,
+  if (!part) return {};
+  const group = partGroups[part.category];
+  const editorial = editorialById[id];
+  const comparison = partComparisons[id];
+  return pageMeta({
+    title: catalogSearchTitles[id] ?? (part.title.length >= 25 ? part.title : `${part.title} 식별과 점검`),
+    description: editorial?.lead ?? comparison?.check ?? `${part.title}의 사진과 판매 목록 표기를 확인하세요.`,
+    descriptionContext: [editorial?.decision, editorial?.verification, comparison?.check, group.compare, group.record, group.role],
     path: partPath(id),
-    image: { src: part.photo, alt: `${part.title} 제이앤디몰 제품 사진`, width: 1024, height: 1024 },
-  }) : {};
+    image: { src: localPartPhoto[id] ?? part.photo, alt: `${part.title} 제이앤디몰 제품 사진` },
+  });
 }
 
 export default async function CatalogPartPage({ params }: Props) {
@@ -43,13 +68,16 @@ export default async function CatalogPartPage({ params }: Props) {
   if (!part) notFound();
   const group = partGroups[part.category];
   const comparison = partComparisons[id];
+  const peer = nextPartInCategory(part);
   const editorial = editorialById[id];
   const guide = editorial && handbookArticle(group.guide);
   const variants = comparison?.alternatives.length
     ? comparison.alternatives.flatMap(peer => publicParts.filter(item => item.id === peer))
     : partVariants(part).slice(0, 2);
   const brand = part.brand;
-  const description = editorial?.lead ?? comparison?.check ?? group.role;
+  const photo = localPartPhoto[id] ?? part.photo;
+  const description = answerSummary(editorial?.lead ?? comparison?.check ?? `${part.title}의 제품 표기를 확인하세요.`,
+    editorial?.decision, group.compare, group.record);
   const sourcedCases = editorial?.cases?.flatMap(path =>
     publicBranchCases.filter(record => branchCasePath(record.slug) === path)) ?? [];
   const references = editorial?.references?.flatMap(ref =>
@@ -63,20 +91,22 @@ export default async function CatalogPartPage({ params }: Props) {
       { name: '장비 모델 확인', path: '/equipment/' },
       { name: part.title, path: partPath(id) },
     ]} schema={{ description, entities: [{
-      ...fieldArticleJsonLd({ path: partPath(id), headline: part.title, description, section: group.title, image: part.photo }),
+      ...fieldArticleJsonLd({ path: partPath(id), headline: part.title, description, section: group.title, image: photo }),
       '@type': 'TechArticle',
       about: { '@type': 'Thing', name: part.title, identifier: id, url: part.source },
     }, ...faqJsonLd(editorial?.faq ?? [])] }} />
     <p className="handbook-eyebrow">{group.title}</p>
     <h1>{part.title}</h1>
-    {(editorial || comparison) && <p className="handbook-lead">{editorial?.lead ?? comparison?.check}</p>}
+    <p className="handbook-lead">{description}</p>
     <section className="handbook-topic">
       <h2>{editorial ? '교체 범위를 어떻게 정하나요?' : '기존 부품과 대조할 정보'}</h2>
       {editorial && <p>{editorial.decision}</p>}
+      {editorial?.verification && <p>{editorial.verification}</p>}
+      {comparison && !description.includes(comparison.check) && <p>{comparison.check}</p>}
       <figure className="equipment-photo">
         {/* The same business publishes this product photo in its public Cafe24 catalog. */}
-        <img src={part.photo} alt={`${part.title} 제이앤디몰 제품 사진`} width={520} height={364} referrerPolicy="no-referrer"/>
-        {!editorial && <figcaption>제이앤디몰에 공개된 제품 사진</figcaption>}
+        <img src={photo} alt={`${part.title} 제이앤디몰 제품 사진`} width={520} height={364} referrerPolicy="no-referrer"/>
+        <figcaption><a href={part.source}>제이앤디몰 제품 사진</a> · {part.models.length > 0 ? part.models.join(' · ') : part.title}</figcaption>
       </figure>
       <dl className="equipment-facts">
         <dt>제품 표기</dt><dd>{part.title}</dd>
@@ -86,12 +116,12 @@ export default async function CatalogPartPage({ params }: Props) {
         <dt>공개 원자료</dt><dd><a href={part.source}>제이앤디몰에서 해당 제품 상세 보기</a> · 상품 번호 {id}</dd>
       </dl>
       {!!editorial?.specs?.length && <>
-        <h2>제조사 자료에서 확인되는 항목</h2>
+        <h2>공개 자료에서 확인되는 항목</h2>
         <dl className="equipment-facts">{editorial.specs.map(spec => <div key={spec.label} style={{ display: 'contents' }}>
           <dt>{spec.label}</dt><dd>{spec.value}</dd>
         </div>)}</dl>
         <ul className="handbook-checks">{[...new Set(editorial.specs.map(spec => spec.source))].map(source =>
-          <li key={source}><a href={source}>제조사 사양과 설치 조건 확인</a></li>)}</ul>
+          <li key={source}><a href={source}>원자료에서 내용 확인</a></li>)}</ul>
       </>}
       {references.length > 0 ? <>
         <h2>주문 전에 비교할 부품</h2>
@@ -104,6 +134,9 @@ export default async function CatalogPartPage({ params }: Props) {
           <Link href={partPath(item.id)}>{item.title}</Link>
         </li>)}</ul>
       </>}
+      {peer && !(references.length ? references : variants).some(item => item.id === peer.id) && <p>
+        같은 분류의 제품 <Link href={partPath(peer.id)}>{peer.title}</Link>
+      </p>}
       <div className="handbook-links">
         <Link href={`/equipment/#parts-${part.category}`}>{group.title} 선택 기준과 목록</Link>
         {guide && <Link href={handbookPath(guide.slug)}>{guide.title}</Link>}

@@ -1,8 +1,9 @@
-import { createHash } from 'node:crypto';
 import { readdir, readFile, mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
+import { encodePathname, normalizePathname as pagePath } from '../src/lib/url-path.ts';
+import { fingerprint, FINGERPRINT_VERSION } from './search-fingerprint.ts';
 
 type Element = {
   text: string;
@@ -21,29 +22,18 @@ const SITE = 'https://jndsystem.kr';
 const DETAIL = new Set(['region-service', 'local-area', 'case', 'equipment', 'guide', 'handbook', 'part']);
 const MAX_WORKERS = 8;
 
-type Document = { status: number; body: string; type: string; robots: string; location?: string };
+type Document = { status: number; body: string; type: string; robots: string; location?: string; vary?: string; cacheStatus?: string };
 type RegistryEntry = { pageId: string; path: string; type: string; contentStatus: string; indexEligibility: boolean; indexPolicy: string };
 type Page = {
   path: string; group: string; status: number; title: string; description: string; canonical: string; noindex: boolean;
   textLength: number; koreanCharCount: number; summaryLength: number | null; structuredData: boolean; links: string[]; allLinks: string[]; hash: string;
-  lastmod: string | null; inbound: number; text: string;
+  lastmod: string | null; inbound: number; text: string; contentType: string; vary?: string; cacheStatus?: string;
 };
 type Finding = { level: 'error' | 'review'; rule: string; path: string; detail?: string };
 type Json = Record<string, unknown>;
 
 function normalize(value: string) {
   return value.normalize('NFC').replace(/\s+/gu, ' ').trim();
-}
-
-function pagePath(pathname: string) {
-  try {
-    return pathname.split('/').map(segment => {
-      const decoded = decodeURIComponent(segment);
-      return /[/\\]/u.test(decoded) ? segment : decoded.normalize('NFC');
-    }).join('/');
-  } catch {
-    return pathname;
-  }
 }
 
 function object(value: unknown): value is Json {
@@ -70,15 +60,30 @@ function urlOnSite(href: string, from: string): URL | null {
   }
 }
 
-function internalLinks(element: Element | null, from: string) {
+function internalLinks(element: Element | null, from: string, includeQuery = false) {
   const links = new Set<string>();
   for (const link of element?.querySelectorAll('a[href]') ?? []) {
     const href = link.getAttribute('href') ?? '';
     if (!href || href.startsWith('#')) continue;
     const url = urlOnSite(href, from);
-    if (url) links.add(pagePath(url.pathname));
+    if (url) links.add(includeQuery ? encodePathname(url.pathname) + url.search + url.hash : pagePath(url.pathname));
   }
   return [...links].sort();
+}
+
+function imagesIn(element: Element | null, from: string) {
+  return (element?.querySelectorAll('img[src]') ?? []).flatMap(image => {
+    const source = image.getAttribute('src') ?? '';
+    if (!source.trim()) return [];
+    try {
+      const url = new URL(source, new URL(from, SITE));
+      if (!['http:', 'https:'].includes(url.protocol)) return [];
+      const src = (url.origin === SITE ? '' : url.origin) + encodePathname(url.pathname) + url.search;
+      return [{ src, alt: normalize(image.getAttribute('alt') ?? '') }];
+    } catch {
+      return [];
+    }
+  });
 }
 
 async function mapLimit<T, R>(values: T[], fn: (value: T) => Promise<R>): Promise<R[]> {
@@ -151,10 +156,12 @@ async function main() {
     base: { type: 'string' }, dir: { type: 'string' }, out: { type: 'string' },
     baseline: { type: 'string' }, strict: { type: 'boolean' },
     production: { type: 'boolean' }, 'require-graph': { type: 'boolean' },
+    yeti: { type: 'boolean' }, 'expect-content': { type: 'string' },
   } });
   if ([values.base, values.dir, values.production].filter(Boolean).length > 1) {
     throw new Error('--base, --dir, --production 중 하나만 지정하세요.');
   }
+  if (values.dir && values.yeti) throw new Error('--yeti는 HTTP 응답 검수에서 사용하세요.');
   const base = new URL(values.production ? SITE : values.base ?? 'http://127.0.0.1:3000');
   if (values.base && (!['127.0.0.1', 'localhost', '[::1]'].includes(base.hostname) || base.protocol !== 'http:')) {
     throw new Error('--base는 로컬 HTTP 빌드 주소만 지원합니다.');
@@ -169,12 +176,17 @@ async function main() {
           : { status: 404, type: '', robots: '', body: '' };
       }
       try {
-        const response = await fetch(new URL(p, base), { redirect: 'manual', signal: AbortSignal.timeout(20000) });
+        const response = await fetch(new URL(p, base), {
+          redirect: 'manual', signal: AbortSignal.timeout(20000),
+          ...(values.yeti ? { headers: { 'User-Agent': 'Yeti/1.1', Accept: 'text/html,application/xml;q=0.9,*/*;q=0.8' } } : {}),
+        });
         const type = response.headers.get('content-type') ?? '';
         const readable = /(?:html|xml)/i.test(type);
         const body = readable ? await response.text() : '';
         if (!readable) await response.body?.cancel();
         return { status: response.status, type, body, robots: response.headers.get('x-robots-tag') ?? '',
+          vary: response.headers.get('netlify-vary') ?? response.headers.get('vary') ?? undefined,
+          cacheStatus: response.headers.get('cache-status') ?? undefined,
           location: response.headers.get('location') ?? undefined };
       } catch {
         return { status: 0, type: '', robots: '', body: '' };
@@ -201,6 +213,7 @@ async function main() {
       continue;
     }
     const p = pagePath(url.pathname);
+    if (loc !== SITE + encodePathname(url.pathname)) add('error', 'sitemap-encoding', p, loc);
     if (sitemapEntries.has(p)) add('error', 'sitemap-duplicate', p);
     const stamp = entry.querySelector('lastmod')?.text ?? null;
     sitemapEntries.set(p, stamp);
@@ -246,7 +259,8 @@ async function main() {
     if (descriptions.length !== 1 || !description) add('error', 'description-count', p, String(descriptions.length));
     const canonicalUrl = urlOnSite(canonical, p);
     if (canonicals.length !== 1 || !canonical.startsWith(SITE + '/') || !canonicalUrl ||
-        canonicalUrl.search || canonicalUrl.hash || pagePath(canonicalUrl.pathname) !== p) {
+        canonicalUrl.search || canonicalUrl.hash || pagePath(canonicalUrl.pathname) !== p ||
+        canonical !== SITE + encodePathname(canonicalUrl.pathname)) {
       add('error', 'canonical', p, canonical);
     }
     if (noindex) add('error', 'indexable-sitemap-noindex', p);
@@ -325,10 +339,11 @@ async function main() {
     if (p === '/' && !nodes.some(node => node['@id'] === SITE + '/#org' && typeof node.telephone === 'string')) {
       add('error', 'entity-root-missing', p);
     }
-    const hash = createHash('sha256').update(JSON.stringify({ title, description, text })).digest('hex');
+    const hash = fingerprint({ title, description, text, images: imagesIn(main, p), links: internalLinks(main, p, true) });
     return { path: p, status: document.status, group, title, description, canonical, noindex, textLength, koreanCharCount,
       summaryLength: summary.length || null, structuredData, links: internalLinks(main, p), allLinks, hash,
-      lastmod: sitemapEntries.get(p) ?? null, inbound: 0, text };
+      lastmod: sitemapEntries.get(p) ?? null, inbound: 0, text, contentType: document.type,
+      vary: document.vary, cacheStatus: document.cacheStatus };
   });
 
   const pages = readPages.filter((page): page is Page => page !== null).sort((a, b) => a.path.localeCompare(b.path, 'ko'));
@@ -373,15 +388,26 @@ async function main() {
     }
   }
 
-  if (values.baseline) {
-    const baseline = JSON.parse(await readFile(values.baseline, 'utf8')) as { pages: Page[] };
+  const comparisonFile = values['expect-content'] ?? values.baseline;
+  if (comparisonFile) {
+    if (values.baseline && values['expect-content']) throw new Error('--baseline과 --expect-content는 따로 사용하세요.');
+    const baseline = JSON.parse(await readFile(comparisonFile, 'utf8')) as { fingerprintVersion?: number; pages: Page[] };
+    if (baseline.fingerprintVersion !== FINGERPRINT_VERSION) throw new Error('기준 보고서를 현재 감사 버전으로 다시 생성하세요.');
     const previous = new Map(baseline.pages.map(page => [page.path, page]));
     for (const page of pages) {
       const before = previous.get(page.path);
+      if (values['expect-content']) {
+        if (!before || page.hash !== before.hash || page.canonical !== before.canonical || page.lastmod !== before.lastmod) {
+          add('error', 'expected-content-mismatch', page.path);
+        }
+        previous.delete(page.path);
+        continue;
+      }
       if (!before) continue;
       if (page.hash === before.hash && page.lastmod !== before.lastmod) add('error', 'lastmod-changed-without-content', page.path);
       if (page.hash !== before.hash && page.lastmod === before.lastmod) add('review', 'content-changed-without-lastmod', page.path);
     }
+    if (values['expect-content']) for (const path of previous.keys()) add('error', 'expected-content-missing', path);
   }
   const pairs = similarPairs(pages);
   findings.sort((a, b) => a.rule.localeCompare(b.rule) || a.path.localeCompare(b.path));
@@ -394,6 +420,7 @@ async function main() {
   const out = resolve(values.out ?? 'reports/seo-geo-audit-report.json');
   await mkdir(dirname(out), { recursive: true });
   const report = { source: values.dir ? resolve(values.dir) : base.origin, scannedAt: new Date().toISOString(),
+    fingerprintVersion: FINGERPRINT_VERSION, userAgent: values.yeti ? 'Yeti/1.1' : 'default',
     summary, similarPairs: pairs, findings, pages: pages.map(page => ({ ...page, text: undefined })) };
   await writeFile(out, JSON.stringify(report, null, 2) + '\n');
   console.table(summary);

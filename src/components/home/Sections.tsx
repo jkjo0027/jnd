@@ -5,6 +5,7 @@ import { BUILDINGS, BRANDS, CITIES, CLIENTS, FAQ, PHOTO, STEPS, SVCS, type Case 
 import type { ReviewImage } from '@/content/review-images';
 import ReviewCards from './ReviewCards';
 import { cityLink, guLink } from '@/lib/links';
+import { isPublicPath } from '@/lib/registry';
 
 export function Targets() {
   return (
@@ -215,6 +216,8 @@ export function FaqTop({ number = '08' }: { number?: string }) {
           <h2 className="t">자주 묻는 질문</h2>
           <p className="lede">출장비, 출장 지역, 수리 가능한 제품을 정리했어요.</p>
           <Link href="/faq/" className="btn btn-primary all">전체 질문 보기<Icon name="arrow-right" /></Link>
+          {isPublicPath('/guides/g18/') && <p style={{ marginTop: 16 }}><Link href="/guides/g18/">신규 설치와 기존 문 교체의 견적 항목 비교 →</Link></p>}
+          <p style={{ marginTop: 8 }}><Link href="/guides/">자동문 고장 증상별 점검 순서 보기 →</Link></p>
           <p style={{ marginTop: 16 }}><Link href="/handbook/">설치 준비·고장 기록·관리 방법 자세히 보기 →</Link></p>
         </div>
         <div>{FAQ.slice(0, 4).map((f) => <article key={f.q} className="faq-item"><h3>{f.q}</h3><p>{f.a}</p></article>)}</div>

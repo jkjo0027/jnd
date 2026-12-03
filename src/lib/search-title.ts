@@ -10,9 +10,12 @@ const caseTitles: Record<string, string> = {
 
 /** 긴 제목의 부연·지역 나열만 덜어낸다. 본문 제목과 확인된 현장 정보는 보존한다. */
 export function searchTitle(original: string, path: string): string {
-  if (Array.from(original).length <= 40) return original;
-  const topic = caseTitles[path] || original.split(/\s*\|\s*/)[0].split(/\s*—\s*/)[0].trim();
-  const concise = `${topic} | ${BRAND}`;
-  // 새 관리자 글도 단어 중간에서 자르거나 의미를 임의로 바꾸지 않는다.
-  return Array.from(concise).length <= 40 ? concise : original;
+  if (original.length >= 25 && original.length <= 42) return original;
+  const [heading] = original.split(/\s*\|\s*/u);
+  const topic = caseTitles[path] ?? heading.split(/\s*—\s*/u)[0].trim();
+  const branded = `${topic} | ${BRAND}`;
+  if (branded.length >= 25 && branded.length <= 42) return branded;
+  if (original.length > 42) return heading.length <= 42 && heading.length >= 25 ? heading : original;
+  const qualifier = path.startsWith('/cases/') ? '현장 사례' : path.startsWith('/equipment/parts/') ? '교체 전 확인' : '';
+  return qualifier ? `${topic} · ${qualifier} | ${BRAND}` : original;
 }

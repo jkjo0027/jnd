@@ -9,6 +9,7 @@ import { handbookArticle, handbookArticles, handbookTopics, handbookCategory, ha
 import { caseById } from '@/lib/gate';
 import { ALL_GUIDES, handbookSlugByGuide } from '@/content/guides';
 import { isPublicPath } from '@/lib/registry';
+import { partPath, standalonePartsForGuide } from '@/content/parts';
 import '../handbook.css';
 
 export const dynamicParams = false;
@@ -16,7 +17,8 @@ export function generateStaticParams() { return handbookArticles.map(a => ({ slu
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const a = handbookArticles.find(a => a.slug === slug);
-  return a ? pageMeta({ title: `${a.title} | 제이앤디시스템`, description: a.answer, path: handbookPath(a.slug) }) : {};
+  return a ? pageMeta({ title: `${a.title} | 제이앤디시스템`, description: a.answer,
+    descriptionContext: [handbookEditorial(a.slug).explanation, a.decision, ...a.checks], path: handbookPath(a.slug) }) : {};
 }
 const serviceNames: Record<string, string> = { repair: '자동문 수리', install: '자동문 설치', sensor: '자동문 센서', switch: '자동문 스위치', keypad: '번호키·출입통제' };
 
@@ -27,6 +29,7 @@ export default async function HandbookArticle({ params }: { params: Promise<{ sl
   const detached = detachedHandbookTopics(slug);
   const original = originalHandbookGroup(slug);
   const symptomGuides = ALL_GUIDES.filter(g => isPublicPath(g.path));
+  const standaloneParts = standalonePartsForGuide(slug);
   const related = [...new Map(topics.flatMap(t => t.relatedSlugs).map(handbookArticle).filter(x => !!x)
     .filter(x => handbookPath(x.slug).split('#')[0] !== handbookPath(slug)).map(x => [handbookPath(x.slug), x])).values()];
   const evidence = [...new Map(topics.flatMap(t => {
@@ -42,6 +45,11 @@ export default async function HandbookArticle({ params }: { params: Promise<{ sl
     <p className="handbook-date">제이앤디시스템 · 안내 갱신 <time dateTime={a.updatedAt}>{a.updatedAt}</time></p>
     <nav className="handbook-topics" aria-label="필요한 상황으로 이동">{topics.map(t => <a key={t.slug} href={`#${t.slug}`}>{t.title}</a>)}{evidence.length > 0 && <a href="#field-records">사진과 실제 작업 기록</a>}{detached.length > 0 && <a href="#related-situations">상황별 개별 안내</a>}</nav>
     {original && <p><Link href={handbookPath(original.slug)}>{original.title} 전체 보기</Link></p>}
+    {standaloneParts.length > 0 && <section className="handbook-topic">
+      <h2>이 안내와 함께 확인할 부품</h2>
+      <p>기존 부품의 모델과 장착 형태를 확인할 때 제품 사진과 표기를 대조해 주세요.</p>
+      <ul>{standaloneParts.map(part => <li key={part.id}><Link href={partPath(part.id)}>{part.title}</Link></li>)}</ul>
+    </section>}
     <aside className="handbook-note"><h2>이 안내의 적용 범위</h2><p>{c.introduction}</p></aside>
     {topics.map(t => {
       const detail = handbookEditorial(t.slug);

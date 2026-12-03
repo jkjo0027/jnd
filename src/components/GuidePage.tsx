@@ -2,15 +2,17 @@ import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
 import Icon from '@/components/Icon';
+import Diagnose from '@/components/home/Diagnose';
 import TelLink from '@/components/TelLink';
 import { RollingPhone } from '@/components/PhoneProvider';
 import { ALL_GUIDES, handbookSlugByGuide, type Guide } from '@/content/guides';
 import { SERVICES } from '@/content/services';
-import { isPublicPath } from '@/lib/registry';
-import { publicCases } from '@/lib/gate';
+import { isPublicPath, recordByPath } from '@/lib/registry';
+import { publicCases, smsPhone } from '@/lib/gate';
 import { branchCaseEvidence } from '@/content/branch-cases';
 import { handbookArticle, handbookPath } from '@/content/handbook';
 import { faqJsonLd } from '@/seo/entity-jsonld';
+import { answerSummary } from '@/lib/search-description';
 
 export default function GuidePageView({ g, draft = false }: { g: Guide; draft?: boolean }) {
   const svcs = SERVICES.filter((s) => g.serviceIds.includes(s.id) && isPublicPath(s.path));
@@ -20,15 +22,18 @@ export default function GuidePageView({ g, draft = false }: { g: Guide; draft?: 
   const svcOf = (id?: string) => (id ? SERVICES.find((s) => s.id === id && isPublicPath(s.path)) : undefined);
   const article = handbookArticle(handbookSlugByGuide[g.id]);
   const questions = g.detail?.faq || [];
+  const answerLead = recordByPath(g.path)?.answerLead ?? answerSummary(g.answer, g.detail?.paras[0], g.causes[0]?.d);
   return (
     <PublicShell>
       {draft && <div className="draft-banner"><span>기술 검수 대기 초안 · 공개 전</span><span>{g.pageId}</span></div>}
       <main className="page-narrow guide">
         <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '증상 가이드', path: '/guides/' }, { name: g.h1, path: g.path }]}
-          schema={draft ? false : { description: g.answer, entities: faqJsonLd([{ q: g.question, a: g.answer }, ...questions]) }} />
+          schema={draft ? false : { description: answerLead ?? g.answer, entities: faqJsonLd([{ q: g.question, a: g.answer }, ...questions]) }} />
         <h1>{g.h1}</h1>
-        <p className="q">Q. {g.question}</p>
-        <p className="a">{g.answer}</p>
+        <p className="a">{answerLead}</p>
+        <h2>{g.question}</h2>
+        {!answerLead.includes(g.answer) && <p className="a">{g.answer}</p>}
+        {g.id === 'g04' && <Diagnose compact smsPhone={smsPhone()} />}
         {g.id === 'g18' && <section>
           <h2>자동문 설치 견적에서 어떤 항목을 비교하나요?</h2>
           <div className="rd-table-wrap">
@@ -64,9 +69,9 @@ export default function GuidePageView({ g, draft = false }: { g: Guide; draft?: 
         </section>}
         {g.detail && <section style={{ margin: '0 0 40px' }}><h2>자세히 알아보기</h2>{g.detail.paras.map((t, i) => <p key={i} className="a" style={{ marginBottom: 16 }}>{t}</p>)}</section>}
         <h2>{g.serviceIds[0] === 'install' ? '설치 조건과 선택 기준' : '확인할 항목'}</h2>
-        <div className="causes">
-          {g.causes.map((c) => { const s = svcOf(c.svc); return <div key={c.t} className="cause"><p className="t">{c.t}{s && <Link href={s.path}>{s.h1} →</Link>}</p><p className="d">{c.d}</p></div>; })}
-        </div>
+        <dl className="causes">
+          {g.causes.map((c) => { const s = svcOf(c.svc); return <div key={c.t} className="cause"><dt className="t">{c.t}{s && <Link href={s.path}>{s.h1} →</Link>}</dt><dd className="d">{c.d}</dd></div>; })}
+        </dl>
         <h2>확인 범위를 나눠서 보세요</h2>
         <div className="cols3">
           <div className="observe"><p className="h"><Icon name="eye" style={{ color: 'var(--ok)' }} />안전하게 볼 수 있는 것</p><ul>{g.observe.map((o) => <li key={o}>{o}</li>)}</ul></div>

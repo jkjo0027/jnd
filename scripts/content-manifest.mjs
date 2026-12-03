@@ -5,12 +5,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const ids = new Set(['C-home', 'H-areas', 'H-guides', 'H-cases', 'H-services', 'S-about', 'S-faq', 'S-contact', 'S-privacy', 'C-seoul', 'C-gyeonggi']);
+const ids = new Set(['C-home', 'C-b2b', 'H-areas', 'H-guides', 'H-cases', 'H-services', 'S-about', 'S-faq', 'S-contact', 'S-privacy', 'C-seoul', 'C-gyeonggi']);
 for (const m of read('src/content/services.ts').matchAll(/pageId: '([^']+)'/g)) ids.add(m[1]);
 for (const m of read('src/content/regions.ts').matchAll(/pageId: '([^']+)'/g)) ids.add(m[1]);
 // 생성 본문(compose.ts): 56 지역 × 5 서비스 전부
 const cand = JSON.parse(read('data/registry/candidate-pages.json'));
 for (const p of cand.pages) if (/^R\d{2}-/.test(p.pageId)) ids.add(p.pageId);
+for (const [rid, places] of Object.entries(JSON.parse(read('src/content/local-neighborhoods.json')))) {
+  for (const { name } of places) ids.add(rid.toUpperCase() + '-local-' + name);
+}
 for (const f of ['src/content/guides.ts', 'src/content/guides-more.ts']) for (const m of read(f).matchAll(/id: '(g\d{2})'/g)) ids.add(m[1].toUpperCase());
 for (const m of read('src/content/site-data.ts').matchAll(/\{ id: '(c\d)'/g)) ids.add('CASE-' + m[1]);
 for (const m of read('src/content/area-records.ts').matchAll(/^\s*slug: '([a-z0-9-]+)',/gm)) ids.add('CASE-' + m[1]);

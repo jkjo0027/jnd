@@ -10,8 +10,6 @@ import { Targets, Overview, ServicesGrid, Steps, CasesSection, Reviews, Areas, C
 import { publicCases, publicClients, smsPhone } from '@/lib/gate';
 import { pageMeta, JsonLd } from '@/lib/seo';
 import { buildEntityJsonLd } from '@/seo/entity-jsonld';
-import { CITIES } from '@/content/site-data';
-import { cityLink } from '@/lib/links';
 
 export const metadata: Metadata = pageMeta({
   title: '제이앤디시스템 | 평택 자동문 설치·수리 · 서울·경기 출장',
@@ -24,14 +22,13 @@ export default function Home() {
   const clients = publicClients();
   const areaNumber = REVIEW_IMAGES.length >= 4 ? 6 : 5;
   const sectionNumber = (n: number) => String(n).padStart(2, '0');
-  const regionHref = Object.fromEntries(CITIES.map((c) => [c.c, cityLink(c).href]));
   return (
     <PublicShell>
       <HomePhonesProvider><main>
         <Hero smsPhone={smsPhone()} />
+        <Diagnose smsPhone={smsPhone()} />
         <Targets />
         <Overview />
-        <Diagnose cases={cases} regionHref={regionHref} />
         <DoorTypes />
         <ServicesGrid />
         <Steps />

@@ -14,7 +14,7 @@ import AuthoredList from '@/components/AuthoredList';
 import { liveByType } from '@/lib/server/content';
 export const metadata: Metadata = pageMeta({
     title: '자동문 시공사례 | 수리·설치 현장 기록 | 제이앤디시스템',
-    description: '용인·평택·화성·수원 등 지역별 자동문 시공사례. 수리와 설치·교체를 골라 증상, 실제 작업 범위와 점검 결과를 확인하세요.',
+    description: '용인·평택·화성·수원 등 자동문 수리와 설치·교체 사례에서 고장 증상, 부품 교체 범위와 작업 후 점검 결과를 확인하세요. 지역과 작업 유형으로 기록을 찾을 수 있으며, 각 사례에서 관련 현장 상담과 기술 안내로 이동할 수 있습니다.',
     path: '/cases/',
 });
 const otherBranchAreas: Record<string, string> = {

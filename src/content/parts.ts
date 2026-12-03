@@ -165,6 +165,15 @@ export const partPath = (id: string) => `/equipment/parts/${id}/`;
 export const publicParts = records.filter(part => isPublicPath(partPath(part.id)));
 export type CatalogPart = typeof publicParts[number];
 
+export function nextPartInCategory(part: CatalogPart) {
+  const group = publicParts.filter(item => item.category === part.category);
+  return group.length > 1 ? group[(group.indexOf(part) + 1) % group.length] : undefined;
+}
+
+export function standalonePartsForGuide(slug: string) {
+  return publicParts.filter(part => partGroups[part.category]?.guide === slug && !nextPartInCategory(part));
+}
+
 export function partVariants(part: CatalogPart) {
   const sameGroup = publicParts.filter(item => item.id !== part.id && item.category === part.category);
   const rank = (item: CatalogPart) => Number(item.models.some(model => part.models.includes(model))) * 3

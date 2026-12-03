@@ -1,3 +1,5 @@
+import { encodePathname } from './url-path';
+
 // 운영 호스트·대표 NAP 는 이 파일 한 곳에서만 관리한다.
 export const SITE_URL = 'https://jndsystem.kr';
 export const SITE_HOST = 'jndsystem.kr';
@@ -38,4 +40,10 @@ export const DOOR_INTRO_MS = 700;
 export const LOOP_TOTAL = 18.5;
 export const STILL_FRAME = 17.2;
 
-export const abs = (path: string) => (path.startsWith('/') ? SITE_URL + path.replace(/[가-힣]+/g, encodeURIComponent) : path);
+export function abs(path: string) {
+  if (!path.startsWith('/')) return path;
+  const suffix = path.search(/[?#]/u);
+  return SITE_URL + (suffix < 0
+    ? encodePathname(path)
+    : encodePathname(path.slice(0, suffix)) + path.slice(suffix));
+}
