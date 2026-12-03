@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
-import { nextPartInCategory, partGroups, partPath, partVariants, publicParts } from '@/content/parts';
+import { nextPartInCategory, partGroups, partPath, partVariants, publicParts, type CatalogPart } from '@/content/parts';
 import { partComparisons } from '@/content/part-comparisons';
 import { branchCasePath, casesForPartGroup, publicBranchCases } from '@/content/branch-cases';
 import { fieldArticleJsonLd, pageMeta } from '@/lib/seo';
@@ -68,9 +68,8 @@ export default async function CatalogPartPage({ params }: Props) {
   if (!part) notFound();
   const group = partGroups[part.category];
   const comparison = partComparisons[id];
-  const peer = nextPartInCategory(part);
   const editorial = editorialById[id];
-  const guide = editorial && handbookArticle(group.guide);
+  const guide = handbookArticle(group.guide);
   const variants = comparison?.alternatives.length
     ? comparison.alternatives.flatMap(peer => publicParts.filter(item => item.id === peer))
     : partVariants(part).slice(0, 2);
@@ -82,6 +81,9 @@ export default async function CatalogPartPage({ params }: Props) {
     publicBranchCases.filter(record => branchCasePath(record.slug) === path)) ?? [];
   const references = editorial?.references?.flatMap(ref =>
     publicParts.filter(part => part.id === ref.id).map(part => ({ ...ref, title: part.title }))) ?? [];
+  const comparedIds = new Set((references.length ? references : variants).map(item => item.id));
+  const peers = [...new Set([nextPartInCategory(part), nextPartInCategory(part, -1)])]
+    .filter((peer): peer is CatalogPart => peer !== undefined && !comparedIds.has(peer.id));
   const relatedCase = brand
     ? casesForPartGroup(part.category).find(record => record.equipment.includes(brand))
     : undefined;
@@ -134,9 +136,12 @@ export default async function CatalogPartPage({ params }: Props) {
           <Link href={partPath(item.id)}>{item.title}</Link>
         </li>)}</ul>
       </>}
-      {peer && !(references.length ? references : variants).some(item => item.id === peer.id) && <p>
-        같은 분류의 제품 <Link href={partPath(peer.id)}>{peer.title}</Link>
-      </p>}
+      {peers.length > 0 && <section>
+        <h2>{group.title} 목록에서 함께 확인할 품목</h2>
+        <ul className="handbook-checks">{peers.map(peer => <li key={peer.id}>
+          <Link href={partPath(peer.id)}>{peer.title}</Link>
+        </li>)}</ul>
+      </section>}
       <div className="handbook-links">
         <Link href={`/equipment/#parts-${part.category}`}>{group.title} 선택 기준과 목록</Link>
         {guide && <Link href={handbookPath(guide.slug)}>{guide.title}</Link>}

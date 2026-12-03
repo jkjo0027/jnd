@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
-import { equipmentCategories, equipmentPath, equipmentSource, nextEquipmentInCategory, publicEquipment } from '@/content/equipment';
+import { adjacentEquipment, equipmentCategories, equipmentPath, equipmentSource, publicEquipment } from '@/content/equipment';
 import { handbookArticle, handbookPath } from '@/content/handbook';
 import { fieldArticleJsonLd, pageMeta } from '@/lib/seo';
 import { answerSummary } from '@/lib/search-description';
@@ -24,7 +24,7 @@ export default async function EquipmentDetail({ params }: { params: Promise<{ sl
   if (!item) notFound();
   const group = equipmentCategories.find(entry => entry.id === item.category)!;
   const related = handbookArticle(item.related);
-  const peer = nextEquipmentInCategory(item);
+  const peers = adjacentEquipment(item);
   const [sourceTitle, sourceUrl] = equipmentSource(item.source);
   const lead = answerSummary(item.summary, item.fact, item.decision);
   return <PublicShell><main className="page-narrow handbook">
@@ -55,7 +55,7 @@ export default async function EquipmentDetail({ params }: { params: Promise<{ sl
       <p className="handbook-note">기존 장치와의 호환이나 교체 범위는 명판·설치 상태·제조사 자료를 함께 확인해 판단합니다. 외부에서 보이는 정보만 기록하고 전기 장치나 커버는 열지 마세요.</p>
     </section>
     <div className="handbook-links">
-      {peer && <p>같은 분류의 장비 자료 <Link href={equipmentPath(peer.slug)}>{peer.model} 식별과 현장 확인 기준</Link></p>}
+      {peers.map(peer => <Link key={peer.slug} href={equipmentPath(peer.slug)}>{peer.model} 식별과 현장 확인 기준</Link>)}
       {related && <Link href={handbookPath(related.slug)}>{related.title}</Link>}
       <Link href={group.service}>관련 작업 범위 보기</Link>
       <Link href={`/equipment/#${group.id}`}>{group.title} 목록</Link>

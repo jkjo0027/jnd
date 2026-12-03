@@ -5,14 +5,19 @@ import { contentLastmod } from '@/lib/lastmod';
 import type { Metadata } from 'next';
 import { searchDescription } from './search-description';
 import { searchTitle } from './search-title';
+import snippets from '@/content/search-snippets.json';
 
 const searchSummaries: Record<string, string> = {
   '/services/motor/': '자동문 모터·컨트롤러 이상으로 생기는 반복 개폐와 소음의 진단, 설정 초기화·교체 범위를 안내합니다.',
   '/guides/g20/': '상가 자동문 설치 전 출입구 폭, 전원, 간판·조명 간섭, 인테리어 공정과 스위치 선택을 확인하세요.',
   '/guides/g22/': '약국 자동문 설치 시 편개형 선택, 감지 범위, 대기시간, 간판 조명과 야간 잠금의 확인 기준을 안내합니다.',
 };
+const articleSnippets: Record<string, string> = snippets;
 
 const focusedSearchPages: Record<string, { title?: string; description?: string }> = {
+  '/areas/seoul/': {
+    description: '서울 25개 자치구의 상가·사무실·공용현관 자동문 수리와 설치를 안내합니다. 가까운 구의 출장 안내를 열어 현장에서 먼저 확인할 증상과 설치 전에 준비할 사진을 확인하세요. 금천구 안전센서와 용산구 구동부 점검 기록도 함께 볼 수 있습니다.',
+  },
   '/': {
     description: '제이앤디시스템은 평택 본사에서 서울·경기의 상가·사무실·공용현관 자동문을 설치하고 수리합니다. 신규 설치는 출입구 실측과 견적, 시공 뒤 1년 무상 A/S까지 안내합니다. 작동 이상은 센서·스위치·모터를 점검한 뒤 교체 범위를 확인합니다.',
   },
@@ -34,9 +39,10 @@ export function pageMeta(o: { title: string; description: string; descriptionCon
   const url = abs(o.path);
   const focused = focusedSearchPages[o.path];
   const title = searchTitle(focused?.title ?? o.title, o.path);
-  const description = recordByPath(o.path)?.answerLead ?? focused?.description ??
-    searchDescription(searchSummaries[o.path] || o.description,
-      ...(searchSummaries[o.path] ? [o.description] : []), ...(o.descriptionContext ?? []));
+  const authored = recordByPath(o.path)?.answerLead;
+  const preferred = articleSnippets[o.path] ?? authored ?? focused?.description ?? searchSummaries[o.path];
+  const description = searchDescription(preferred ?? o.description,
+    ...(preferred ? [o.description] : []), ...(o.descriptionContext ?? []));
   const image = o.image ?? { src: '/og.png', alt: `${BRAND} 자동문 설치·수리`, width: 1200, height: 630 };
   const { src, ...imageProperties } = image;
   const socialImage = { url: abs(src), ...imageProperties };

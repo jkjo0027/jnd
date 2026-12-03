@@ -62,6 +62,7 @@ export default function About() {
           <dt>전화 · 팩스</dt><dd>{consultPhones().join(' · ')}<br />팩스 {INFO.fax}</dd>
           <dt>이메일</dt><dd>{INFO.email}</dd>
         </dl>
+        <p>방문 일정을 잡기 전에 <Link href="/areas/">서울·경기 자동문 출장 지역</Link>을 확인해 주세요.</p>
       </main>
     </PublicShell>
   );

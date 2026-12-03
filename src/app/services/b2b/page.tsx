@@ -44,6 +44,7 @@ export default function B2BService() {
       <p className="a">발주 전에 세금계산서 발행을 요청하는 사업자 정보, 공급가액과 부가세 구분, 발행 시점을 확인해 주세요. 신규 설치에는 1년 무상 A/S가 제공됩니다. 하자보증서가 필요한 현장은 서류 제출 요건과 적용 범위, 준공 인계일을 계약 전에 확인해 주세요.</p>
       <p className="a">문의에 현장 주소, 도면이나 출입문 정면 사진, 예상 공사일, 담당 공정, 필요한 준공 서류를 함께 적어 주세요.</p>
       <p className="a">사진과 도면의 입주자 연락처, 출입 비밀번호와 카드 번호는 전송 전에 가려 주세요. 문의 자료의 보관과 파기 절차는 <Link href="/privacy/">개인정보처리방침</Link>에서 확인할 수 있습니다.</p>
+      <p className="a">작업장 내부의 자동문 설치를 검토할 때는 <Link href="/cases/ansan-dust-control-room/">안산 제조시설 방진실 출입구 작업 기록</Link>과 해당 현장에서 확인한 설치 조건을 참고할 수 있습니다.</p>
       <p className="a">준공 뒤에는 <Link href="/handbook/maintenance-budget/">자동문 유지관리 예산 항목</Link>과 <Link href="/about/">제이앤디시스템의 설치·A/S 지원 안내</Link>를 확인하세요.</p>
       <div className="related">
         <Link className="btn btn-primary" href="/contact/#inquiry">B2B 설치·유지관리 문의</Link>

@@ -22,12 +22,13 @@ const SITE = 'https://jndsystem.kr';
 const DETAIL = new Set(['region-service', 'local-area', 'case', 'equipment', 'guide', 'handbook', 'part']);
 const MAX_WORKERS = 8;
 
-type Document = { status: number; body: string; type: string; robots: string; location?: string; vary?: string; cacheStatus?: string };
+type Document = { status: number; body: string; type: string; robots: string; location?: string; vary?: string; cacheStatus?: string; cacheControl?: string; ttfbMs?: number };
 type RegistryEntry = { pageId: string; path: string; type: string; contentStatus: string; indexEligibility: boolean; indexPolicy: string };
 type Page = {
-  path: string; group: string; status: number; title: string; description: string; canonical: string; noindex: boolean;
+  path: string; group: string; status: number; title: string; h1: string; description: string; canonical: string; noindex: boolean;
   textLength: number; koreanCharCount: number; summaryLength: number | null; structuredData: boolean; links: string[]; allLinks: string[]; hash: string;
   lastmod: string | null; inbound: number; text: string; contentType: string; vary?: string; cacheStatus?: string;
+  cacheControl?: string; ttfbMs?: number;
 };
 type Finding = { level: 'error' | 'review'; rule: string; path: string; detail?: string };
 type Json = Record<string, unknown>;
@@ -127,7 +128,7 @@ function shingles(text: string) {
   return result;
 }
 
-function similarPairs(pages: Page[]) {
+function similarPairs(pages: Page[], nearest: Record<string, { path: string; score: number }>) {
   const groups = [
     { name: 'region', pages: pages.filter(page => ['region-service', 'local-area'].includes(page.group)) },
     { name: 'equipment', pages: pages.filter(page => page.group === 'equipment') },
@@ -140,10 +141,12 @@ function similarPairs(pages: Page[]) {
         const first = entries[i], second = entries[j];
         const [small, large] = first.shingles.size < second.shingles.size
           ? [first.shingles, second.shingles] : [second.shingles, first.shingles];
-        if (!large.size || small.size / large.size <= 0.30) continue;
+        if (!large.size) continue;
         let intersection = 0;
         for (const value of small) if (large.has(value)) intersection++;
         const score = intersection / (small.size + large.size - intersection);
+        if (score > (nearest[first.path]?.score ?? -1)) nearest[first.path] = { path: second.path, score };
+        if (score > (nearest[second.path]?.score ?? -1)) nearest[second.path] = { path: first.path, score };
         if (score > 0.30) pairs.push({ group: group.name, first: first.path, second: second.path, jaccard: score });
       }
     }
@@ -176,17 +179,20 @@ async function main() {
           : { status: 404, type: '', robots: '', body: '' };
       }
       try {
+        const started = performance.now();
         const response = await fetch(new URL(p, base), {
           redirect: 'manual', signal: AbortSignal.timeout(20000),
           ...(values.yeti ? { headers: { 'User-Agent': 'Yeti/1.1', Accept: 'text/html,application/xml;q=0.9,*/*;q=0.8' } } : {}),
         });
+        const ttfbMs = Math.round(performance.now() - started);
         const type = response.headers.get('content-type') ?? '';
         const readable = /(?:html|xml)/i.test(type);
         const body = readable ? await response.text() : '';
         if (!readable) await response.body?.cancel();
-        return { status: response.status, type, body, robots: response.headers.get('x-robots-tag') ?? '',
+        return { status: response.status, type, body, robots: response.headers.get('x-robots-tag') ?? '', ttfbMs,
           vary: response.headers.get('netlify-vary') ?? response.headers.get('vary') ?? undefined,
           cacheStatus: response.headers.get('cache-status') ?? undefined,
+          cacheControl: response.headers.get('cache-control') ?? undefined,
           location: response.headers.get('location') ?? undefined };
       } catch {
         return { status: 0, type: '', robots: '', body: '' };
@@ -291,6 +297,9 @@ async function main() {
     if (values['require-graph'] && scripts.length !== 1) add('error', 'entity-graph-count', p, String(scripts.length));
     const allLinks = internalLinks(dom, p);
     const main = dom.querySelector('main') ?? dom.querySelector('article');
+    const relatedNavigation = main?.querySelectorAll('nav[data-related-content]') ?? [];
+    const relatedLinks = relatedNavigation.flatMap(nav => internalLinks(nav, p));
+    const relatedFingerprintLinks = relatedNavigation.flatMap(nav => internalLinks(nav, p, true));
     for (const node of main?.querySelectorAll('script,style,template,header,nav,footer,[data-seo-audit-ignore]') ?? []) node.remove();
     const text = normalize(main?.structuredText ?? '');
     const textLength = (text.match(/[\p{L}\p{N}]/gu) ?? []).length;
@@ -339,11 +348,13 @@ async function main() {
     if (p === '/' && !nodes.some(node => node['@id'] === SITE + '/#org' && typeof node.telephone === 'string')) {
       add('error', 'entity-root-missing', p);
     }
-    const hash = fingerprint({ title, description, text, images: imagesIn(main, p), links: internalLinks(main, p, true) });
-    return { path: p, status: document.status, group, title, description, canonical, noindex, textLength, koreanCharCount,
-      summaryLength: summary.length || null, structuredData, links: internalLinks(main, p), allLinks, hash,
+    const hash = fingerprint({ title, description, text, images: imagesIn(main, p),
+      links: [...new Set([...internalLinks(main, p, true), ...relatedFingerprintLinks])].sort() });
+    return { path: p, status: document.status, group, title, h1: normalize(main?.querySelector('h1')?.text ?? ''), description, canonical, noindex, textLength, koreanCharCount,
+      summaryLength: summary.length || null, structuredData,
+      links: [...new Set([...internalLinks(main, p), ...relatedLinks])].sort(), allLinks, hash,
       lastmod: sitemapEntries.get(p) ?? null, inbound: 0, text, contentType: document.type,
-      vary: document.vary, cacheStatus: document.cacheStatus };
+      vary: document.vary, cacheStatus: document.cacheStatus, cacheControl: document.cacheControl, ttfbMs: document.ttfbMs };
   });
 
   const pages = readPages.filter((page): page is Page => page !== null).sort((a, b) => a.path.localeCompare(b.path, 'ko'));
@@ -409,7 +420,8 @@ async function main() {
     }
     if (values['expect-content']) for (const path of previous.keys()) add('error', 'expected-content-missing', path);
   }
-  const pairs = similarPairs(pages);
+  const nearest: Record<string, { path: string; score: number }> = {};
+  const pairs = similarPairs(pages, nearest);
   findings.sort((a, b) => a.rule.localeCompare(b.rule) || a.path.localeCompare(b.path));
   const summary = {
     expected: expected.size, sitemap: sitemapEntries.size, scanned: pages.length, distinctLastmods,
@@ -421,7 +433,7 @@ async function main() {
   await mkdir(dirname(out), { recursive: true });
   const report = { source: values.dir ? resolve(values.dir) : base.origin, scannedAt: new Date().toISOString(),
     fingerprintVersion: FINGERPRINT_VERSION, userAgent: values.yeti ? 'Yeti/1.1' : 'default',
-    summary, similarPairs: pairs, findings, pages: pages.map(page => ({ ...page, text: undefined })) };
+    summary, similarPairs: pairs, findings, pages: pages.map(page => ({ ...page, text: undefined, nearest: nearest[page.path] })) };
   await writeFile(out, JSON.stringify(report, null, 2) + '\n');
   console.table(summary);
   console.log(out);

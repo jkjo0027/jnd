@@ -179,7 +179,11 @@ function BranchCaseDetail({ record }: { record: BranchCase }) {
     const category = casePartGroups[record.category] ?? record.category;
     const group = partGroups[category];
     const guide = group && handbookArticle(group.guide);
-    const related = casesForPartGroup(category).filter(item => item.slug !== record.slug).slice(0, 3);
+    const cases = casesForPartGroup(category);
+    const position = cases.findIndex(item => item.slug === record.slug);
+    const related = cases.length > 1 && position >= 0
+      ? [...new Set([cases[(position + 1) % cases.length], cases[(position + cases.length - 1) % cases.length]])]
+      : [];
     const rid = gyeonggiRegionForCase(record.slug);
     const region = GYEONGGI.find(item => item.rid === rid);
     const city = region && regionLink('gyeonggi', region.rid);

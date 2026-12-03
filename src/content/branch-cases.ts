@@ -22,10 +22,30 @@ const evidenceByPage: Record<string, { slug: string; decision: string }[]> = {
   '/services/install/': [
     { slug: 'suwon-office-new-sliding-door', decision: '바깥 보행 공간과 안쪽 집기 배치가 모두 제약된 사무실에서 여닫이문을 옆으로 열리는 문으로 바꿨습니다.' },
     { slug: 'osan-store-entry-system', decision: '상가 출입구를 새로 만들면서 편개 자동문, 번호키, 유선스위치, 안전빔을 함께 적용했습니다.' },
+    { slug: 'ansan-dust-control-room', decision: '안산 방진실 출입구의 구조와 기존 현장에서 확인된 설치 범위를 볼 수 있습니다.' },
   ],
   '/guides/g01/': [
     { slug: 'yongin-cafe-inside-wireless', decision: '안팎 중 어느 쪽 입력이 문제인지 나눠 살펴보고, 실내 무선스위치 교체로 이어진 사례입니다.' },
     { slug: 'dongtan-dual-touch-circuit', decision: '안팎 두 곳의 터치가 모두 제때 반응하지 않았고, 구동부 동작과 배선 상태를 확인한 뒤 입력 장치를 바꾼 사례입니다.' },
+  ],
+  '/guides/g05/': [
+    { slug: 'incheon-error4-idler-pulley', decision: '제어기 오류 표시와 함께 구동부를 확인해 종동풀리 점검으로 이어진 기록입니다.' },
+    { slug: 'uiwang-shop-drive-and-keypad', decision: '이동 속도가 떨어지면서 소음이 발생한 출입문의 구동부 교체 기록입니다.' },
+  ],
+  '/guides/g06/': [
+    { slug: 'pyeongtaek-closing-impact-encoder', decision: '개폐 끝에서 감속하지 못한 증상을 확인하고 모터를 바꾼 현장입니다.' },
+    { slug: 'suwon-market-control-impact', decision: '출입문 충격음과 제어 상태를 함께 점검한 수원 현장 기록입니다.' },
+  ],
+  '/guides/g11/': [
+    { slug: 'incheon-error4-idler-pulley', decision: '벨트가 움직이는 경로에 있는 종동풀리를 확인한 작업 기록입니다.' },
+  ],
+  '/guides/g19/': [
+    { slug: 'hwaseong-one-damaged-leaf', decision: '한쪽 문짝의 파손 상태를 확인해 필요한 교체 범위를 구분한 경우입니다.' },
+    { slug: 'ansan-apartment-taeyang-operator', decision: '열림과 닫힘이 모두 불규칙한 공동현관에서 구동장치를 바꾼 작업입니다.' },
+  ],
+  '/guides/g20/': [
+    { slug: 'suwon-academy-door-remodel', decision: '학원 리모델링 단계에서 기존 출입구와 새 자동문 시공 범위를 확인한 기록입니다.' },
+    { slug: 'ansan-dust-control-room', decision: '방진실 출입에 쓰이는 자동문의 설치 조건을 비교할 수 있는 안산 작업입니다.' },
   ],
 };
 

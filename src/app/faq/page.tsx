@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
 import { pageMeta } from '@/lib/seo';
@@ -25,6 +26,7 @@ export default function Faq() {
             </section>
           ))}
         </div>
+        <p>센서·스위치·구동부의 작업 범위는 <Link href="/services/">자동문 설치·수리 서비스 안내</Link>에서 확인하세요.</p>
       </main>
     </PublicShell>
   );

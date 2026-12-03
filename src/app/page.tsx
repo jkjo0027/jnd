@@ -6,6 +6,7 @@ import DoorTypes from '@/components/home/DoorTypes';
 import HomePhonesProvider from '@/components/home/HomePhonesProvider';
 import { REVIEW_IMAGES } from '@/content/review-images';
 import PhoneBand from '@/components/home/PhoneBand';
+import TechnicalDirectory from '@/components/home/TechnicalDirectory';
 import { Targets, Overview, ServicesGrid, Steps, CasesSection, Reviews, Areas, Clients, FaqTop, AboutBand } from '@/components/home/Sections';
 import { publicCases, publicClients, smsPhone } from '@/lib/gate';
 import { pageMeta, JsonLd } from '@/lib/seo';
@@ -39,6 +40,7 @@ export default function Home() {
         <FaqTop number={sectionNumber(areaNumber + (clients.length ? 2 : 1))} />
         <AboutBand />
         <PhoneBand />
+        <TechnicalDirectory />
       </main></HomePhonesProvider>
       <JsonLd data={buildEntityJsonLd({ path: '/', name: '제이앤디시스템', description: metadata.description ?? undefined })} />
     </PublicShell>
