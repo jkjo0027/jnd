@@ -12,7 +12,9 @@ export const equipmentPath = (slug: string) => `/equipment/${slug}/`;
 export const equipmentSource = (source: string) => data.sources[source as keyof typeof data.sources];
 export const publicEquipment = data.items.filter(item => isPublicPath(equipmentPath(item.slug)));
 
-export function nextEquipmentInCategory(item: typeof publicEquipment[number]) {
+export function adjacentEquipment(item: typeof publicEquipment[number]) {
   const group = publicEquipment.filter(entry => entry.category === item.category);
-  return group.length > 1 ? group[(group.indexOf(item) + 1) % group.length] : undefined;
+  if (group.length < 2) return [];
+  const index = group.indexOf(item);
+  return [...new Set([group[(index + 1) % group.length], group[(index + group.length - 1) % group.length]])];
 }

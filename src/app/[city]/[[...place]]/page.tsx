@@ -17,6 +17,14 @@ import { ORGANIZATION_ID } from '@/seo/entity-jsonld';
 
 type Route = { city: string; place?: string[] };
 
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return [...gyeonggiCityBySlug.entries()].flatMap(([city, region]) => [
+    { city, place: [] },
+    ...neighborhoodsFor(region.regionId).map(local => ({ city, place: [local.name] })),
+  ].filter(route => resolveRoute(route)));
+}
 function resolveRoute({ city, place = [] }: Route) {
   const region = gyeonggiCityBySlug.get(decodeURIComponent(city));
   if (!region || place.length > 1) return null;
@@ -130,5 +138,3 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
     </main>
   </PublicShell>;
 }
-
-export const dynamic = 'force-dynamic';

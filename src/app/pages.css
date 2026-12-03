@@ -165,6 +165,11 @@ a.hub-cell:hover{background:var(--blue-50);text-decoration:none;color:var(--ink)
 .rd-sec .h .n{font-size:var(--fs-s);font-weight:700;color:var(--blue-t);font-variant-numeric:tabular-nums}
 .rd-sec .h h2{margin:0;font-size:var(--fs-2);font-weight:800;letter-spacing:-0.025em}
 .rd-sec p.b{margin:0 0 16px;font-size:var(--fs-b);line-height:1.7}
+.rd-district-checks{border-inline-start:2px solid var(--line);padding-inline-start:16px;margin-block:0 16px}
+.rd-district-checks dt{font-weight:700}
+.rd-district-checks dd{margin:4px 0 14px;line-height:1.7}
+.gyeonggi-directory{margin-block:44px}
+.gyeonggi-directory ul{list-style:none;padding:0}
 .rd-sec ul.b{margin:0 0 16px;padding-left:20px;font-size:var(--fs-b);line-height:1.7}
 .rd-sec .scope-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .rd-sec .scope-row p{margin:0;font-size:var(--fs-b);font-weight:700}

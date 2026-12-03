@@ -6,6 +6,7 @@ import Diagnose from '@/components/home/Diagnose';
 import TelLink from '@/components/TelLink';
 import { RollingPhone } from '@/components/PhoneProvider';
 import { ALL_GUIDES, handbookSlugByGuide, type Guide } from '@/content/guides';
+import { quoteComparison, sensorComparison } from '@/content/guide-comparisons';
 import { SERVICES } from '@/content/services';
 import { isPublicPath, recordByPath } from '@/lib/registry';
 import { publicCases, smsPhone } from '@/lib/gate';
@@ -35,39 +36,31 @@ export default function GuidePageView({ g, draft = false }: { g: Guide; draft?: 
         {!answerLead.includes(g.answer) && <p className="a">{g.answer}</p>}
         {g.id === 'g04' && <Diagnose compact smsPhone={smsPhone()} />}
         {g.id === 'g18' && <section>
-          <h2>자동문 설치 견적에서 어떤 항목을 비교하나요?</h2>
+          <h2>{quoteComparison.heading}</h2>
           <div className="rd-table-wrap">
             <table className="rd-checks">
-              <caption>신규 설치와 기존 문 교체의 견적 항목</caption>
-              <thead><tr><th scope="col">비교 항목</th><th scope="col">빈 출입구에 신규 설치</th><th scope="col">기존 문을 자동문으로 교체</th></tr></thead>
+              <caption>{quoteComparison.caption}</caption>
+              <thead><tr>{quoteComparison.columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr></thead>
               <tbody>
-                <tr><th scope="row">문짝과 프레임</th><td>완성된 바닥 기준 통과 폭과 문짝 이동 공간을 재고 제작 사양을 정합니다.</td><td>기존 유리와 프레임의 재사용 가능 여부를 확인한 뒤 제작 범위를 정합니다.</td></tr>
-                <tr><th scope="row">철거와 마감</th><td>새 프레임 고정과 전원 인입을 누가 맡는지 확인합니다.</td><td>힌지 탈거, 바닥 매립자리 복구, 폐자재 반출의 포함 여부를 살핍니다.</td></tr>
-                <tr><th scope="row">출입과 안전</th><td>안전 감지와 개폐 시험, 안팎 입력 방법을 견적에서 확인합니다.</td><td>기존 번호키·스위치를 유지할 수 있는지와 안전 장치의 상태를 각각 확인합니다.</td></tr>
+                {quoteComparison.rows.map(([label, install, replace]) => <tr key={label}><th scope="row">{label}</th><td>{install}</td><td>{replace}</td></tr>)}
               </tbody>
             </table>
           </div>
           <p className="a">견적서 두 장의 합계가 다르면 철거·마감과 전원 공사, 유지할 장치가 같은 조건인지부터 보세요. <Link href="/cases/c7/">경기광주 상가 신규 설치</Link>와 <Link href="/cases/c6/">안양 상가 여닫이문 교체</Link>에서는 견적에 영향을 주는 기존 출입구 조건이 달랐습니다.</p>
         </section>}
         {g.id === 'g04' && <section>
-          <h2>자동문 센서와 버튼 중 어디에 문제가 있을까요?</h2>
+          <h2>{sensorComparison.heading}</h2>
           <dl className="causes">
-            <div className="cause">
-              <dt className="t">버튼으로는 열리는데 사람이 접근하면 열리지 않음</dt>
-              <dd className="d">어느 방향에서 접근했는지와 다른 입력은 정상인지 기록해 열림 감지 쪽부터 확인합니다.</dd>
-            </div>
-            <div className="cause">
-              <dt className="t">닫히다가 특정 위치에서 다시 열림</dt>
-              <dd className="d">바닥 장애물, 안전 감지, 문짝이 걸리는 위치를 나눠 확인합니다.</dd>
-            </div>
-            <div className="cause">
-              <dt className="t">버튼과 센서 모두 반응하지 않음</dt>
-              <dd className="d">센서 단품 교체를 결정하기 전에 전원 상태와 제어기 입력, 구동 상태를 기사에게 함께 점검받습니다.</dd>
-            </div>
+            {sensorComparison.rows.map(({ label, value }) => <div key={label} className="cause">
+              <dt className="t">{label}</dt><dd className="d">{value}</dd>
+            </div>)}
           </dl>
           <p className="a">사람이 지나가는 중 문이 닫히거나 문짝에 접촉했다면 통행을 관리하고 현장 점검을 요청하세요. <Link href="/cases/c2/">금천구 빌라 안전센서 렌즈 교체</Link>는 닫힘 중 재개방을 확인한 실제 수리 사례입니다.</p>
         </section>}
         {g.detail && <section style={{ margin: '0 0 40px' }}><h2>자세히 알아보기</h2>{g.detail.paras.map((t, i) => <p key={i} className="a" style={{ marginBottom: 16 }}>{t}</p>)}</section>}
+        {g.id === 'g04' && <p className="a">현대 센서가 기울어 보인다면 <Link href="/equipment/parts/384/">상부센서 고정 가이드의 제품 표시</Link>와 현재 부착 상태를 대조해 주세요.</p>}
+        {g.id === 'g12' && <p className="a">레일의 지지 상태에 이상이 있을 때는 <Link href="/equipment/parts/497/">태양 레일 고정 클립 브라켓</Link>처럼 고정 부속의 모델과 결합 상태도 담당자에게 확인받으세요.</p>}
+        {g.id === 'g20' && <p className="a">인테리어 공사와 동시에 설치한다면 <Link href="/services/b2b/">목공·금속·시설팀의 자동문 시공 인계 기준</Link>으로 문틀 보강과 배선 담당을 먼저 구분하세요.</p>}
         <h2>{g.serviceIds[0] === 'install' ? '설치 조건과 선택 기준' : '확인할 항목'}</h2>
         <dl className="causes">
           {g.causes.map((c) => { const s = svcOf(c.svc); return <div key={c.t} className="cause"><dt className="t">{c.t}{s && <Link href={s.path}>{s.h1} →</Link>}</dt><dd className="d">{c.d}</dd></div>; })}
@@ -81,7 +74,7 @@ export default function GuidePageView({ g, draft = false }: { g: Guide; draft?: 
         {article && <section><h2>현장에서 준비할 자료</h2><div className="causes"><Link className="cause" href={handbookPath(article.slug)}><p className="t">{article.title} →</p><p className="d">{article.answer}</p></Link></div></section>}
         {questions.length > 0 && <section><h2>자주 묻는 질문</h2>{questions.map(f => <article key={f.q} className="faq-item"><h3>{f.q}</h3><p>{f.a}</p></article>)}</section>}
         {fieldExamples.length > 0 && <section>
-          <h2>한쪽 버튼과 양쪽 버튼이 안 될 때의 수리 사례</h2>
+          <h2>이 조건과 비교할 현장 작업 기록</h2>
           <div className="causes">{fieldExamples.map(example => <Link key={example.href} href={example.href} className="cause">
             <p className="t">{example.title}</p><p className="d">{example.decision}</p>
           </Link>)}</div>
@@ -107,6 +100,8 @@ export default function GuidePageView({ g, draft = false }: { g: Guide; draft?: 
           <TelLink className="btn btn-primary"><Icon name="phone" size={20} />전화 상담 <RollingPhone h={24} /></TelLink>
           <Link href="/contact/#inquiry" className="btn btn-g100">문의 남기기</Link>
         </div>
+        {g.id === 'g01' && <p className="a">접수 사진을 준비할 때는 얼굴과 출입 정보를 가려 주세요. 문의 자료의 보관·파기 기준은 <Link href="/privacy/">개인정보처리방침</Link>에서 확인할 수 있습니다.</p>}
+        {g.id === 'g03' && <p className="a">반복 개폐가 시작되는 위치를 기록했다면 <Link href="/#diagnose">고장 원인 판별기</Link>의 증상 선택으로 상담할 내용을 정리할 수 있습니다.</p>}
       </main>
     </PublicShell>
   );

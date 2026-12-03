@@ -2,6 +2,7 @@ import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
 import Icon from '@/components/Icon';
+import GyeonggiDirectory from '@/components/GyeonggiDirectory';
 import { CONSULT_PHONES, INFO } from '@/lib/site';
 import { CITIES, type Case } from '@/content/site-data';
 import { REGION_PAGES } from '@/content/regions';
@@ -19,6 +20,7 @@ import { areaCasePath, areaRecords } from '@/content/area-records';
 import { gyeonggiCasesFor, gyeonggiFieldwork } from '@/content/gyeonggi-fieldwork';
 import { nearbyGyeonggiCities } from '@/content/gyeonggi-paths';
 import { neighborhoodPath, neighborhoodsFor } from '@/content/local-neighborhoods';
+import { borderingSeoulDistricts, seoulRepairIntake, seoulSpecialty } from '@/content/seoul-intake';
 
 const repairComparisonByTopic: Record<string, string> = {
   access: 'c4',
@@ -78,7 +80,10 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
     : undefined;
   const questions = editorial?.faq ?? [...(hand?.faq || []), ...(installHand?.faq || [])]
     .filter((f, i, all) => all.findIndex(x => x.q === f.q) === i);
-  const preparation = [...new Set(articles.flatMap(a => a.handoff))];
+  const useDistrictChecklist = g.province === 'seoul' && g.service === 'repair' && !!consultation;
+  const districtIntake = useDistrictChecklist ? seoulRepairIntake[g.rid] : undefined;
+  const specialty = g.province === 'seoul' ? seoulSpecialty[`${g.rid}:${g.service}`] : undefined;
+  const preparation = useDistrictChecklist ? [] : [...new Set(articles.flatMap(a => a.handoff))];
   const referenceIds = articles.flatMap(a => a.fieldCase ? [a.fieldCase.id] : []);
   const showPhotoEvidence = g.service === 'repair' || g.service === 'install';
   if (showPhotoEvidence) {
@@ -89,6 +94,10 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
   const referenceCases = comparison ? [...exact, comparison] : exact;
   const fieldwork = g.province === 'gyeonggi' && g.service === 'repair' ? gyeonggiFieldwork[g.rid] : undefined;
   const nearbyCities = fieldwork ? nearbyGyeonggiCities(g.rid).filter(neighbor => isPublicPath(neighbor.path)) : [];
+  const nearbyDistrict = g.province === 'seoul' && g.service === 'repair'
+    ? borderingSeoulDistricts.find(pair => pair.some(id => id === g.rid))?.find(id => id !== g.rid)
+    : undefined;
+  const nearbyDistrictPage = nearbyDistrict ? composeRegionPage(nearbyDistrict, 'repair') : null;
   const cityCases = fieldwork ? gyeonggiCasesFor(g.rid) : [];
   const featuredWork = (fieldwork ? featuredCityWork[g.rid] ?? [] : []).map(id => {
     const photoCase = exact.find(c => c.id === id);
@@ -205,15 +214,23 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                   </Link>)}</div>
                 </>}
                 {s.id === 'install' && installation && <>
-                  <p className="b">{installNote?.note ?? installation.lead}</p>
+                  <p className="b">{useDistrictChecklist ? installation.lead : installNote?.note ?? installation.lead}</p>
                   {installHand && <ul className="b">{[...installHand.siteNotes, ...installHand.prepare, ...installHand.quoteFactors].map((x, i) => <li key={i}>{x}</li>)}</ul>}
                   <div className="case-list-sm">{installArticles.map(a => <Link className="case-sm" key={a.slug} href={handbookPath(a.slug)}><span className="tx"><strong>{a.title}</strong></span><Icon name="chevron-right" /></Link>)}</div>
                   <Link href="/services/install/">철거·전원·출입통제까지 설치 견적 범위 보기</Link>
                 </>}
                 {s.id === 's-service' && consultation
-                  ? <p className="b">{consultation.note}</p>
-                  : s.id !== 's-cost' ? s.paras?.map((p, i) => <p key={i} className="b">{p}</p>) : null}
-                {s.id === 's-scope' && (
+                  ? useDistrictChecklist
+                    ? <dl className="rd-district-checks">
+                        <dt>수리 요청에 남길 현장 정보</dt>
+                        <dd>{consultation.note}</dd>
+                        {installNote && <><dt>문을 바꾸기 전 실측 사항</dt><dd>{installNote.note}</dd></>}
+                      </dl>
+                    : <p className="b">{consultation.note}</p>
+                  : s.id === 's-scope' && specialty ? <p className="b">{specialty}</p>
+                    : s.id !== 's-cost' ? s.paras?.map((p, i) => <p key={i} className="b">{p}</p>) : null}
+                {s.id === 's-service' && districtIntake && <p className="b">{districtIntake}</p>}
+                {s.id === 's-scope' && !specialty && (
                   <>
                     {hand && <p className="b">{hand.lead}</p>}
                     <div className="dong-chips">{dongs.map((x) => <span key={x}>{x}</span>)}</div>
@@ -284,10 +301,14 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                         <Link key={neighbor.path} href={neighbor.path} className="near">{neighbor.label} 자동문 수리·설치 안내<Icon name="arrow-up-right" /></Link>
                       )}</div>
                     </>}
+                    {nearbyDistrictPage && isPublicPath(nearbyDistrictPage.path) && <p className="b">
+                      주소가 인접 자치구에 있다면 <Link href={nearbyDistrictPage.path}>{nearbyDistrictPage.region.name} 출장·점검 안내</Link>를 확인하세요.
+                    </p>}
                   </>
                 )}
               </section>
             ))}
+            {!draft && g.province === 'gyeonggi' && g.service === 'repair' && <GyeonggiDirectory current={g.path} />}
             <div className="rd-cta">
               <div><p className="t">{g.region.short} 출장 상담</p><p className="d">{kind === 'install' ? '설치할 출입구와 실측 가능 시간을 알려 주세요.' : '고장 난 위치와 증상을 알려 주세요.'}</p></div>
               <a href={'tel:' + pinned} className="tel"><Icon name="phone" />{pinned}</a>

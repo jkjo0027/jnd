@@ -1,0 +1,427 @@
+[
+  {
+    "label": "경기도 출장 지역",
+    "links": [
+      {
+        "path": "/가평/",
+        "label": "가평"
+      },
+      {
+        "path": "/경기광주/",
+        "label": "경기광주"
+      },
+      {
+        "path": "/고양/",
+        "label": "고양"
+      },
+      {
+        "path": "/과천/",
+        "label": "과천"
+      },
+      {
+        "path": "/광명/",
+        "label": "광명"
+      },
+      {
+        "path": "/구리/",
+        "label": "구리"
+      },
+      {
+        "path": "/군포/",
+        "label": "군포"
+      },
+      {
+        "path": "/김포/",
+        "label": "김포"
+      },
+      {
+        "path": "/남양주/",
+        "label": "남양주"
+      },
+      {
+        "path": "/동두천/",
+        "label": "동두천"
+      },
+      {
+        "path": "/부천/",
+        "label": "부천"
+      },
+      {
+        "path": "/성남/",
+        "label": "성남"
+      },
+      {
+        "path": "/수원/",
+        "label": "수원"
+      },
+      {
+        "path": "/시흥/",
+        "label": "시흥"
+      },
+      {
+        "path": "/안산/",
+        "label": "안산"
+      },
+      {
+        "path": "/안성/",
+        "label": "안성"
+      },
+      {
+        "path": "/안양/",
+        "label": "안양"
+      },
+      {
+        "path": "/양주/",
+        "label": "양주"
+      },
+      {
+        "path": "/양평/",
+        "label": "양평"
+      },
+      {
+        "path": "/여주/",
+        "label": "여주"
+      },
+      {
+        "path": "/연천/",
+        "label": "연천"
+      },
+      {
+        "path": "/오산/",
+        "label": "오산"
+      },
+      {
+        "path": "/용인/",
+        "label": "용인"
+      },
+      {
+        "path": "/의왕/",
+        "label": "의왕"
+      },
+      {
+        "path": "/의정부/",
+        "label": "의정부"
+      },
+      {
+        "path": "/이천/",
+        "label": "이천"
+      },
+      {
+        "path": "/파주/",
+        "label": "파주"
+      },
+      {
+        "path": "/평택/",
+        "label": "평택"
+      },
+      {
+        "path": "/포천/",
+        "label": "포천"
+      },
+      {
+        "path": "/하남/",
+        "label": "하남"
+      },
+      {
+        "path": "/화성/",
+        "label": "화성"
+      }
+    ]
+  },
+  {
+    "label": "서울 출장 지역",
+    "links": [
+      {
+        "path": "/areas/seoul/r01/repair/",
+        "label": "강남"
+      },
+      {
+        "path": "/areas/seoul/r02/repair/",
+        "label": "강동"
+      },
+      {
+        "path": "/areas/seoul/r04/repair/",
+        "label": "강서"
+      },
+      {
+        "path": "/areas/seoul/r07/repair/",
+        "label": "구로"
+      },
+      {
+        "path": "/areas/seoul/r08/repair/",
+        "label": "금천"
+      },
+      {
+        "path": "/areas/seoul/r09/repair/",
+        "label": "노원"
+      },
+      {
+        "path": "/areas/seoul/r10/repair/",
+        "label": "도봉"
+      },
+      {
+        "path": "/areas/seoul/r13/repair/",
+        "label": "마포"
+      },
+      {
+        "path": "/areas/seoul/r15/repair/",
+        "label": "서초"
+      },
+      {
+        "path": "/areas/seoul/r16/repair/",
+        "label": "성동"
+      },
+      {
+        "path": "/areas/seoul/r17/repair/",
+        "label": "성북"
+      },
+      {
+        "path": "/areas/seoul/r18/repair/",
+        "label": "송파"
+      },
+      {
+        "path": "/areas/seoul/r20/repair/",
+        "label": "영등포"
+      },
+      {
+        "path": "/areas/seoul/r21/repair/",
+        "label": "용산"
+      },
+      {
+        "path": "/areas/seoul/r23/repair/",
+        "label": "종로"
+      }
+    ]
+  },
+  {
+    "label": "고장 증상과 설치 가이드",
+    "links": [
+      {
+        "path": "/guides/g01/",
+        "label": "자동문이 안 열릴 때 확인할 것"
+      },
+      {
+        "path": "/guides/g02/",
+        "label": "자동문이 안 닫힐 때 확인할 것"
+      },
+      {
+        "path": "/guides/g03/",
+        "label": "자동문이 열렸다 닫히기를 반복할 때"
+      },
+      {
+        "path": "/guides/g04/",
+        "label": "자동문 센서가 사람을 인식하지 못할 때"
+      },
+      {
+        "path": "/guides/g05/",
+        "label": "자동문에서 소음·진동이 날 때"
+      },
+      {
+        "path": "/guides/g06/",
+        "label": "자동문이 닫힐 때 충격이 있을 때"
+      },
+      {
+        "path": "/guides/g07/",
+        "label": "자동문 속도 조절, 직접 할 수 있을까"
+      },
+      {
+        "path": "/guides/g08/",
+        "label": "자동문 리모컨이 작동하지 않을 때"
+      },
+      {
+        "path": "/guides/g09/",
+        "label": "자동문 버튼(스위치)이 작동하지 않을 때"
+      },
+      {
+        "path": "/guides/g10/",
+        "label": "정전됐을 때 자동문은 어떻게 되나"
+      },
+      {
+        "path": "/guides/g11/",
+        "label": "자동문 벨트 교체가 필요한 신호"
+      },
+      {
+        "path": "/guides/g12/",
+        "label": "자동문 레일 청소와 점검, 이렇게 하세요"
+      },
+      {
+        "path": "/guides/g13/",
+        "label": "자동문 롤러(행거롤러) 교체 시기"
+      },
+      {
+        "path": "/guides/g14/",
+        "label": "자동문 컨트롤러 교체, 언제 필요한가"
+      },
+      {
+        "path": "/guides/g15/",
+        "label": "자동문 안전센서 점검, 왜 중요한가"
+      },
+      {
+        "path": "/guides/g16/",
+        "label": "자동문 모터, 수리와 교체는 어떻게 다른가"
+      },
+      {
+        "path": "/guides/g17/",
+        "label": "자동문 수리 비용, 어떤 항목으로 정해지나"
+      },
+      {
+        "path": "/guides/g18/",
+        "label": "자동문 설치 비용, 무엇이 금액을 바꾸나"
+      },
+      {
+        "path": "/guides/g19/",
+        "label": "자동문, 수리할까 전체 교체할까"
+      },
+      {
+        "path": "/guides/g20/",
+        "label": "상가 자동문 설치 전 확인사항"
+      },
+      {
+        "path": "/guides/g24/",
+        "label": "장애인 자동문 설치 고려사항"
+      },
+      {
+        "path": "/guides/g25/",
+        "label": "슬라이딩 자동문의 종류"
+      },
+      {
+        "path": "/guides/g26/",
+        "label": "양개형 자동문 설치 조건"
+      },
+      {
+        "path": "/guides/g27/",
+        "label": "편개형 자동문 설치 조건"
+      },
+      {
+        "path": "/guides/g28/",
+        "label": "강화도어가 처졌을 때"
+      }
+    ]
+  },
+  {
+    "label": "실제 수리·설치 사례",
+    "links": [
+      {
+        "path": "/cases/c1/",
+        "label": "용인 처인구 양지읍 빌라 무선터치 스위치 교체"
+      },
+      {
+        "path": "/cases/c4/",
+        "label": "화성 동탄 지식산업센터 편개형 자동문 + 번호 카드리더기 설치"
+      },
+      {
+        "path": "/cases/c5/",
+        "label": "성남 지식산업센터 사무실 방화문 자리 이중슬라이딩 자동문 설치"
+      },
+      {
+        "path": "/cases/c6/",
+        "label": "안양 신규 입점 상가 여닫이 유리문 → 편개형 자동문 교체"
+      },
+      {
+        "path": "/cases/c7/",
+        "label": "경기광주 주택상가 현관 주택상가 개구부 자동문 신규 설치"
+      },
+      {
+        "path": "/cases/c8/",
+        "label": "화성시 교회 강화도어 2짝 → 편개형 자동문 교체"
+      },
+      {
+        "path": "/cases/pyeongtaek-jisan-multiple-wear/",
+        "label": "평택 지산동 현대자동문 복합 노후 구동부 교체"
+      },
+      {
+        "path": "/cases/yongin-clubhouse-double-drive/",
+        "label": "용인 남사 클럽하우스 양개 구동부 교체"
+      },
+      {
+        "path": "/cases/gangseo-store-operator-sensors/",
+        "label": "강서구 백화점 구동기계·상부센서·무선스위치 교체"
+      },
+      {
+        "path": "/cases/mapo-villa-hyundai-operator/",
+        "label": "마포구 공덕동 빌라 현대 편개 오퍼레이터 교체"
+      },
+      {
+        "path": "/cases/suwon-office-new-sliding-door/",
+        "label": "수원 평동 사무실 인테리어 자동문 설치"
+      },
+      {
+        "path": "/cases/bongdam-store-sliding-conversion/",
+        "label": "화성 봉담 상가 강화도어에서 편개 자동문으로 교체"
+      },
+      {
+        "path": "/cases/siheung-office-double-sliding-door/",
+        "label": "시흥 상가 사무실 양개형 자동문과 카드리더기 설치"
+      },
+      {
+        "path": "/cases/ansan-stationery-door-conversion/",
+        "label": "안산 무인 문방구 여닫이 유리문을 자동문으로 교체"
+      },
+      {
+        "path": "/cases/osan-store-entry-system/",
+        "label": "오산 세교 신규 상가 편개 자동문과 출입 장치 설치"
+      }
+    ]
+  },
+  {
+    "label": "자동문 장비 모델 확인",
+    "links": [
+      {
+        "path": "/equipment/dormakaba-es70/",
+        "label": "ES 70 구동부 이름과 부품별 진단 구분"
+      },
+      {
+        "path": "/equipment/m-531/",
+        "label": "M-531 중문용 센서 교체 전 확인"
+      },
+      {
+        "path": "/equipment/mitouch-b/",
+        "label": "Mitouch-B 좁은 중문 스위치 확인"
+      },
+      {
+        "path": "/equipment/pir20/",
+        "label": "PIR20 센서 표기와 설치 위치 확인"
+      },
+      {
+        "path": "/equipment/safe-1v/",
+        "label": "Safe 1V 적외선 센서를 찾는 방법"
+      },
+      {
+        "path": "/equipment/sdb-100/",
+        "label": "SDB-100 데드볼트 잠금부 확인"
+      },
+      {
+        "path": "/equipment/sm-3500/",
+        "label": "SM-3500 자동문 제어기와 모터 확인"
+      },
+      {
+        "path": "/equipment/sm-4100hb/",
+        "label": "SM-4100H.B 하이브리드 구동 방식 확인"
+      },
+      {
+        "path": "/equipment/tc-2000-tc-2100/",
+        "label": "TC-2000·TC-2100 유선 터치판 확인"
+      },
+      {
+        "path": "/equipment/tc-2400-tc-2800/",
+        "label": "TC-2400과 TC-2800 터치 스위치 구분"
+      },
+      {
+        "path": "/equipment/tcw-910f/",
+        "label": "TCW-910F 지문 리더기 교체 검토"
+      },
+      {
+        "path": "/equipment/floor-mat-wired/",
+        "label": "유선 고무매트 개문 스위치와 일반 매트 구분"
+      },
+      {
+        "path": "/equipment/tc-lock/",
+        "label": "TC-LOCK 인터락 출입구 점검 요청"
+      },
+      {
+        "path": "/equipment/zensafe/",
+        "label": "젠세이프 복합 감지센서의 상담 자료"
+      }
+    ]
+  }
+]

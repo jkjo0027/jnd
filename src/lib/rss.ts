@@ -3,12 +3,16 @@ import { caseById, publicCases } from '@/lib/gate';
 import { CASE_DETAILS } from '@/content/case-details';
 import { areaCasePath, publicAreaCases } from '@/content/area-records';
 import { equipmentPath, equipmentSource, publicEquipment } from '@/content/equipment';
+import { ALL_GUIDES } from '@/content/guides';
+import { quoteComparison, sensorComparison } from '@/content/guide-comparisons';
 import { branchCasePath, publicBranchCases } from '@/content/branch-cases';
 import { parseBody, FIELDS } from '@/lib/content-body';
 import { contentLastmod } from '@/lib/lastmod';
-import { publicRecords, recordByPath } from '@/lib/registry';
+import { isPublic, publicRecords, recordByPath } from '@/lib/registry';
+import { answerSummary } from '@/lib/search-description';
 import { BRAND, MAIN_PHONE, SITE_URL, abs } from '@/lib/site';
 import type { AuthoredPage } from '@/lib/server/content';
+import tier1 from '../../data/seo/tier1-100-urls.json';
 
 type FeedItem = { path: string; title: string; html: string; published: string | null; updated: string };
 export const RSS_PATH = '/rss.xml';
@@ -17,7 +21,10 @@ const cdata = (value: string) => `<![CDATA[${value.replace(/\]\]>/g, ']]]]><![CD
 const p = (text: string) => `<p>${xml(text)}</p>`;
 const heading = (text: string) => `<h2>${xml(text)}</h2>`;
 const list = (items: string[], ordered = false) => { const tag = ordered ? 'ol' : 'ul'; return `<${tag}>${items.map(x => `<li>${xml(x)}</li>`).join('')}</${tag}>`; };
+const definitions = (pairs: { label: string; value: string }[]) => `<dl>${pairs.map(({ label, value }) => `<dt>${xml(label)}</dt><dd>${xml(value)}</dd>`).join('')}</dl>`;
 const date = (value: string) => { const d = new Date(value); if (!Number.isFinite(d.getTime())) throw new Error('Invalid RSS content date'); return d; };
+const koreanRssDate = (value: string) => new Date(date(value).getTime() + 9 * 60 * 60 * 1000)
+  .toUTCString().replace(/GMT$/u, '+0900');
 
 /** Use the same reviewed article data as the public pages, including the complete editorial body. */
 export function handbookFeedItems(): FeedItem[] {
@@ -94,12 +101,47 @@ export function equipmentFeedItems(): FeedItem[] {
     const path = equipmentPath(item.slug);
     const record = recordByPath(path)!;
     const [sourceTitle, sourceUrl] = equipmentSource(item.source);
-    const html = `<article><h1>${xml(item.title)}</h1>${p(item.summary)}`
-      + heading('제조사 자료에서 확인할 항목') + p(item.fact)
+    const html = `<article><h1>${xml(item.title)}</h1>${p(answerSummary(item.summary, item.fact, item.decision))}`
+      + heading('제조사 자료에서 확인할 항목') + definitions([
+        { label: '모델 표기', value: item.model }, { label: '제조사 확인 항목', value: item.fact }, ...(item.specs ?? []),
+      ])
       + `<p><a href="${xml(sourceUrl)}">${xml(sourceTitle)}</a></p>`
       + heading('현장에서 구분할 상황') + p(item.decision)
+      + (item.application ? heading(item.application.question) + item.application.paragraphs.map(p).join('') : '')
       + heading('점검 요청에 전달할 자료') + list(item.checklist) + '</article>';
     return { path, title: item.title, html, published: record.publishedAt, updated: contentLastmod(record).toISOString() };
+  });
+}
+
+export function guideFeedItems(): FeedItem[] {
+  return ALL_GUIDES.flatMap(guide => {
+    const record = recordByPath(guide.path);
+    if (!record || !isPublic(record) || record.indexPolicy !== 'index') return [];
+    const answer = record.answerLead ?? answerSummary(guide.answer, guide.detail?.paras[0], guide.causes[0]?.d);
+    const detail = guide.detail?.paras ?? [];
+    const faq = guide.detail?.faq ?? [];
+    const comparison = guide.id === 'g04' ? heading(sensorComparison.heading) + definitions(sensorComparison.rows)
+      : guide.id === 'g18' ? heading(quoteComparison.heading)
+        + `<table><caption>${xml(quoteComparison.caption)}</caption><thead><tr>${quoteComparison.columns.map(label => `<th scope="col">${xml(label)}</th>`).join('')}</tr></thead><tbody>`
+        + quoteComparison.rows.map(([label, install, replace]) => `<tr><th scope="row">${xml(label)}</th><td>${xml(install)}</td><td>${xml(replace)}</td></tr>`).join('')
+        + '</tbody></table>' : '';
+    const cases = guide.caseIds.flatMap(id => {
+      const entry = caseById(id);
+      const path = `/cases/${id}/`;
+      if (!entry || !isPublic(recordByPath(path))) return [];
+      const label = `${entry.place} ${entry.title}`;
+      return [`<figure><a href="${xml(abs(path))}"><img src="${xml(abs(entry.img))}" alt="${xml(label)}"/></a><figcaption>${xml(label)}</figcaption></figure>`];
+    });
+    const html = `<article><h1>${xml(guide.h1)}</h1>${p(answer)}`
+      + heading(guide.question) + (answer.includes(guide.answer) ? '' : p(guide.answer)) + comparison
+      + (detail.length ? heading('자세히 알아보기') + detail.map(p).join('') : '')
+      + heading('확인할 항목') + definitions(guide.causes.map(({ t, d }) => ({ label: t, value: d })))
+      + heading('안전하게 볼 수 있는 것') + list(guide.observe)
+      + (guide.stop.length ? heading('여기서 멈추세요') + list(guide.stop) : '')
+      + heading('전문가가 하는 진단') + list(guide.pro)
+      + (faq.length ? heading('자주 묻는 질문') + faq.map(({ q, a }) => `<h3>${xml(q)}</h3>${p(a)}`).join('') : '')
+      + (cases.length ? heading('관련 시공사례') + cases.join('') : '') + '</article>';
+    return [{ path: guide.path, title: guide.h1, html, published: record.publishedAt, updated: contentLastmod(record).toISOString() }];
   });
 }
 
@@ -121,19 +163,22 @@ export function authoredFeedItems(pages: AuthoredPage[]): FeedItem[] {
 }
 
 export function renderRss(pages: AuthoredPage[] = []): string {
-  const items = [...handbookFeedItems(), ...caseFeedItems(), ...equipmentFeedItems(), ...authoredFeedItems(pages)].sort((a, b) => date(b.updated).getTime() - date(a.updated).getTime() || a.path.localeCompare(b.path));
+  const priority = new Set(tier1.flatMap(group => group.links.map(item => item.path)));
+  const items = [...handbookFeedItems(), ...caseFeedItems(), ...equipmentFeedItems(), ...guideFeedItems(), ...authoredFeedItems(pages)]
+    .sort((a, b) => date(b.updated).getTime() - date(a.updated).getTime() || a.path.localeCompare(b.path));
+  const ordered = [...items.filter(item => priority.has(item.path)), ...items.filter(item => !priority.has(item.path))];
   const selected: string[] = [], seen = new Set<string>();
   let bytes = 0;
-  for (const item of items) {
+  for (const item of ordered) {
     if (seen.has(item.path)) continue;
     const url = xml(abs(item.path));
-    const publicationDate = item.published ? `<pubDate>${date(item.published).toUTCString()}</pubDate>` : '';
+    const publicationDate = item.published ? `<pubDate>${koreanRssDate(item.published)}</pubDate>` : '';
     const entry = `<item><title>${xml(item.title)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid>${publicationDate}<atom:updated>${date(item.updated).toISOString()}</atom:updated><description>${cdata(item.html)}</description><content:encoded>${cdata(item.html)}</content:encoded></item>`;
     const size = Buffer.byteLength(entry, 'utf8');
     // Keep complete bodies and stay comfortably below Naver's 10 MB submission limit.
     if (bytes + size > 9_000_000) break;
     seen.add(item.path); bytes += size; selected.push(entry);
   }
-  const updated = items[0] ? date(items[0].updated).toUTCString() : undefined;
+  const updated = items[0] ? koreanRssDate(items[0].updated) : undefined;
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>${BRAND} 설치·관리 안내</title><link>${SITE_URL}/</link><description>자동문 설치·점검·수리와 출입구 관리에 관한 검수된 안내 및 공개 글의 본문 전체</description><language>ko-KR</language><atom:link href="${abs(RSS_PATH)}" rel="self" type="application/rss+xml"/>${updated ? `<lastBuildDate>${updated}</lastBuildDate>` : ''}${selected.join('\n')}</channel></rss>\n`;
 }

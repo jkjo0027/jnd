@@ -32,7 +32,9 @@ const publicCases = read('data/registry/publication-ledger.json').records.filter
   r.type === 'case' && r.contentStatus === 'PUBLISHED' && r.indexEligibility);
 const branchCases = new Map(read('src/content/branch-cases.json').map(record => [`/cases/${record.slug}/`, record]));
 const equipment = read('src/content/equipment-models.json');
-const fixedItemCount = groups.length + publicCases.length + equipment.items.length;
+const publicGuidePaths = read('data/registry/publication-ledger.json').records.filter(r =>
+  /^\/guides\/g\d+\/$/.test(r.path) && r.contentStatus === 'PUBLISHED' && r.indexEligibility && r.indexPolicy === 'index').map(r => r.path);
+const fixedItemCount = groups.length + publicCases.length + equipment.items.length + publicGuidePaths.length;
 const page = (extra = {}) => ({ type: 'guide', path: '/guides/gd-rss-fixture/', status: 'published', title: '공개 RSS 검증 글', summary: '공개된 요약 전체', body: '## 별도 본문\n\n첫 문단입니다.\n\n- 목록 항목입니다.', fields: { answer: '답변 전체', safe: '안전 항목 전체', stop: '중지 기준 전체', pro: '전문가 진단 전체' }, photos: [{ id: 'abcdef123456', sizes: [480, 960], alt: '실제 사진 설명', caption: '사진 설명 전체' }], publishedAt: '2026-11-06', createdAt: '2026-11-05', updatedAt: '2026-11-13', createdBy: 'PRIVATE_AUTHOR', ...extra });
 const escaped = text => text.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[ch]);
 
@@ -114,5 +116,25 @@ test('Equipment entries contain the model-specific observations and the reviewed
     for (const text of [item.fact, item.decision, ...item.checklist, sourceName, sourceUrl]) {
       assert.ok(entry.html.includes(escaped(text)), item.slug);
     }
+    for (const text of [...(item.specs ?? []).flatMap(spec => [spec.label, spec.value]), ...(item.application?.paragraphs ?? [])]) {
+      assert.ok(entry.html.includes(escaped(text)), item.slug);
+    }
   }
+});
+
+test('Published guides have unique RSS entries with diagnostic, safety, and FAQ content', () => {
+  const { rss } = fixture();
+  const items = rss.guideFeedItems();
+  assert.deepEqual(Array.from(items, item => item.path).sort(), publicGuidePaths.sort());
+  const output = rss.renderRss();
+  const sample = items.find(item => item.path === '/guides/g04/');
+  assert.ok(sample.html.includes('<dl>') && sample.html.includes('<h2>전문가가 하는 진단</h2>'));
+  assert.ok(sample.html.includes('<h2>자주 묻는 질문</h2>'));
+  assert.ok(sample.html.includes('자동문 센서와 버튼 중 어디에 문제가 있을까요?'));
+  assert.ok(items.find(item => item.path === '/guides/g18/').html.includes('<caption>신규 설치와 기존 문 교체의 견적 항목</caption>'));
+  assert.match(output, /<link>https:\/\/jndsystem\.kr\/guides\/g04\/<\/link>/);
+  const priority = new Set(read('data/seo/tier1-100-urls.json').flatMap(group => group.links.map(link => link.path)));
+  const urls = [...output.matchAll(/<item><title>[^<]*<\/title><link>https:\/\/jndsystem\.kr([^<]*)<\/link>/g)].map(match => match[1]);
+  const lastPriority = urls.findLastIndex(url => priority.has(url));
+  assert.ok(urls.slice(0, lastPriority + 1).every(url => priority.has(url)));
 });

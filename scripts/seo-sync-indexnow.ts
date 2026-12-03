@@ -5,7 +5,10 @@ import { encodePathname, normalizePathname } from '../src/lib/url-path.ts';
 import { FINGERPRINT_VERSION } from './search-fingerprint.ts';
 
 const SITE = 'https://jndsystem.kr';
-const ENDPOINT = 'https://api.indexnow.org/indexnow';
+const endpoints = {
+  shared: 'https://api.indexnow.org/indexnow',
+  naver: 'https://searchadvisor.naver.com/indexnow',
+} as const;
 const LASTMOD_REGISTRY = 'data/registry/content-lastmod.json';
 
 type AuditPage = { path: string; canonical: string; hash: string; status: number; noindex: boolean; lastmod: string };
@@ -68,8 +71,10 @@ async function main() {
   const { values } = parseArgs({ options: {
     baseline: { type: 'string' }, current: { type: 'string' },
     'dry-run': { type: 'boolean' }, execute: { type: 'boolean' }, 'update-lastmod': { type: 'boolean' },
+    engine: { type: 'string', default: 'shared' },
   } });
   const update = values['update-lastmod'];
+  if (values.engine !== 'naver' && values.engine !== 'shared') throw new Error('--engine은 naver 또는 shared를 사용하세요.');
   if (!values.baseline || !values.current || [values.execute, values['dry-run'], update].filter(Boolean).length > 1) {
     throw new Error('--baseline과 --current를 지정하세요. --dry-run, --update-lastmod, --execute는 함께 사용할 수 없습니다.');
   }
@@ -117,14 +122,14 @@ async function main() {
   }
   for (let start = 0; start < delta.length; start += 10000) {
     const urlList = delta.slice(start, start + 10000);
-    const response = await fetch(ENDPOINT, {
+    const response = await fetch(endpoints[values.engine], {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ host: new URL(SITE).hostname, key, keyLocation, urlList }),
       signal: AbortSignal.timeout(20000),
     });
     await response.body?.cancel();
-    console.log('IndexNow HTTP ' + response.status + ' / URL ' + urlList.length);
+    console.log('IndexNow ' + values.engine + ' HTTP ' + response.status + ' / URL ' + urlList.length);
     if (response.status !== 200 && response.status !== 202) {
       throw new Error('IndexNow가 변경 URL 배치를 접수하지 않았습니다.');
     }

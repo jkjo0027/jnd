@@ -22,7 +22,7 @@ function excerpts(values: (string | undefined)[], min: number, max: number) {
 
 /** Build a snippet from distinct statements already supported by the page. */
 export function searchDescription(value: string, ...context: (string | undefined)[]): string {
-  return excerpts([value, ...context], 110, 165);
+  return excerpts([value, ...context], 125, 155);
 }
 
 /** Keep the initial answer readable and use only existing case or guide details. */
