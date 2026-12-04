@@ -132,6 +132,11 @@ test('Published guides have unique RSS entries with diagnostic, safety, and FAQ 
   assert.ok(sample.html.includes('<h2>자주 묻는 질문</h2>'));
   assert.ok(sample.html.includes('자동문 센서와 버튼 중 어디에 문제가 있을까요?'));
   assert.ok(items.find(item => item.path === '/guides/g18/').html.includes('<caption>신규 설치와 기존 문 교체의 견적 항목</caption>'));
+  const installation = items.find(item => item.path === '/guides/g20/').html;
+  for (const slug of ['suwon-academy-door-remodel', 'ansan-dust-control-room', 'siheung-office-double-sliding-door']) {
+    assert.ok(installation.includes(`href="https://jndsystem.kr/cases/${slug}/"`), slug);
+  }
+  assert.ok(installation.includes('외부 카드리더기를 연결했습니다.'));
   assert.match(output, /<link>https:\/\/jndsystem\.kr\/guides\/g04\/<\/link>/);
   const priority = new Set(read('data/seo/tier1-100-urls.json').flatMap(group => group.links.map(link => link.path)));
   const urls = [...output.matchAll(/<item><title>[^<]*<\/title><link>https:\/\/jndsystem\.kr([^<]*)<\/link>/g)].map(match => match[1]);

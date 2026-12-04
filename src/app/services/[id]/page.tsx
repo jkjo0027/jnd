@@ -12,7 +12,7 @@ import { ALL_GUIDES } from '@/content/guides';
 import { FAQ, SVCS } from '@/content/site-data';
 import { isPublicPath, recordByPath } from '@/lib/registry';
 import { publicCases } from '@/lib/gate';
-import { branchCaseEvidence } from '@/content/branch-cases';
+import { caseEvidenceForPage } from '@/content/branch-cases';
 import { handbookArticles, handbookCategories, handbookPath } from '@/content/handbook';
 import { INFO } from '@/lib/site';
 import { SAFETY } from '@/content/gen/blocks-common';
@@ -56,7 +56,7 @@ export default async function ServiceDetail({ params }: {
     if (!isPublicPath(s.path))
         notFound();
     const cases = publicCases().filter((c) => s.caseIds.includes(c.id));
-    const fieldExamples = branchCaseEvidence(s.path);
+    const fieldExamples = caseEvidenceForPage(s.path);
     const guides = ALL_GUIDES.filter((g) => s.guideIds.includes(g.id) && isPublicPath(g.path));
     const moreGuides = ALL_GUIDES.filter((g) => {
         if (s.guideIds.includes(g.id) || !isPublicPath(g.path)) return false;
