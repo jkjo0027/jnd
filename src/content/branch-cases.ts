@@ -1,4 +1,5 @@
 import records from './branch-cases.json';
+import { areaCasePath, publicAreaCases } from './area-records';
 import { isPublicPath } from '@/lib/registry';
 
 export const branchCasePath = (slug: string) => `/cases/${slug}/`;
@@ -45,13 +46,19 @@ const evidenceByPage: Record<string, { slug: string; decision: string }[]> = {
   ],
   '/guides/g20/': [
     { slug: 'suwon-academy-door-remodel', decision: '학원 리모델링 단계에서 기존 출입구와 새 자동문 시공 범위를 확인한 기록입니다.' },
-    { slug: 'ansan-dust-control-room', decision: '방진실 출입에 쓰이는 자동문의 설치 조건을 비교할 수 있는 안산 작업입니다.' },
+    { slug: 'ansan-dust-control-room', decision: '안산 단원구 방진실에서는 전원 인입 위치와 운반 동선을 확인한 뒤 편개형 문과 고정유리로 출입구를 구성했습니다.' },
+    { slug: 'siheung-office-double-sliding-door', decision: '시흥 사무실은 기존 문틀이 없는 입구에 새 프레임을 세우고, 문 양쪽의 터치 스위치와 외부 카드리더기를 연결했습니다.' },
   ],
 };
 
-export function branchCaseEvidence(path: string) {
+const publishedEvidence = new Map([
+  ...publicBranchCases.map(record => [record.slug, { href: branchCasePath(record.slug), title: record.title }] as const),
+  ...publicAreaCases().map(record => [record.slug, { href: areaCasePath(record.slug), title: record.title }] as const),
+]);
+
+export function caseEvidenceForPage(path: string) {
   return (evidenceByPage[path] ?? []).flatMap(({ slug, decision }) => {
-    const record = publicBranchCases.find(caseRecord => caseRecord.slug === slug);
-    return record ? [{ href: branchCasePath(slug), title: record.title, decision }] : [];
+    const record = publishedEvidence.get(slug);
+    return record ? [{ ...record, decision }] : [];
   });
 }

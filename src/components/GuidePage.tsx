@@ -10,7 +10,7 @@ import { quoteComparison, sensorComparison } from '@/content/guide-comparisons';
 import { SERVICES } from '@/content/services';
 import { isPublicPath, recordByPath } from '@/lib/registry';
 import { publicCases, smsPhone } from '@/lib/gate';
-import { branchCaseEvidence } from '@/content/branch-cases';
+import { caseEvidenceForPage } from '@/content/branch-cases';
 import { handbookArticle, handbookPath } from '@/content/handbook';
 import { faqJsonLd } from '@/seo/entity-jsonld';
 import { answerSummary } from '@/lib/search-description';
@@ -18,7 +18,7 @@ import { answerSummary } from '@/lib/search-description';
 export default function GuidePageView({ g, draft = false }: { g: Guide; draft?: boolean }) {
   const svcs = SERVICES.filter((s) => g.serviceIds.includes(s.id) && isPublicPath(s.path));
   const cases = publicCases().filter((c) => g.caseIds.includes(c.id));
-  const fieldExamples = branchCaseEvidence(g.path);
+  const fieldExamples = caseEvidenceForPage(g.path);
   const rel = ALL_GUIDES.filter((x) => g.relatedGuides.includes(x.id) && (isPublicPath(x.path) || draft));
   const svcOf = (id?: string) => (id ? SERVICES.find((s) => s.id === id && isPublicPath(s.path)) : undefined);
   const article = handbookArticle(handbookSlugByGuide[g.id]);

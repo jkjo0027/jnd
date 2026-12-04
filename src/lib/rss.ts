@@ -5,7 +5,7 @@ import { areaCasePath, publicAreaCases } from '@/content/area-records';
 import { equipmentPath, equipmentSource, publicEquipment } from '@/content/equipment';
 import { ALL_GUIDES } from '@/content/guides';
 import { quoteComparison, sensorComparison } from '@/content/guide-comparisons';
-import { branchCasePath, publicBranchCases } from '@/content/branch-cases';
+import { branchCasePath, caseEvidenceForPage, publicBranchCases } from '@/content/branch-cases';
 import { parseBody, FIELDS } from '@/lib/content-body';
 import { contentLastmod } from '@/lib/lastmod';
 import { isPublic, publicRecords, recordByPath } from '@/lib/registry';
@@ -132,6 +132,8 @@ export function guideFeedItems(): FeedItem[] {
       const label = `${entry.place} ${entry.title}`;
       return [`<figure><a href="${xml(abs(path))}"><img src="${xml(abs(entry.img))}" alt="${xml(label)}"/></a><figcaption>${xml(label)}</figcaption></figure>`];
     });
+    const fieldExamples = caseEvidenceForPage(guide.path)
+      .map(({ href, title, decision }) => `<h3><a href="${xml(abs(href))}">${xml(title)}</a></h3>${p(decision)}`);
     const html = `<article><h1>${xml(guide.h1)}</h1>${p(answer)}`
       + heading(guide.question) + (answer.includes(guide.answer) ? '' : p(guide.answer)) + comparison
       + (detail.length ? heading('자세히 알아보기') + detail.map(p).join('') : '')
@@ -140,6 +142,7 @@ export function guideFeedItems(): FeedItem[] {
       + (guide.stop.length ? heading('여기서 멈추세요') + list(guide.stop) : '')
       + heading('전문가가 하는 진단') + list(guide.pro)
       + (faq.length ? heading('자주 묻는 질문') + faq.map(({ q, a }) => `<h3>${xml(q)}</h3>${p(a)}`).join('') : '')
+      + (fieldExamples.length ? heading('이 조건과 비교할 현장 작업 기록') + fieldExamples.join('') : '')
       + (cases.length ? heading('관련 시공사례') + cases.join('') : '') + '</article>';
     return [{ path: guide.path, title: guide.h1, html, published: record.publishedAt, updated: contentLastmod(record).toISOString() }];
   });
