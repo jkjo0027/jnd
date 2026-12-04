@@ -43,6 +43,7 @@ const comparisonFocus: Record<string, string> = {
 };
 
 const featuredCityWork: Record<string, string[]> = {
+  r40: ['ansan-e3-floor-drag'],
   r48: ['c1'],
   r53: ['pyeongtaek-jisan-multiple-wear'],
   r56: ['dongtan-dual-touch-circuit', 'c4'],
@@ -147,6 +148,9 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                 <p className="k"><i className="ln" /><span>{g.region.name}</span><span className="sl">/</span><span>{city?.tag && city.tag !== '출장' ? `${city.tag} · ` : ''}출장 지역</span></p>
                 <h1>{g.h1}</h1>
                 <p className="lede">{lead}</p>
+                {fieldwork && records.filter(r => isPublicPath(areaCasePath(r.slug))).map(r => (
+                  <p key={r.slug}><Link href={areaCasePath(r.slug)}>{r.title} 사례 보기</Link></p>
+                ))}
                 <div className="acts">
                   <a href={'tel:' + pinned} className="btn btn-primary"><Icon name="phone" />전화 상담 {pinned}</a>
                   <Link href="/contact/#inquiry" className="btn ghost">문의 남기기</Link>
