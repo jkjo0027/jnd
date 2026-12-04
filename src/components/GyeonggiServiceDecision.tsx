@@ -1,8 +1,10 @@
+import Link from 'next/link';
 import decisions from '@/content/gyeonggi-service-decisions.json';
+import { isPublicPath } from '@/lib/registry';
 
 type ServiceDecision = {
   question: string;
-  criteria: { condition: string; action: string }[];
+  criteria: { condition: string; action: string; link?: { href: string; label: string } }[];
 };
 
 const cities: Record<string, ServiceDecision | undefined> = decisions.cities;
@@ -13,9 +15,9 @@ export const neighborhoodServiceDecision = (regionId: string, name: string) => n
 
 export default function GyeonggiServiceDecision({ decision }: { decision: ServiceDecision }) {
   return <dl className="rd-district-checks">
-    {decision.criteria.map(({ condition, action }) => <div key={condition}>
+    {decision.criteria.map(({ condition, action, link }) => <div key={condition}>
       <dt>{condition}</dt>
-      <dd>{action}</dd>
+      <dd>{action}{link && isPublicPath(link.href) && <> <Link href={link.href}>{link.label}</Link></>}</dd>
     </div>)}
   </dl>;
 }

@@ -21,16 +21,6 @@ const focusedSearchPages: Record<string, { title?: string; description?: string 
   '/': {
     description: '제이앤디시스템은 평택 본사에서 서울·경기의 상가·사무실·공용현관 자동문을 설치하고 수리합니다. 신규 설치는 출입구 실측과 견적, 시공 뒤 1년 무상 A/S까지 안내합니다. 작동 이상은 센서·스위치·모터를 점검한 뒤 교체 범위를 확인합니다.',
   },
-  '/services/install/': {
-    title: '자동문 설치 방법과 시공 절차 | 제이앤디시스템',
-    description: '상가·사무실 자동문 설치 방법을 출입구 실측부터 편개·양개·이중슬라이딩 선택, 자재 발주, 시공과 안전 시험 순서로 안내합니다. 기존 여닫이문을 교체할 때 필요한 이동 공간과 바닥 마감, 설치 후 1년 무상 A/S도 확인하세요.',
-  },
-  '/guides/g04/': {
-    title: '자동문 센서 인식 불량과 점검 기준 | 제이앤디시스템',
-  },
-  '/guides/g18/': {
-    title: '자동문 설치 비용과 견적 항목 | 제이앤디시스템',
-  },
 };
 
 type PreferredImage = { src: string; alt: string; width?: number; height?: number };
