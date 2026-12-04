@@ -5,14 +5,23 @@ import Icon from '@/components/Icon';
 import { CITIES, type City } from '@/content/site-data';
 
 const short = (c: string) => c.replace(/(특별시|광역시|시)$/, '');
-/** 시·도 → 시·군 → 구 → 동 탐색 UI. 탐색 상태는 URL 로 발행하지 않는다(클라이언트 상태). 링크는 공개된 지역 대표 페이지로만 */
-export default function AreaBrowser({ hrefs }: { hrefs: Record<string, { city: string; gus: Record<string, string> }> }) {
+type Place = { name: string; group: string; href: string };
+type AreaLinks = { city: string; gus: Record<string, string>; places: Place[] };
+
+function PlaceLinks({ places }: { places: Place[] }) {
+  return <div className="dong-grid">{places.map(place =>
+    <Link key={place.href} className="dong" href={place.href}>{place.name}</Link>
+  )}</div>;
+}
+
+export default function AreaBrowser({ hrefs }: { hrefs: Record<string, AreaLinks> }) {
   const [bc, setBc] = useState<string | null>(null);
   const [bg, setBg] = useState<string | null>(null);
   const city: City | undefined = bc ? CITIES.find((c) => c.c === bc) : undefined;
   const single = !!city && city.gus.length === 1;
   const lvl = !city ? 0 : single || bg ? 2 : 1;
   const gu = city ? (single ? city.gus[0] : city.gus.find((g) => g.g === bg)) : undefined;
+  const places = city && gu ? hrefs[city.c]?.places.filter(place => single || place.group === gu.g) ?? [] : [];
   const title = lvl === 0 ? '어느 지역인가요?' : lvl === 1 ? `${city!.c}의 어느 구인가요?` : `${single ? city!.c : short(city!.c) + ' ' + bg} 출장 범위`;
   const link = city ? (gu && !single ? hrefs[city.c]?.gus[gu.g] : hrefs[city.c]?.city) || '/areas/' : '/areas/';
   return (
@@ -35,6 +44,12 @@ export default function AreaBrowser({ hrefs }: { hrefs: Record<string, { city: s
                   </button>
                 ))}
               </div>
+              {CITIES.filter(c => c.p === p && hrefs[c.c]?.places.length > 0).map(c =>
+                <details key={c.c}>
+                  <summary>{c.c} 읍·면·동별 출장 안내</summary>
+                  <PlaceLinks places={hrefs[c.c].places} />
+                </details>
+              )}
             </div>
           ))}
         </div>
@@ -52,8 +67,10 @@ export default function AreaBrowser({ hrefs }: { hrefs: Record<string, { city: s
       {lvl === 2 && city && gu && (
         <div>
           <Link href={link} className="btn btn-primary all">{single ? city.c : short(city.c) + ' ' + gu.g} 안내 보기<Icon name="arrow-right" /></Link>
-          <div className="dong-grid">{gu.d.map((d) => <span key={d} className="dong">{d}</span>)}</div>
-          <p className="hint">읍·면·동은 모두 같은 지역 안내 페이지에서 다뤄요. 동별로 따로 페이지를 만들지 않고, 실제 사례가 쌓인 지역부터 상세 안내를 늘려가요.</p>
+          {places.length > 0 ? <PlaceLinks places={places} /> : <>
+            <div className="dong-grid">{gu.d.map(d => <span key={d} className="dong">{d}</span>)}</div>
+            <p className="hint">이 권역의 출장 범위와 문의 방법은 위 지역 안내에서 확인하세요.</p>
+          </>}
         </div>
       )}
     </div>
