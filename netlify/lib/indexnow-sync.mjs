@@ -1,0 +1,124 @@
+import { createHash } from 'node:crypto';
+
+const site = 'https://jndsystem.kr';
+const marker = site + '/jnd-indexnow-deploy.txt';
+const endpoint = 'https://searchadvisor.naver.com/indexnow';
+const checkpoint = 'published-content';
+const batchSize = 200;
+
+export function includePublishedPages(snapshot, entries) {
+  const pages = { ...snapshot.pages };
+  for (const page of Object.values(entries)) {
+    if (!['published', 'publishing', 'error'].includes(page.status) ||
+        !/^\/(?:cases|guides|services|areas)\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\/$/u.test(page.path)) continue;
+    const url = site + page.path;
+    if (Object.hasOwn(pages, url)) continue;
+    const { type, title, summary, body, seoTitle, seoDesc, hub, related, photos, showMeta, publishedAt } = page;
+    const fields = Object.entries(page.fields ?? {}).sort(([a], [b]) => a.localeCompare(b));
+    pages[url] = createHash('sha256').update(JSON.stringify({
+      type, title, summary, body, seoTitle, seoDesc, hub, related, fields, photos, showMeta, publishedAt,
+    })).digest('hex');
+  }
+  return { ...snapshot, pages };
+}
+
+function validPages(pages) {
+  return pages && typeof pages === 'object' && !Array.isArray(pages) &&
+    Object.keys(pages).length > 0 && Object.entries(pages).every(([path, hash]) => {
+      if (!URL.canParse(path)) return false;
+      const url = new URL(path);
+      return url.origin === site && !url.search && !url.hash && url.href === path && /^[a-f\d]{64}$/u.test(hash);
+    });
+}
+
+async function matchesProduction(snapshot, fetcher) {
+  const response = await fetcher(marker, { redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(4000) });
+  return response.ok && (await response.text()).trim() === snapshot.deployId;
+}
+
+async function liveCandidates(urls, currentPages, fetcher) {
+  const signal = AbortSignal.timeout(14000);
+  const ready = [];
+  let index = 0;
+  await Promise.all(Array.from({ length: Math.min(urls.length, 12) }, async () => {
+    while (!signal.aborted && index < urls.length) {
+      const url = urls[index++];
+      try {
+        const res = await fetcher(url, {
+          method: 'HEAD', redirect: 'manual', signal: AbortSignal.any([signal, AbortSignal.timeout(4000)]),
+        });
+        const publicDocument = res.status === 200 && /text\/html/i.test(res.headers.get('content-type') ?? '') &&
+          !/\b(?:noindex|none)\b/iu.test(res.headers.get('x-robots-tag') ?? '');
+        const retired = [301, 308, 404, 410].includes(res.status);
+        if (Object.hasOwn(currentPages, url) ? publicDocument : retired) ready.push(url);
+      } catch { /* An unavailable page stays pending for the next run. */ }
+    }
+  }));
+  return ready.sort();
+}
+
+export async function syncIndexNow({ snapshot, store, key, fetcher = fetch, now = Date.now }) {
+  if (!/^[a-f\d]{24}$/u.test(snapshot.deployId) || !validPages(snapshot.pages)) return { status: 'inactive' };
+  const deadline = AbortSignal.timeout(22000);
+  const request = (url, options) => fetcher(url, {
+    ...options, signal: AbortSignal.any([deadline, options.signal]),
+  });
+  if (!await matchesProduction(snapshot, request)) return { status: 'not-published' };
+
+  const saved = await store.getWithMetadata(checkpoint, { type: 'json' });
+  if (!saved) {
+    const result = await store.setJSON(checkpoint, {
+      pages: snapshot.pages, fingerprintVersion: snapshot.fingerprintVersion,
+    }, { onlyIfNew: true });
+    return { status: result.modified ? 'baseline-initialized' : 'busy', submitted: 0 };
+  }
+
+  const previous = saved.data;
+  if (previous.fingerprintVersion !== snapshot.fingerprintVersion || !validPages(previous.pages)) {
+    throw new Error('IndexNow snapshot version differs from its checkpoint. Review the last published baseline.');
+  }
+  if (previous.lockUntil > now() || previous.retryAt > now()) return { status: 'waiting' };
+  const changed = Object.keys(snapshot.pages).filter(url => previous.pages[url] !== snapshot.pages[url]).sort();
+  const removed = Object.keys(previous.pages).filter(url => !Object.hasOwn(snapshot.pages, url)).sort();
+  const pending = [...changed, ...removed];
+  if (!pending.length) return { status: 'unchanged', submitted: 0 };
+  if (!/^[A-Za-z0-9-]{8,128}$/u.test(key ?? '')) throw new Error('IndexNow key is invalid.');
+
+  const lock = await store.setJSON(checkpoint, { ...previous, lockUntil: now() + 120000 }, { onlyIfMatch: saved.etag });
+  if (!lock.modified) return { status: 'busy' };
+
+  let acknowledged = previous.pages;
+  let retryAt = 0;
+  try {
+    const keyLocation = site + '/' + key + '.txt';
+    const proof = await request(keyLocation, { redirect: 'error', signal: AbortSignal.timeout(4000) });
+    if (!proof.ok || (await proof.text()).trim() !== key) throw new Error('Live IndexNow ownership file is unavailable.');
+    const urls = await liveCandidates(pending.slice(0, batchSize), snapshot.pages, request);
+    if (!urls.length) return { status: 'awaiting-live-urls', pending: pending.length };
+    if (!await matchesProduction(snapshot, request)) return { status: 'superseded', submitted: 0 };
+    const result = await request(endpoint, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ host: 'jndsystem.kr', key, keyLocation, urlList: urls }),
+      signal: AbortSignal.timeout(6000),
+      redirect: 'error',
+    });
+    await result.body?.cancel();
+    if (result.status !== 200 && result.status !== 202) {
+      const wait = result.headers.get('retry-after');
+      if (wait) retryAt = /^\d+$/u.test(wait) ? now() + Number(wait) * 1000 : Date.parse(wait) || 0;
+      throw new Error('IndexNow response ' + result.status + '. URL changes are still pending.');
+    }
+    acknowledged = { ...previous.pages };
+    for (const url of urls) {
+      if (Object.hasOwn(snapshot.pages, url)) acknowledged[url] = snapshot.pages[url];
+      else delete acknowledged[url];
+    }
+    return { status: 'accepted', http: result.status, submitted: urls.length, pending: pending.length - urls.length };
+  } finally {
+    const completed = await store.setJSON(checkpoint, {
+      pages: acknowledged, fingerprintVersion: snapshot.fingerprintVersion, retryAt,
+    }, { onlyIfMatch: lock.etag });
+    if (!completed.modified) throw new Error('IndexNow checkpoint changed before the run could save its result.');
+  }
+}

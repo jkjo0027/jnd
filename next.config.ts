@@ -64,6 +64,13 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: '/jnd-indexnow-deploy.txt',
+        headers: [
+          { key: 'Cache-Control', value: 'no-store' },
+          { key: 'X-Robots-Tag', value: 'noindex' },
+        ],
+      },
       ...publicDetailPaths.map(source => ({
         source,
         missing: [
