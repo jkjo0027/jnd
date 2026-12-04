@@ -55,6 +55,6 @@ export function sameGroupNeighborhoods(rid: string, name: string) {
 export function neighborhoodCases(ids: string[]) {
   return ids.flatMap(id => {
     const branch = publicBranchCases.find(c => c.slug === id);
-    return branch ? [{ href: branchCasePath(id), title: branch.title, work: branch.work }] : [];
+    return branch ? [{ href: branchCasePath(id), title: branch.title, work: branch.work, result: branch.result }] : [];
   });
 }

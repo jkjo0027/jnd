@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Breadcrumb from '@/components/Breadcrumb';
 import PublicShell from '@/components/PublicShell';
+import GyeonggiServiceDecision, { neighborhoodServiceDecision } from '@/components/GyeonggiServiceDecision';
 import RegionPageView, { pinnedPhone } from '@/components/RegionPage';
 import { composeRegionPage } from '@/content/gen/compose';
 import { gyeonggiFieldwork, gyeonggiSearchTopic } from '@/content/gyeonggi-fieldwork';
@@ -77,12 +78,13 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
   const pinned = pinnedPhone(region.regionId);
   const guides = local.guides.map(handbookArticle).filter(article => article && isPublicPath(handbookPath(article.slug).split('#')[0]));
   const cases = [...neighborhoodCases(local.cases), ...publicCases().filter(c => local.cases.includes(c.id))
-    .map(c => ({ href: `/cases/${c.id}/`, title: `${c.place} ${c.title}`, work: c.act }))];
+    .map(c => ({ href: `/cases/${c.id}/`, title: `${c.place} ${c.title}`, work: c.act, result: c.res }))];
   const cityName = region.label;
   const serviceArea = ['경기도', region.name, ...(region.regionId === 'r48' ? [local.group] : []), local.name].join(' ');
   const title = `${cityName} ${local.name} 자동문 수리·설치`;
   const lead = local.repair;
   const consultation = neighborhoodConsultation(region.regionId, local.name);
+  const serviceDecision = neighborhoodServiceDecision(region.regionId, local.name);
   const sameGroup = sameGroupNeighborhoods(region.regionId, local.name)
     .map(item => ({ ...item, href: neighborhoodPath(cityPath, item.name) }))
     .filter(item => isPublicPath(item.href));
@@ -100,14 +102,22 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
       <dl className="meta"><dt>출장 지역</dt><dd>{serviceArea}</dd>
         <dt>상담 시간</dt><dd>{INFO.hours}</dd><dt>출장비</dt><dd>{INFO.fee}</dd></dl>
       <nav className="related" aria-label="수리·설치 바로가기">
-        <a href="#repair">고장 접수</a><a href="#install">설치·교체 실측</a>
+        <a href="#repair">고장 접수</a>{serviceDecision && <a href="#repair-scope">점검·교체 판단</a>}<a href="#install">설치·교체 실측</a>
         {cases.length > 0 && <a href="#local-cases">공개 작업 사례</a>}
       </nav>
+      {serviceDecision && <section id="repair-scope">
+        <h2>{serviceDecision.question}</h2>
+        <GyeonggiServiceDecision decision={serviceDecision} />
+      </section>}
       <h2 id="install">{local.site}에서 설치할 때 무엇을 확인하나요?</h2>
       <p className="a">{local.install}</p>
       {cases.length > 0 && <section id="local-cases"><h2>{local.name} 공개 작업 사례</h2>
         <div className="case-list-sm">{cases.map(c => <Link key={c.href} className="case-sm" href={c.href}>
-          <span className="tx"><strong>{c.title}</strong><span style={{ display: 'block', marginTop: 6 }}>{c.work}</span></span>
+          <span className="tx">
+            <strong>{c.title}</strong>
+            <span style={{ display: 'block', marginTop: 6 }}>{c.work}</span>
+            <span style={{ display: 'block', marginTop: 6 }}><strong>작업 뒤 확인</strong> · {c.result}</span>
+          </span>
         </Link>)}</div>
       </section>}
       {guides.length > 0 && <section><h2>{local.site}에서 점검 내용을 어떻게 남기나요?</h2>

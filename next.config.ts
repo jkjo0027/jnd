@@ -49,6 +49,12 @@ const nextConfig: NextConfig = {
       },
       ...mergeRedirects,
       ...provinceRedirects,
+      {
+        // Yangji was promoted from myeon to eup in January 2026.
+        source: encodeURI('/용인/양지면/'),
+        destination: encodeURI('/용인/양지읍/'),
+        permanent: true,
+      },
       ...legacyGyeonggiRepairPaths().flatMap(({ source, destination }) => [source, source.replace('/gyeonggi/', '/seoul/')].map(path => ({
         source: path,
         destination: encodeURI(destination),

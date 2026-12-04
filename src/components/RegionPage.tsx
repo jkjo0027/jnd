@@ -3,6 +3,7 @@ import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
 import Icon from '@/components/Icon';
 import GyeonggiDirectory from '@/components/GyeonggiDirectory';
+import GyeonggiServiceDecision, { cityServiceDecision } from '@/components/GyeonggiServiceDecision';
 import { CONSULT_PHONES, INFO } from '@/lib/site';
 import { CITIES, type Case } from '@/content/site-data';
 import { REGION_PAGES } from '@/content/regions';
@@ -93,6 +94,7 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
   const comparison = referenceIds.map(id => pool.find(c => c.id === id && c.regionId !== g.rid)).find(Boolean);
   const referenceCases = comparison ? [...exact, comparison] : exact;
   const fieldwork = g.province === 'gyeonggi' && g.service === 'repair' ? gyeonggiFieldwork[g.rid] : undefined;
+  const serviceDecision = fieldwork ? cityServiceDecision(g.rid) : undefined;
   const nearbyCities = fieldwork ? nearbyGyeonggiCities(g.rid).filter(neighbor => isPublicPath(neighbor.path)) : [];
   const nearbyDistrict = g.province === 'seoul' && g.service === 'repair'
     ? borderingSeoulDistricts.find(pair => pair.some(id => id === g.rid))?.find(id => id !== g.rid)
@@ -120,6 +122,7 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
   const lead = fieldwork?.summary ?? (localWork.length ? `${g.region.name}에서 진행한 작업 기록이 있어요: ${localWork.join(', ')}. 비슷한 증상이나 출입구 조건이라면 이 기록과 비교해 상담할 수 있어요.` : g.lead);
   const localSections: GenSection[] = [
     ...(fieldwork ? [{ id: 'field-checks', n: '03-1', h2: editorial?.question ?? `${g.region.short} 현장 유형별 접수와 실측` }] : []),
+    ...(serviceDecision ? [{ id: 'repair-scope', n: '', h2: serviceDecision.question }] : []),
     ...(neighborhoods.length ? [{ id: 'neighborhoods', n: '03-2', h2: `${g.region.short} 읍·면·동별 출장 안내` }] : []),
   ];
   const highlight: GenSection[] = featuredWork.length ? [{ id: 'featured-work', n: '', h2: `${g.region.short} 자동문 현장 사례` }] : [];
@@ -172,7 +175,7 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
           <div style={{ minWidth: 0 }}>
             {sections.map((s) => (
               <section key={s.id} id={s.id} className={`rd-sec${s.id === 's-faq' ? ' rd-faq' : ''}`}>
-                <div className="h">{s.id !== 'featured-work' && <span className="n">{s.n}</span>}<h2>{s.h2}</h2></div>
+                <div className="h">{s.n && <span className="n">{s.n}</span>}<h2>{s.h2}</h2></div>
                 {s.id === 'featured-work' && <div className="case-list-sm">
                   {featuredWork.map(c => <Link key={c.href} href={c.href} className="case-sm">
                     {c.image && <span className="th"><img src={c.image} alt={c.title} loading="lazy" width={800} height={600} className="img-cover" /></span>}
@@ -202,6 +205,7 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                     .map(ref => <li key={ref.href}><Link href={ref.href}>{ref.label}</Link> <small>({ref.scope})</small></li>)}</ul>}
                   <Link href="/contact/#photo">출입구 사진으로 상담하기</Link>
                 </>}
+                {s.id === 'repair-scope' && serviceDecision && <GyeonggiServiceDecision decision={serviceDecision} />}
                 {s.id === 'neighborhoods' && neighborhoodGroups.map(group => <div key={group} id={group}>
                   <h3>{g.rid === 'r53' ? `${group} 생활권` : group}</h3>
                   <div className="related">{neighborhoods.filter(r => r.group === group).map(r => <Link key={r.name} href={neighborhoodPath(g.path, r.name)} aria-label={`${g.region.short} ${r.name} 자동문 출장 안내`}>{r.name}</Link>)}</div>

@@ -10,6 +10,36 @@ const groups = read('../src/content/handbook-groups.json');
 const groupOf = slug => groups.find(g => g.topics.includes(slug));
 const consultations = read('../src/content/region-consultation.json');
 
+test('경기 시·군과 용인·평택 세부 지역의 판단 문구가 고유하며 발행 주소와 일치한다', () => {
+  const decisions = read('../src/content/gyeonggi-service-decisions.json');
+  const neighborhoods = read('../src/content/local-neighborhoods.json');
+  const cities = read('../data/registry/area-aliases.json').baseRegions.filter(region => region.province === 'gyeonggi');
+  const publicPaths = new Set(ledger.filter(r => r.contentStatus === 'PUBLISHED' && r.indexEligibility).map(r => r.path));
+  const topics = new Map();
+  assert.deepEqual(Object.keys(decisions.cities).sort(), cities.map(region => region.regionId).sort());
+  assert.deepEqual(Object.keys(decisions.neighborhoods).sort(), Object.keys(neighborhoods).sort());
+  for (const { regionId, label } of cities) {
+    topics.set(`/${label}/`, decisions.cities[regionId]);
+    const local = neighborhoods[regionId];
+    if (!local) continue;
+    assert.deepEqual(Object.keys(decisions.neighborhoods[regionId]).sort(), local.map(({ name }) => name).sort());
+    for (const { name } of local) topics.set(`/${label}/${name}/`, decisions.neighborhoods[regionId][name]);
+  }
+  assert.equal(new Set([...topics.values()].map(({ question }) => question)).size, topics.size);
+  const answers = new Set();
+  for (const [path, { question, criteria }] of topics) {
+    assert.ok(publicPaths.has(path), path);
+    assert.ok(question.endsWith('?'), path);
+    assert.equal(criteria.length, 2, path);
+    assert.notEqual(criteria[0].condition, criteria[1].condition, path);
+    for (const { condition, action } of criteria) {
+      assert.ok(condition.trim() && action.trim(), path);
+      assert.ok(!answers.has(action), path);
+      answers.add(action);
+    }
+  }
+});
+
 test('공개 지역의 상담 상황마다 실제 공개 안내와 인계 항목이 연결된다', () => {
   const publicPaths = new Set(ledger.filter(r => r.contentStatus === 'PUBLISHED' && r.indexEligibility).map(r => r.path));
   for (const r of ledger.filter(r => publicPaths.has(r.path))) {
