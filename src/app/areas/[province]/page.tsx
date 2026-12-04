@@ -15,6 +15,7 @@ import { livePages } from '@/lib/server/content';
 import { publicCases } from '@/lib/gate';
 import { gyeonggiCasesFor, gyeonggiFieldwork } from '@/content/gyeonggi-fieldwork';
 import { gyeonggiCityPath } from '@/content/gyeonggi-paths';
+import { publicAreaCases, areaCasePath } from '@/content/area-records';
 import { neighborhoodCases, neighborhoodPath, neighborhoodsFor } from '@/content/local-neighborhoods';
 import { REGIONS, SERVICE_IDS, SERVICE_BLOCKS } from '@/content/gen/compose';
 const P = {
@@ -50,30 +51,38 @@ export default async function ProvinceHub({ params }: {
     const regions = REGIONS.filter((r) => r.province === prov);
     const cases = publicCases().filter((c) => c.province === prov);
     const svcs = SERVICES.filter((s) => isPublicPath(s.path));
-    const neighborhoodCaseLinks = prov === 'gyeonggi' ? regions.flatMap(region => {
+    const cityDirectories = prov === 'gyeonggi' ? regions.flatMap(region => {
         const cityPath = gyeonggiCityPath(region.rid);
         if (!cityPath) return [];
-        return neighborhoodsFor(region.rid).flatMap(local => {
-            const href = neighborhoodPath(cityPath, local.name);
-            const hasCase = neighborhoodCases(local.cases).length > 0 || cases.some(record => local.cases.includes(record.id));
-            return hasCase && isPublicPath(href) ? [{ href, label: `${region.short} ${local.name}`, site: local.site }] : [];
-        });
+        const places = neighborhoodsFor(region.rid).map(local => ({
+            ...local, href: neighborhoodPath(cityPath, local.name),
+            hasCase: neighborhoodCases(local.cases).length > 0 || cases.some(record => local.cases.includes(record.id)),
+        })).filter(local => isPublicPath(local.href));
+        return places.length ? [{ region, cityPath, places }] : [];
     }) : [];
+    const gallery = prov === 'gyeonggi' ? publicAreaCases() : [];
     return (<PublicShell>
       <main className="page">
         <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '출장 지역', path: '/areas/' }, { name: p.name, path: p.path }]}/>
         <h1 style={{ margin: '0 0 16px', fontSize: 'var(--fs-d)', letterSpacing: '-0.035em', fontWeight: 800, lineHeight: 1.2 }}>{p.name} 자동문 수리·설치</h1>
         <p style={{ margin: '0 0 40px', fontSize: 'var(--fs-3)', lineHeight: 1.6, color: 'var(--g600)', maxWidth: 760 }}>{p.lead}</p>
         {prov === 'gyeonggi' && <div className="related">
-          <Link href="/용인/#neighborhoods">용인 39개 읍·면·동 출장 안내</Link>
-          <Link href="/평택/#neighborhoods">평택 26개 읍·면·동 출장 안내</Link>
+          {cityDirectories.map(({ region, places }) =>
+            <a key={region.rid} href={`#districts-${region.rid}`}>{region.short} {places.length}개 읍·면·동 찾기</a>)}
           <a href="#local-areas">31개 시·군에서 출장 지역 찾기</a>
         </div>}
-        {neighborhoodCaseLinks.length > 0 && <section aria-labelledby="neighborhood-cases" style={{ margin: '24px 0 32px' }}>
-          <h2 id="neighborhood-cases">시공사례가 있는 용인·평택 세부 지역</h2>
-          <ul>{neighborhoodCaseLinks.map(({ href, label, site }) => <li key={href}>
-            <Link href={href}>{label} 자동문 수리·설치 안내</Link> · {site}
-          </li>)}</ul>
+        {cityDirectories.length > 0 && <section aria-labelledby="neighborhood-cases" style={{ margin: '24px 0 32px' }}>
+          <h2 id="neighborhood-cases">용인·평택 읍·면·동별 자동문 출장 안내</h2>
+          {cityDirectories.map(({ region, cityPath, places }) => <details key={region.rid} id={`districts-${region.rid}`}>
+            <summary>{region.name} · {places.length}개 지역</summary>
+            <p><Link href={cityPath}>{region.name} 수리·설치 접수 기준</Link></p>
+            {[...new Set(places.map(local => local.group))].map(group => <div key={group}>
+              <h3>{group}</h3>
+              <ul>{places.filter(local => local.group === group).map(local => <li key={local.href}>
+                <Link href={local.href}>{region.short} {local.name} 자동문 수리·설치 안내</Link> · {local.site}{local.hasCase && ' · 현장 사례 수록'}
+              </li>)}</ul>
+            </div>)}
+          </details>)}
         </section>}
         <h2 style={{ margin: '0 0 16px', fontSize: 'var(--fs-3)', fontWeight: 800 }}>서비스</h2>
         <div className="related">{svcs.map((s) => <Link key={s.id} href={s.path}>{s.h1}<Icon name="arrow-right" size={14}/></Link>)}</div>
@@ -85,11 +94,15 @@ export default async function ProvinceHub({ params }: {
             const links = SERVICE_IDS.map((s) => ({ s, p: regionPath(prov, r.rid, s) })).filter((x) => isPublicPath(x.p.split('#')[0]));
             const main = links.find((x) => x.s === 'repair') || links[0];
             const field = prov === 'gyeonggi' ? gyeonggiFieldwork[r.rid] : undefined;
-            const example = field ? gyeonggiCasesFor(r.rid)[0] : undefined;
+            const branchExample = field ? gyeonggiCasesFor(r.rid)[0] : undefined;
+            const galleryExample = gallery.find(c => c.rid === r.rid);
+            const photoExample = field && cases.find(c => c.regionId === r.rid);
+            const example = branchExample ?? (galleryExample ? { href: areaCasePath(galleryExample.slug), title: galleryExample.title }
+              : photoExample ? { href: `/cases/${photoExample.id}/`, title: photoExample.title } : undefined);
             return (<article key={r.rid} id={r.rid} style={{ padding: 20, borderRadius: 'var(--r-l)', background: '#fff', boxShadow: 'var(--sh-1)', scrollMarginTop: 84 }}>
                 <h3 style={{ margin: '0 0 6px', fontSize: 'var(--fs-3)', fontWeight: 800 }}>{main ? <Link href={main.p} style={{ color: 'var(--ink)' }}>{r.name}</Link> : r.name}{aliases.length > 0 && <small style={{ marginLeft: 8, fontSize: 'var(--fs-c)', fontWeight: 600, color: 'var(--g500)' }}>{aliases.slice(0, 3).join('·')}</small>}</h3>
                 <p style={{ margin: '0 0 10px', fontSize: 'var(--fs-c)', lineHeight: 1.6, color: 'var(--g600)' }}>{r.zones.slice(0, 3).join(' · ')}</p>
-                <p style={{ margin: '0 0 12px', fontSize: 'var(--fs-s)', lineHeight: 1.65, color: 'var(--g700)' }}>{r.profile.split('. ')[0]}.</p>
+                <p style={{ margin: '0 0 12px', fontSize: 'var(--fs-s)', lineHeight: 1.65, color: 'var(--g700)' }}>{field ? field.check.repair : r.profile.split('. ')[0] + '.'}</p>
                 {field && main && <p><Link href={`${main.p}#field-checks`}>{field.check.site} 점검·실측 안내</Link></p>}
                 {example && <p><Link href={example.href}>{example.title}</Link></p>}
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{links.map((x) => <Link key={x.p} href={x.p} className="tag" style={{ textDecoration: 'none' }}>{prov === 'gyeonggi' && (x.s === 'repair' || x.s === 'install') ? `${r.short} ${SERVICE_BLOCKS[x.s].label}` : SERVICE_BLOCKS[x.s].label.replace('자동문 ', '')}</Link>)}</div>
