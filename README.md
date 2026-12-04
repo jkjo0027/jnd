@@ -33,7 +33,7 @@ npm run seo:audit               # 사이트맵 100% 크롤 감사
 | `npm run content:lastmod -- --base …` | 렌더링 본문 해시로 sitemap lastmod 갱신 |
 | `npm run mobile:check` | 390/320px 가로 넘침·터치 타깃·글자 크기 |
 | `node scripts/perf-lab.mjs` | 실험실 LCP·CLS·전송량(field 지표 아님) → `reports/perf-lab.json` |
-| `npm run indexnow` | IndexNow 변경 통지 드라이런(`--submit` 은 운영자 승인 후) |
+| `npm run indexnow` | 수동 IndexNow 변경 통지 드라이런. 운영 Git 배포의 변경분은 Netlify가 자동 처리 |
 | `npm run search:dashboard` | 엔진별 발행/색인 적합/색인 확인/실노출 대시보드 → `reports/measurement-dashboard.md` |
 | `npm run qa` | 위 검증을 한 번에(서버 필요) |
 

@@ -59,9 +59,10 @@
 
 ## 5-1. IndexNow (Bing·Naver 등 참여 엔진) — 통지이며 색인 보장이 아님
 
-- 키: `INDEXNOW_KEY`(8~128자 영숫자) 를 운영 환경변수로만 둔다(저장소에 넣지 않음). 키 파일은 `https://jndsystem.kr/indexnow/<key>.txt` 로 서빙(`src/app/indexnow/[file]/route.ts`, `keyLocation` 으로 전달).
-- 대상: 발행 URL 중 **본문 해시가 바뀐 것만**(추가·변경), 그리고 과거 제출된 URL 이 보류·리디렉션으로 바뀐 경우(삭제·이동 통지). `var/indexnow-state.json` 에 마지막 제출 해시를 남겨 같은 내용을 반복 제출하지 않는다.
-- 실행: `npm run indexnow` (드라이런: 제출 목록만 출력) → 운영 반영·운영자 승인 후 `INDEXNOW_KEY=… node scripts/indexnow.mjs --submit`. 응답 코드·건수는 `var/indexnow-log.jsonl` 에 기록(200/202 수신 = 접수, 색인 아님).
+- 운영 Git 배포가 끝나면 Netlify의 `indexnow-sync` 예약 함수가 15분마다 게시된 배포를 확인한다. 첫 실행은 현재 공개 문서의 기준을 저장한다. 이후에는 빌드에서 확인한 제목·설명·본문·이미지·링크가 달라진 대표 URL과 운영에서 영구 이동·삭제가 확인된 주소를 네이버 IndexNow에 보낸다.
+- 운영 호스트가 실제 배포 ID를 반환하고, 루트 키 파일과 대상 응답이 유효할 때 전송한다. 키 파일 경로는 `https://jndsystem.kr/<key>.txt`이며 기존 키 설정을 사용한다.
+- 성공한 변경분은 Netlify Blobs의 `jnd-indexnow-v1`에 기록한다. HTTP 200 또는 202는 접수 확인이다. 검증이나 전송에 실패한 URL은 남겨 두고 다음 예약 실행에서 다시 검사한다. 함수 로그에는 배포 ID·처리 건수·접수 상태를 기록한다.
+- 관리자 화면에서 Git 배포 없이 발행한 글도 공개본의 제목·본문·사진 등이 바뀌면 같은 함수가 통지한다. 초안과 내부 검수 정보는 제출 대상에서 제외한다.
 - 금지: 변경 없는 URL 의 반복 제출, 보류(D)·통합(C) URL 의 신규 제출, Google Indexing API 를 일반 페이지에 사용.
 
 ## 5-2. 제출 체크리스트 (운영 배포 후, 운영자 승인 항목 표시)
@@ -73,7 +74,7 @@
 | 3 | GSC 사이트맵 제출 | Sitemaps 메뉴 | 운영자 계정 |
 | 4 | Naver 서치어드바이저 사이트 등록·HTML 태그 확인(`NAVER_SITE_VERIFICATION`) → 사이트맵 제출 | 서치어드바이저 | 운영자 계정 |
 | 5 | Bing Webmaster Tools 사이트 추가(GSC 가져오기 가능) → 사이트맵 제출 | BWT | 운영자 계정 |
-| 6 | IndexNow 키 발급·환경변수 설정·키 파일 200 확인 → 1차 전체 제출(`--all`) | `scripts/indexnow.mjs` | 운영자 |
+| 6 | IndexNow 운영 루트 키 파일과 예약 실행 결과 확인 | Netlify Functions → indexnow-sync | — |
 | 7 | 대표 URL 20개 URL 검사(엔진별) → `search-evidence.json rows` 기록 | 콘솔 | — |
 | 8 | D+14 대시보드 갱신 | `npm run search:dashboard` | — |
 

@@ -1,0 +1,86 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { includePublishedPages, syncIndexNow } from '../netlify/lib/indexnow-sync.mjs';
+
+const site = 'https://jndsystem.kr';
+const yen = site + '/%EC%97%B0%EC%B2%9C/';
+const old = site + '/old/';
+const fixtureKey = 'fixture-key';
+const first = { deployId: '1'.repeat(24), fingerprintVersion: 2, pages: {
+  [site + '/']: 'a'.repeat(64), [old]: 'b'.repeat(64),
+} };
+const second = { ...first, deployId: '2'.repeat(24), pages: {
+  [site + '/']: 'a'.repeat(64), [yen]: 'c'.repeat(64),
+} };
+
+function fixture() {
+  let record = null;
+  let version = 0;
+  const posts = [];
+  const env = { deployId: first.deployId, http: 200, removalStatus: 308 };
+  const store = {
+    async getWithMetadata() { return structuredClone(record); },
+    async setJSON(_key, data, options) {
+      if (options.onlyIfNew ? record !== null : record?.etag !== options.onlyIfMatch) return { modified: false };
+      record = { data: structuredClone(data), etag: String(++version) };
+      return { etag: record.etag, modified: true };
+    },
+  };
+  const fetcher = async (url, options) => {
+    if (url === site + '/jnd-indexnow-deploy.txt') return new Response(env.deployId);
+    if (url === site + '/' + fixtureKey + '.txt') return new Response(fixtureKey);
+    if (url === old && options.method === 'HEAD') return new Response(null, { status: env.removalStatus });
+    if (url === yen && options.method === 'HEAD') return new Response(null, { headers: { 'content-type': 'text/html' } });
+    assert.equal(url, 'https://searchadvisor.naver.com/indexnow');
+    assert.equal(options.method, 'POST');
+    const body = JSON.parse(options.body);
+    assert.equal(body.host, 'jndsystem.kr');
+    assert.equal(body.key, fixtureKey);
+    posts.push(body.urlList);
+    return new Response(null, { status: env.http });
+  };
+  return { env, posts, run: snapshot => syncIndexNow({ snapshot, store, key: fixtureKey, fetcher }) };
+}
+
+test('IndexNow activates without resubmitting the live inventory and ignores an unpublished deploy', async () => {
+  const f = fixture();
+  assert.equal((await f.run(second)).status, 'not-published');
+  assert.equal((await f.run(first)).status, 'baseline-initialized');
+  assert.equal((await f.run(first)).status, 'unchanged');
+  assert.deepEqual(f.posts, []);
+});
+
+test('IndexNow posts new and verified moved URLs once across concurrent scheduled invocations', async () => {
+  const f = fixture();
+  await f.run(first);
+  f.env.deployId = second.deployId;
+  await Promise.all([f.run(second), f.run(second)]);
+  assert.deepEqual(f.posts, [[yen, old].sort()]);
+  assert.equal((await f.run(second)).status, 'unchanged');
+});
+
+test('IndexNow keeps failed POSTs and unverified removals pending across calls', async () => {
+  const f = fixture();
+  await f.run(first);
+  Object.assign(f.env, { deployId: second.deployId, http: 503, removalStatus: 200 });
+  await assert.rejects(f.run(second), /IndexNow response 503/);
+  f.env.http = 202;
+  const updated = await f.run(second);
+  assert.equal(updated.submitted, 1);
+  assert.equal(updated.pending, 1);
+  assert.equal((await f.run(second)).status, 'awaiting-live-urls');
+  f.env.removalStatus = 404;
+  assert.equal((await f.run(second)).submitted, 1);
+  assert.deepEqual(f.posts, [[yen], [yen], [old]]);
+});
+
+test('IndexNow detects published CMS changes and ignores private or metadata-only changes', () => {
+  const page = { path: '/guides/gd-cms/', title: '공개 글', body: '본문', status: 'published' };
+  const url = site + page.path;
+  const before = includePublishedPages(first, { page, draft: { ...page, path: '/guides/gd-draft/', status: 'draft' } });
+  assert.ok(before.pages[url]);
+  assert.equal(before.pages[site + '/guides/gd-draft/'], undefined);
+  assert.equal(includePublishedPages(first, { page: { ...page, updatedBy: 'editor', version: 4 } }).pages[url], before.pages[url]);
+  assert.notEqual(includePublishedPages(first, { page: { ...page, body: '수정 본문' } }).pages[url], before.pages[url]);
+  assert.equal(includePublishedPages(first, {}).pages[url], undefined);
+});

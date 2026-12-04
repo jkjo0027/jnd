@@ -3,7 +3,7 @@
 # 운영 문의는 CONTACT_MODE=live, CONTACT_NOTIFY_PROVIDER=netlify-forms와 Forms 이메일 수신 확인이 필요하다.
 # netlify/functions/purge-inquiries.mjs는 공개 배포에서 정해진 문의 백업 보유기간을 적용한다.
 [build]
-  command = "npm run build"
+  command = "npm run build && node scripts/prepare-indexnow.mjs"
   publish = ".next"
 
 [build.environment]
