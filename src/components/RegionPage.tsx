@@ -77,7 +77,7 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
   const installNote = installation ? consultationData[g.rid as keyof typeof consultationData]?.install : undefined;
   const installHand = installation && REGION_PAGES.find(r => r.path === installation.path);
   const installArticles = (installNote?.guides ?? []).map(handbookArticle).filter(a => !!a);
-  const editorial = g.province === 'gyeonggi' && g.service === 'repair'
+  const editorial: (typeof cityConsultation.r26 & { estimateNote?: string }) | undefined = g.province === 'gyeonggi' && g.service === 'repair'
     ? cityConsultation[g.rid as keyof typeof cityConsultation]
     : undefined;
   const questions = editorial?.faq ?? [...(hand?.faq || []), ...(installHand?.faq || [])]
@@ -253,7 +253,7 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                 {s.id === 's-parts' && <div className="related"><Link href="/services/sensor/">감지센서와 안전센서 점검</Link><Link href="/services/motor/">모터·컨트롤러 교체 판단</Link><Link href="/services/switch/">스위치·수신기 점검</Link></div>}
                 {s.id === 's-cost' && <Link href={g.service === 'install' ? '/services/install/' : '/services/repair/'}>{g.service === 'install' ? '실측과 설치 견적 범위' : '수리 비용과 작업 범위 확인'}</Link>}
                 {!!hand?.prepare.length && s.id === 's-cost' && (<><h3 style={{ margin: '24px 0 8px', fontSize: 'var(--fs-b)', fontWeight: 800 }}>상담 때 알려주시면 빨라요</h3><ul className="b">{hand.prepare.map(item => <li key={item}>{item}</li>)}</ul></>)}
-                {s.id === 's-cost' && !hand && preparation.length > 0 && <><h3 style={{ margin: '24px 0 8px', fontSize: 'var(--fs-b)', fontWeight: 800 }}>위 상황을 상담할 때 준비할 자료</h3><ul className="b">{preparation.map(item => <li key={item}>{item}</li>)}</ul><p className="ref-note">외부에서 확인할 수 있는 자료만 준비해 주세요. 장치를 열어야 알 수 있는 정보는 미확인으로 남겨도 됩니다.</p></>}
+                {s.id === 's-cost' && !hand && preparation.length > 0 && <><h3 style={{ margin: '24px 0 8px', fontSize: 'var(--fs-b)', fontWeight: 800 }}>위 상황을 상담할 때 준비할 자료</h3><ul className="b">{preparation.map(item => <li key={item}>{item}</li>)}</ul><p className="ref-note">{editorial?.estimateNote ?? '외부에서 확인할 수 있는 자료만 준비해 주세요. 장치를 열어야 알 수 있는 정보는 미확인으로 남겨도 됩니다.'}</p></>}
                 {s.id === 's-cost' && hand && hand.quoteFactors.length > 0 && <ul className="b">{hand.quoteFactors.map((e) => <li key={e}>{e}</li>)}</ul>}
                 {s.id === 's-record' && <>
                   <p className="b">기존 홈페이지 시공갤러리에 올렸던 {g.region.name} 현장 기록입니다. 현장마다 조건이 달라, 같은 사양이 맞는지는 실측 후 안내합니다.</p>
