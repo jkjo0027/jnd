@@ -7,7 +7,8 @@ import Icon from '@/components/Icon';
 import { pageMeta } from '@/lib/seo';
 import { CITIES } from '@/content/site-data';
 import { cityLink, cityAnchor, guLink, publicRegionPages } from '@/lib/links';
-import { regionById } from '@/lib/registry';
+import { isPublicPath, regionById } from '@/lib/registry';
+import { neighborhoodsFor, neighborhoodPath } from '@/content/local-neighborhoods';
 
 export const metadata: Metadata = pageMeta({
   title: '출장 지역 안내 | 서울·경기·충청 자동문 수리 출장 | 제이앤디시스템',
@@ -16,7 +17,13 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function Areas() {
-  const hrefs = Object.fromEntries(CITIES.map((c) => [c.c, { city: cityLink(c).href, gus: Object.fromEntries(c.gus.map((g) => [g.g, guLink(c, g.g).href])) }]));
+  const hrefs = Object.fromEntries(CITIES.map(c => {
+    const city = cityLink(c).href;
+    const places = c.regionId && c.p === '경기' ? neighborhoodsFor(c.regionId)
+      .map(({ name, group }) => ({ name, group, href: neighborhoodPath(city, name) }))
+      .filter(place => isPublicPath(place.href)) : [];
+    return [c.c, { city, places, gus: Object.fromEntries(c.gus.map(g => [g.g, guLink(c, g.g).href])) }];
+  }));
   const pub = publicRegionPages();
   return (
     <PublicShell>
