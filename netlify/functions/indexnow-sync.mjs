@@ -9,7 +9,8 @@ export default async function indexNow() {
   const content = await getStore({ name: 'jnd-cms-v1', consistency: 'strong' }).get('content-v1.json', { type: 'json' });
   const published = content?.published ?? {};
   const result = await syncIndexNow({
-    snapshot: includePublishedPages(snapshot, published), store, key: process.env.INDEXNOW_KEY || proof.key,
+    snapshot: includePublishedPages(snapshot, published), store,
+    key: process.env.INDEXNOW_KEY || proof.key, publicKey: proof.key,
   });
   console.log('[indexnow]', JSON.stringify({ deploy: snapshot.deployId, ...result }));
 }
