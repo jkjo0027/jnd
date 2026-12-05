@@ -15,6 +15,28 @@ export function casesForPartGroup(category: string) {
 
 // The link text explains which part of the case helps with the current decision.
 const evidenceByPage: Record<string, { slug: string; decision: string }[]> = {
+  '/guides/g02/': [
+    { slug: 'suwon-public-door-open-signal', decision: '수원 공공시설 후문은 아무도 버튼을 누르지 않아도 열린 채였습니다. 외부 무선스위치가 열림 신호를 계속 보내고 있어 해당 스위치를 교체했습니다.' },
+  ],
+  '/guides/g07/': [
+    { slug: 'pyeongtaek-closing-impact-encoder', decision: '평택 현장에서는 문이 끝에서 감속하지 않고 부딪혔습니다. 기사가 모터의 위치 신호 이상을 확인한 뒤 모터를 교체했습니다.' },
+    { slug: 'suwon-market-control-impact', decision: '수원 식자재마트에서는 닫힐 때 속도가 느렸고 열릴 때 끝에서 충격이 났습니다. 두 방향을 따로 시험해 컨트롤러를 교체한 기록입니다.' },
+  ],
+  '/guides/g10/': [
+    { slug: 'ansan-hanjin-backup-addition', decision: '안산 상가는 정전에 대비해 정상 작동하던 출입문에 소방배터리를 추가했습니다. 기존 전원과 컨트롤러, 안팎 무선스위치를 점검하고 구동부는 유지했습니다.' },
+  ],
+  '/guides/g16/': [
+    { slug: 'byeongjeom-apartment-motor-vibration', decision: '병점 아파트에서는 문이 움직일수록 마찰음과 진동이 커졌습니다. 레일·롤러와 벨트 장력을 확인한 뒤 소음이 나는 모터를 교체했습니다.' },
+    { slug: 'incheon-error4-idler-pulley', decision: '인천 공공시설에서는 오류 4가 뜨고 문이 멈췄지만 모터는 유지했습니다. 실제로 파손된 부품은 벨트가 돌아가는 종동풀리였습니다.' },
+  ],
+  '/services/motor/': [
+    { slug: 'uiwang-startup-controller', decision: '의왕 빌라에서는 전원이 들어와도 초기 설정이 끝나지 않았습니다. 현장 점검으로 범위를 좁혀 컨트롤러 한 개를 교체했습니다.' },
+    { slug: 'ansan-apartment-three-components', decision: '안산 단원구 공동현관은 노후 부품의 잔고장이 반복됐습니다. 컨트롤러·모터·트랜스를 함께 교체한 범위를 기록했습니다.' },
+  ],
+  '/services/switch/': [
+    { slug: 'hwaseong-proximity-button-response', decision: '화성 건물 주출입구는 손을 여러 번 움직여야 문이 열렸습니다. 본체와 컨트롤러 상태를 확인하고 반응이 약한 근접터치를 교체했습니다.' },
+    { slug: 'pyeongtaek-arcade-remote-and-touch', decision: '평택 매장에서는 안팎 버튼의 신호가 불안정했고 리모컨 조작도 필요했습니다. 두 조건에 맞춰 TC-2500 스위치 구성으로 교체했습니다.' },
+  ],
   '/services/repair/': [
     { slug: 'yongin-cafe-inside-wireless', decision: '실내 버튼에서만 간헐적으로 열리지 않을 때, 문제가 있는 입력 장치를 찾아 교체한 사례입니다.' },
     { slug: 'nowon-dormitory-direction-e6', decision: '방향 설정 실패와 시험 중 새로 나타난 오류를 구분해 컨트롤러와 모터를 차례로 점검한 사례입니다.' },
