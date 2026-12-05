@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import receipt from '../netlify/lib/bing-receipt-20261205.json' with { type: 'json' };
 import { includePublishedPages, syncIndexNow } from '../netlify/lib/indexnow-sync.mjs';
 
 const site = 'https://jndsystem.kr';
@@ -13,11 +14,11 @@ const second = { ...first, deployId: '2'.repeat(24), pages: {
   [site + '/']: 'a'.repeat(64), [yen]: 'c'.repeat(64),
 } };
 
-function fixture() {
-  let record = null;
+function fixture(initial = null) {
+  let record = initial;
   let version = 0;
   const posts = [];
-  const env = { deployId: first.deployId, http: 200, removalStatus: 308 };
+  const env = { deployId: first.deployId, http: 200, removalStatus: 308, proof: fixtureKey };
   const store = {
     async getWithMetadata() { return structuredClone(record); },
     async setJSON(_key, data, options) {
@@ -28,7 +29,8 @@ function fixture() {
   };
   const fetcher = async (url, options) => {
     if (url === site + '/jnd-indexnow-deploy.txt') return new Response(env.deployId);
-    if (url === site + '/' + fixtureKey + '.txt') return new Response(fixtureKey);
+    if (url === site + '/stale-env-key.txt') return new Response('missing', { status: 404 });
+    if (url === site + '/' + fixtureKey + '.txt') return new Response(env.proof);
     if (url === old && options.method === 'HEAD') return new Response(null, { status: env.removalStatus });
     if (url === yen && options.method === 'HEAD') return new Response(null, { headers: { 'content-type': 'text/html' } });
     assert.equal(url, 'https://searchadvisor.naver.com/indexnow');
@@ -39,8 +41,21 @@ function fixture() {
     posts.push(body.urlList);
     return new Response(null, { status: env.http });
   };
-  return { env, posts, run: snapshot => syncIndexNow({ snapshot, store, key: fixtureKey, fetcher }) };
+  return { env, posts, run: (snapshot, key = fixtureKey) => syncIndexNow({ snapshot, store, key, publicKey: fixtureKey, fetcher }) };
 }
+
+test('uses the published root proof when the configured key is stale, and sends each change once', async () => {
+  const f = fixture();
+  await f.run(first);
+  f.env.deployId = second.deployId;
+  f.env.proof = 'different file contents';
+  await assert.rejects(f.run(second, 'stale-env-key'), /ownership file/);
+  assert.deepEqual(f.posts, []);
+  f.env.proof = fixtureKey;
+  assert.equal((await f.run(second, 'stale-env-key')).status, 'accepted');
+  assert.equal((await f.run(second, 'stale-env-key')).status, 'unchanged');
+  assert.deepEqual(f.posts, [[yen, old].sort()]);
+});
 
 test('IndexNow activates without resubmitting the live inventory and ignores an unpublished deploy', async () => {
   const f = fixture();
@@ -83,4 +98,18 @@ test('IndexNow detects published CMS changes and ignores private or metadata-onl
   assert.equal(includePublishedPages(first, { page: { ...page, updatedBy: 'editor', version: 4 } }).pages[url], before.pages[url]);
   assert.notEqual(includePublishedPages(first, { page: { ...page, body: '수정 본문' } }).pages[url], before.pages[url]);
   assert.equal(includePublishedPages(first, {}).pages[url], undefined);
+});
+
+test('reconciles all 87 direct receipts without a POST, then submits only later changes', async () => {
+  assert.equal(Object.keys(receipt.pages).length, 87);
+  const pages = { ...receipt.pages, ...first.pages };
+  const snapshot = { ...first, pages };
+  const f = fixture({ data: { pages: first.pages, fingerprintVersion: receipt.fingerprintVersion }, etag: '0' });
+  const runs = await Promise.all([f.run(snapshot), f.run(snapshot)]);
+  assert.ok(runs.some(result => result.status === 'direct-receipts-applied' && result.matched === 87));
+  assert.equal((await f.run(snapshot)).status, 'unchanged');
+  assert.deepEqual(f.posts, []);
+  const other = { ...snapshot, pages: { ...pages, [yen]: 'd'.repeat(64) } };
+  await f.run(other);
+  assert.deepEqual(f.posts, [[yen]]);
 });
