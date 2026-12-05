@@ -1,10 +1,12 @@
 import { createHash } from 'node:crypto';
+import bingReceipt from './bing-receipt-20261205.json' with { type: 'json' };
 
 const site = 'https://jndsystem.kr';
 const marker = site + '/jnd-indexnow-deploy.txt';
 const endpoint = 'https://searchadvisor.naver.com/indexnow';
 const checkpoint = 'published-content';
 const batchSize = 200;
+const receiptId = 'bing-direct-20261205';
 
 export function includePublishedPages(snapshot, entries) {
   const pages = { ...snapshot.pages };
@@ -57,7 +59,17 @@ async function liveCandidates(urls, currentPages, fetcher) {
   return ready.sort();
 }
 
-export async function syncIndexNow({ snapshot, store, key, fetcher = fetch, now = Date.now }) {
+async function verifyRootKey(keys, request) {
+  for (const key of new Set(keys)) {
+    if (!/^[A-Za-z0-9-]{8,128}$/u.test(key ?? '')) continue;
+    const keyLocation = site + '/' + key + '.txt';
+    const proof = await request(keyLocation, { redirect: 'error', signal: AbortSignal.timeout(4000) });
+    if (proof.ok && (await proof.text()).trim() === key) return { key, keyLocation };
+  }
+  throw new Error('Live IndexNow ownership file is unavailable.');
+}
+
+export async function syncIndexNow({ snapshot, store, key, publicKey, fetcher = fetch, now = Date.now }) {
   if (!/^[a-f\d]{24}$/u.test(snapshot.deployId) || !validPages(snapshot.pages)) return { status: 'inactive' };
   const deadline = AbortSignal.timeout(22000);
   const request = (url, options) => fetcher(url, {
@@ -68,7 +80,7 @@ export async function syncIndexNow({ snapshot, store, key, fetcher = fetch, now 
   const saved = await store.getWithMetadata(checkpoint, { type: 'json' });
   if (!saved) {
     const result = await store.setJSON(checkpoint, {
-      pages: snapshot.pages, fingerprintVersion: snapshot.fingerprintVersion,
+      pages: snapshot.pages, fingerprintVersion: snapshot.fingerprintVersion, appliedReceipt: receiptId,
     }, { onlyIfNew: true });
     return { status: result.modified ? 'baseline-initialized' : 'busy', submitted: 0 };
   }
@@ -78,11 +90,26 @@ export async function syncIndexNow({ snapshot, store, key, fetcher = fetch, now 
     throw new Error('IndexNow snapshot version differs from its checkpoint. Review the last published baseline.');
   }
   if (previous.lockUntil > now() || previous.retryAt > now()) return { status: 'waiting' };
+  // Reconcile the Bing receipts once, under the same optimistic lock as a send.
+  // A later content change, removal, or restoration must still be announced.
+  if (previous.appliedReceipt !== receiptId && snapshot.fingerprintVersion === bingReceipt.fingerprintVersion) {
+    const pages = { ...previous.pages };
+    let matched = 0;
+    for (const [url, hash] of Object.entries(bingReceipt.pages)) {
+      if (snapshot.pages[url] === hash) {
+        pages[url] = hash;
+        matched++;
+      }
+    }
+    const result = await store.setJSON(checkpoint, {
+      ...previous, pages, appliedReceipt: receiptId,
+    }, { onlyIfMatch: saved.etag });
+    return { status: result.modified ? 'direct-receipts-applied' : 'busy', matched, submitted: 0 };
+  }
   const changed = Object.keys(snapshot.pages).filter(url => previous.pages[url] !== snapshot.pages[url]).sort();
   const removed = Object.keys(previous.pages).filter(url => !Object.hasOwn(snapshot.pages, url)).sort();
   const pending = [...changed, ...removed];
   if (!pending.length) return { status: 'unchanged', submitted: 0 };
-  if (!/^[A-Za-z0-9-]{8,128}$/u.test(key ?? '')) throw new Error('IndexNow key is invalid.');
 
   const lock = await store.setJSON(checkpoint, { ...previous, lockUntil: now() + 120000 }, { onlyIfMatch: saved.etag });
   if (!lock.modified) return { status: 'busy' };
@@ -90,16 +117,14 @@ export async function syncIndexNow({ snapshot, store, key, fetcher = fetch, now 
   let acknowledged = previous.pages;
   let retryAt = 0;
   try {
-    const keyLocation = site + '/' + key + '.txt';
-    const proof = await request(keyLocation, { redirect: 'error', signal: AbortSignal.timeout(4000) });
-    if (!proof.ok || (await proof.text()).trim() !== key) throw new Error('Live IndexNow ownership file is unavailable.');
+    const ownership = await verifyRootKey([key, publicKey], request);
     const urls = await liveCandidates(pending.slice(0, batchSize), snapshot.pages, request);
     if (!urls.length) return { status: 'awaiting-live-urls', pending: pending.length };
     if (!await matchesProduction(snapshot, request)) return { status: 'superseded', submitted: 0 };
     const result = await request(endpoint, {
       method: 'POST',
       headers: { 'content-type': 'application/json; charset=utf-8' },
-      body: JSON.stringify({ host: 'jndsystem.kr', key, keyLocation, urlList: urls }),
+      body: JSON.stringify({ host: 'jndsystem.kr', ...ownership, urlList: urls }),
       signal: AbortSignal.timeout(6000),
       redirect: 'error',
     });
@@ -117,7 +142,7 @@ export async function syncIndexNow({ snapshot, store, key, fetcher = fetch, now 
     return { status: 'accepted', http: result.status, submitted: urls.length, pending: pending.length - urls.length };
   } finally {
     const completed = await store.setJSON(checkpoint, {
-      pages: acknowledged, fingerprintVersion: snapshot.fingerprintVersion, retryAt,
+      ...previous, pages: acknowledged, lockUntil: 0, retryAt,
     }, { onlyIfMatch: lock.etag });
     if (!completed.modified) throw new Error('IndexNow checkpoint changed before the run could save its result.');
   }
