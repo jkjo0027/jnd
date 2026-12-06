@@ -13,6 +13,8 @@ import partPhotoOverrides from '@/content/part-photo-overrides.json';
 import { faqJsonLd } from '@/seo/entity-jsonld';
 import '../../../handbook/handbook.css';
 
+import { comparisons, comparisonPath } from '@/content/catalog-comparisons';
+
 type Editorial = {
   lead: string;
   decision: string;
@@ -73,6 +75,7 @@ export default async function CatalogPartPage({ params }: Props) {
   const variants = comparison?.alternatives.length
     ? comparison.alternatives.flatMap(peer => publicParts.filter(item => item.id === peer))
     : partVariants(part).slice(0, 2);
+  const relatedPairs = comparisons.filter(item => item.left.id === id || item.right.id === id);
   const brand = part.brand;
   const photo = localPartPhoto[id] ?? part.photo;
   const description = answerSummary(editorial?.lead ?? comparison?.check ?? `${part.title}의 제품 표기를 확인하세요.`,
@@ -142,6 +145,10 @@ export default async function CatalogPartPage({ params }: Props) {
           <Link href={partPath(peer.id)}>{peer.title}</Link>
         </li>)}</ul>
       </section>}
+      {relatedPairs.length > 0 && <section><h2>다른 부품과 사양 비교</h2><ul>{relatedPairs.map(pair => {
+        const peer = pair.left.id === id ? pair.right : pair.left;
+        return <li key={pair.slug}><Link href={comparisonPath(pair.slug)}>{peer.title}와 비교</Link></li>;
+      })}</ul></section>}
       <div className="handbook-links">
         <Link href={`/equipment/#parts-${part.category}`}>{group.title} 선택 기준과 목록</Link>
         {guide && <Link href={handbookPath(guide.slug)}>{guide.title}</Link>}
