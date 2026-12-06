@@ -23,6 +23,7 @@ ids.add('EQ-index');
 for (const { slug } of JSON.parse(read('src/content/equipment-models.json')).items) ids.add('EQ-' + slug);
 for (const { id } of JSON.parse(read('src/content/parts-catalog.json'))) ids.add('EQ-part-' + id);
 for (const { slug } of JSON.parse(read('src/content/branch-cases.json'))) ids.add('CASE-' + slug);
+for (const pair of JSON.parse(read('src/content/part-comparison-pairs.json'))) ids.add('EQ-compare-' + pair.join('-'));
 const out = { generatedAt: new Date().toISOString().slice(0, 10), pageIds: [...ids].sort() };
 fs.writeFileSync(path.join(ROOT, 'data/registry/content-manifest.json'), JSON.stringify(out, null, 1) + '\n');
 console.log(`[content-manifest] ${ids.size} pageIds`);

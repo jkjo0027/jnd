@@ -35,7 +35,18 @@ const guideLinks = new Map(
   [...src.guides.matchAll(/^  (g\d+): '([a-z0-9-]+)',$/gm)].map(([, id, slug]) => [slug, id])
 );
 const block = (text, idKey, id) => { const i = text.indexOf(`${idKey}: '${id}'`); if (i < 0) return ''; const j = text.indexOf('\n  }),', i); return text.slice(i, j < 0 ? i + 4000 : j); };
+const catalog = new Map(JSON.parse(R('src/content/parts-catalog.json')).map(p => [p.id, p]));
+const equipmentNotes = JSON.parse(R('src/content/part-editorial.json'));
+const pairs = JSON.parse(R('src/content/part-comparison-pairs.json'));
 const sourceFor = (r) => {
+  if (r.pageId.startsWith('EQ-compare-')) {
+    const ids = r.pageId.slice('EQ-compare-'.length).split('-');
+    return JSON.stringify(ids.map(id => [catalog.get(id), equipmentNotes[id]])) + tpl('src/app/equipment/compare/[pair]/page.tsx') + tpl('src/content/catalog-comparisons.ts');
+  }
+  if (r.pageId.startsWith('EQ-part-')) {
+    const id = r.pageId.slice('EQ-part-'.length);
+    return JSON.stringify([catalog.get(id), equipmentNotes[id], pairs.filter(pair => pair.includes(id))]) + tpl('src/app/equipment/parts/[id]/page.tsx');
+  }
   if (r.type === 'handbook') {
     const slug = r.path.split('/').filter(Boolean).at(-1);
     const article = handbook.articles.find((a) => a.slug === slug);
