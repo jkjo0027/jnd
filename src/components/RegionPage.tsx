@@ -213,7 +213,7 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                 {s.id === 'repair-scope' && serviceDecision && <GyeonggiServiceDecision decision={serviceDecision} />}
                 {s.id === 'neighborhoods' && neighborhoodGroups.map(group => <div key={group} id={group}>
                   <h3>{g.rid === 'r53' ? `${group} 생활권` : group}</h3>
-                  <div className="region-photos">{neighborhoods.filter(r => r.group === group).map(r => <RegionPhotoCard key={r.name} path={neighborhoodPath(g.path, r.name)} title={r.name} />)}</div>
+                  <div className="region-photos">{neighborhoods.filter(r => r.group === group).map(r => <RegionPhotoCard key={r.name} path={neighborhoodPath(g.path, r.name)} title={r.name} detail={r.topic} />)}</div>
                 </div>)}
                 {s.id === 'local-cases' && <>
                   <div className="region-photos">{cityCases.map(c => <RegionPhotoCard key={c.slug} path={c.href} title={c.title} detail={c.work} />)}</div>
