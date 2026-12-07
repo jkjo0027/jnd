@@ -95,7 +95,7 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
         { name: cityName, path: cityPath }, { name: local.name, path },
       ]} schema={{ name: title, description: lead, entities: [{
         '@type': 'Service', '@id': abs(path) + '#service', name: title, description: lead, url: abs(path),
-        provider: { '@id': ORGANIZATION_ID }, areaServed: { '@type': 'AdministrativeArea', name: serviceArea },
+        provider: { '@id': ORGANIZATION_ID }, areaServed: { '@type': ['동탄', '병점', '세교지구'].includes(local.name) ? 'Place' : 'AdministrativeArea', name: serviceArea },
       }] }} />
       <h1>{title}</h1>
       <p id="repair" className="lede">{lead}</p>
@@ -121,6 +121,10 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
       </section>}
       <h2 id="install">{local.site}에서 설치할 때 무엇을 확인하나요?</h2>
       <p className="a">{local.install}</p>
+      {local.intakeQuestion && <section>
+        <h2>{local.intakeQuestion.question}</h2>
+        <p>{local.intakeQuestion.answer}</p>
+      </section>}
       {guides.length > 0 && <section><h2>{local.site}에서 점검 내용을 어떻게 남기나요?</h2>
         {consultation && <article>
           <h3>{consultation[0]}</h3>
@@ -135,7 +139,7 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
           </>}
         </article>)}
       </section>}
-      <p><Link href={`${cityPath}#neighborhoods`}>{cityName} 전체 읍·면·동 자동문 출장 안내</Link></p>
+      <p><Link href={`${cityPath}#neighborhoods`}>{cityName} {region.regionId === 'r48' || region.regionId === 'r53' ? '전체 읍·면·동' : '세부 지역별'} 자동문 출장 안내</Link></p>
       {sameGroup.length > 0 && <section>
         <h2>{local.group}의 다른 출장 지역</h2>
         <ul>{sameGroup.map(item => <li key={item.href}><Link href={item.href}>{item.name} 수리·설치 안내</Link> · {item.site}</li>)}</ul>

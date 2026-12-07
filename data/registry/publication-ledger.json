@@ -11,7 +11,7 @@
    "지역목록"
   ]
  },
- "updatedAt": "2026-12-06",
+ "updatedAt": "2026-12-07T19:54:56.317Z",
  "records": [
   {
    "pageId": "C-home",
@@ -62307,6 +62307,1887 @@
    "reviewNotes": {
     "audit": "2026-12-06",
     "why": "두 상품의 원자료에서 용도·구성·모델 식별 항목을 대조함."
+   }
+  },
+  {
+   "pageId": "R26-local-설악면",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "가평 설악면 자동문 수리·설치 · 비 온 뒤 되열리는 문",
+   "aliases": [],
+   "path": "/가평/설악면/",
+   "parent": "/가평/",
+   "relatedIds": [
+    "R26-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "가평 서비스 권역의 처마가 있는 가게 입구 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/가평/설악면/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "가평 서비스 권역의 처마가 있는 가게 입구 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R27-local-대화동",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "고양 대화동 자동문 수리·설치 · 행사 철수 뒤 닫히지 않는 문",
+   "aliases": [],
+   "path": "/고양/대화동/",
+   "parent": "/고양/",
+   "relatedIds": [
+    "R27-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "고양 서비스 권역의 일산 전시장 주변 행사 시설 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/고양/대화동/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "고양 서비스 권역의 일산 전시장 주변 행사 시설 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R28-local-별양동",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "과천 별양동 자동문 수리·설치 · 승인음 이후 잠긴 출입문",
+   "aliases": [],
+   "path": "/과천/별양동/",
+   "parent": "/과천/",
+   "relatedIds": [
+    "R28-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "과천 서비스 권역의 카드로 진입하는 업무시설 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/과천/별양동/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "과천 서비스 권역의 카드로 진입하는 업무시설 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R29-local-소하동",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224441317007"
+   ],
+   "primaryIntent": "광명 소하동 자동문 수리·설치 · 멈춤과 롤러 소음",
+   "aliases": [],
+   "path": "/광명/소하동/",
+   "parent": "/광명/",
+   "relatedIds": [
+    "R29-repair",
+    "C-install",
+    "C-repair",
+    "CASE-gwangmyeong-stop-with-roller-noise"
+   ],
+   "coverageEvidence": "광명 서비스 권역의 업무시설 운반 통로 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224441317007"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224441317007"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/광명/소하동/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "광명 서비스 권역의 업무시설 운반 통로 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결."
+   }
+  },
+  {
+   "pageId": "R30-local-태전동",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "경기광주 태전동 자동문 수리·설치 · 바닥 마감 뒤 유리 하단 간섭",
+   "aliases": [],
+   "path": "/경기광주/태전동/",
+   "parent": "/경기광주/",
+   "relatedIds": [
+    "R30-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "경기광주 서비스 권역의 인테리어 공사 중인 점포 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/경기광주/태전동/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "경기광주 서비스 권역의 인테리어 공사 중인 점포 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R31-local-갈매동",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "구리 갈매동 자동문 수리·설치 · 차량 게이트와 보행문 접수",
+   "aliases": [],
+   "path": "/구리/갈매동/",
+   "parent": "/구리/",
+   "relatedIds": [
+    "R31-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "구리 서비스 권역의 단지의 보행자 출입구 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/구리/갈매동/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "구리 서비스 권역의 단지의 보행자 출입구 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R32-local-금정동",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "군포 금정동 자동문 수리·설치 · 문이 닫히기 시작하는 시점",
+   "aliases": [],
+   "path": "/군포/금정동/",
+   "parent": "/군포/",
+   "relatedIds": [
+    "R32-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "군포 서비스 권역의 역세권 점포 입구 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/군포/금정동/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "군포 서비스 권역의 역세권 점포 입구 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R33-local-양촌읍",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "김포 양촌읍 자동문 수리·설치 · 장갑을 낀 작업자의 개문 버튼",
+   "aliases": [],
+   "path": "/김포/양촌읍/",
+   "parent": "/김포/",
+   "relatedIds": [
+    "R33-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "김포 서비스 권역의 교대근무 작업장 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/김포/양촌읍/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "김포 서비스 권역의 교대근무 작업장 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R34-local-화도읍",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "남양주 화도읍 자동문 수리·설치 · 포장 가구가 지나갈 유효 폭",
+   "aliases": [],
+   "path": "/남양주/화도읍/",
+   "parent": "/남양주/",
+   "relatedIds": [
+    "R34-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "남양주 서비스 권역의 가구를 반출하는 매장 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/남양주/화도읍/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "남양주 서비스 권역의 가구를 반출하는 매장 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R35-local-보산동",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "동두천 보산동 자동문 수리·설치 · 간판 점등과 빈 입구의 열림",
+   "aliases": [],
+   "path": "/동두천/보산동/",
+   "parent": "/동두천/",
+   "relatedIds": [
+    "R35-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "동두천 서비스 권역의 저녁에 조명이 켜지는 매장 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/동두천/보산동/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "동두천 서비스 권역의 저녁에 조명이 켜지는 매장 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R36-local-오정동",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "부천 오정동 자동문 수리·설치 · 두 문 중 멈춘 쪽 구분",
+   "aliases": [],
+   "path": "/부천/오정동/",
+   "parent": "/부천/",
+   "relatedIds": [
+    "R36-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "부천 서비스 권역의 생산동과 사무동 연결 통로 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/부천/오정동/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "부천 서비스 권역의 생산동과 사무동 연결 통로 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R37-local-수정구",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224414552794"
+   ],
+   "primaryIntent": "성남 수정구 자동문 수리·설치 · TC-500 상부 감지 점검",
+   "aliases": [],
+   "path": "/성남/수정구/",
+   "parent": "/성남/",
+   "relatedIds": [
+    "R37-repair",
+    "C-install",
+    "C-repair",
+    "CASE-seongnam-public-tc500"
+   ],
+   "coverageEvidence": "성남 서비스 권역의 공공시설 출입구 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224414552794"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224414552794"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/성남/수정구/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "성남 서비스 권역의 공공시설 출입구 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결."
+   }
+  },
+  {
+   "pageId": "R38-local-평동",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224488109813"
+   ],
+   "primaryIntent": "수원 평동 자동문 수리·설치 · 신규 슬라이딩 도어 실측",
+   "aliases": [],
+   "path": "/수원/평동/",
+   "parent": "/수원/",
+   "relatedIds": [
+    "R38-repair",
+    "C-install",
+    "C-repair",
+    "CASE-suwon-office-new-sliding-door"
+   ],
+   "coverageEvidence": "수원 서비스 권역의 인테리어 중인 사무실 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224488109813"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224488109813"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/수원/평동/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "수원 서비스 권역의 인테리어 중인 사무실 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결."
+   }
+  },
+  {
+   "pageId": "R38-local-금곡동",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224299957853"
+   ],
+   "primaryIntent": "수원 금곡동 자동문 수리·설치 · 기존 미닫이문 자동화",
+   "aliases": [],
+   "path": "/수원/금곡동/",
+   "parent": "/수원/",
+   "relatedIds": [
+    "R38-repair",
+    "C-install",
+    "C-repair",
+    "CASE-suwon-academy-door-remodel"
+   ],
+   "coverageEvidence": "수원 서비스 권역의 학원 출입구 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224299957853"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224299957853"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/수원/금곡동/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "수원 서비스 권역의 학원 출입구 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결."
+   }
+  },
+  {
+   "pageId": "R38-local-팔달구",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224385609700"
+   ],
+   "primaryIntent": "수원 팔달구 자동문 수리·설치 · 매장 밖 유선 버튼 미응답",
+   "aliases": [],
+   "path": "/수원/팔달구/",
+   "parent": "/수원/",
+   "relatedIds": [
+    "R38-repair",
+    "C-install",
+    "C-repair",
+    "CASE-suwon-bakery-outside-switch"
+   ],
+   "coverageEvidence": "수원 서비스 권역의 베이커리 출입구 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224385609700"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224385609700"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/수원/팔달구/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "수원 서비스 권역의 베이커리 출입구 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결."
+   }
+  },
+  {
+   "pageId": "R38-local-장안구",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224292351649"
+   ],
+   "primaryIntent": "수원 장안구 자동문 수리·설치 · 마감 뒤 후문이 열린 채 멈춤",
+   "aliases": [],
+   "path": "/수원/장안구/",
+   "parent": "/수원/",
+   "relatedIds": [
+    "R38-repair",
+    "C-install",
+    "C-repair",
+    "CASE-suwon-public-door-open-signal"
+   ],
+   "coverageEvidence": "수원 서비스 권역의 공공시설 후문 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224292351649"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224292351649"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/수원/장안구/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "수원 서비스 권역의 공공시설 후문 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결."
+   }
+  },
+  {
+   "pageId": "R38-local-영통구",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224462041399"
+   ],
+   "primaryIntent": "수원 영통구 자동문 수리·설치 · PS-100 근접터치 반응",
+   "aliases": [],
+   "path": "/수원/영통구/",
+   "parent": "/수원/",
+   "relatedIds": [
+    "R38-repair",
+    "C-install",
+    "C-repair",
+    "CASE-suwon-industrial-center-ps100"
+   ],
+   "coverageEvidence": "수원 서비스 권역의 지식산업센터 업무 출입구 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224462041399"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224462041399"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/수원/영통구/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "수원 서비스 권역의 지식산업센터 업무 출입구 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결."
+   }
+  },
+  {
+   "pageId": "R39-local-정왕동",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "시흥 정왕동 자동문 수리·설치 · 카트 충돌과 안전빔 차폐",
+   "aliases": [],
+   "path": "/시흥/정왕동/",
+   "parent": "/시흥/",
+   "relatedIds": [
+    "R39-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "시흥 서비스 권역의 대차가 지나는 작업장 문 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/시흥/정왕동/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "시흥 서비스 권역의 대차가 지나는 작업장 문 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R40-local-상록구",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224326998861"
+   ],
+   "primaryIntent": "안산 상록구 자동문 수리·설치 · 태성 E3와 바닥 끌림",
+   "aliases": [],
+   "path": "/안산/상록구/",
+   "parent": "/안산/",
+   "relatedIds": [
+    "R40-repair",
+    "C-install",
+    "C-repair",
+    "CASE-ansan-e3-floor-drag"
+   ],
+   "coverageEvidence": "안산 서비스 권역의 음식점 슬라이딩 자동문 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224326998861"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224326998861"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/안산/상록구/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "안산 서비스 권역의 음식점 슬라이딩 자동문 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결."
+   }
+  },
+  {
+   "pageId": "R41-local-공도읍",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "안성 공도읍 자동문 수리·설치 · 하역 차량과 보행자 감지 구분",
+   "aliases": [],
+   "path": "/안성/공도읍/",
+   "parent": "/안성/",
+   "relatedIds": [
+    "R41-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "안성 서비스 권역의 보행 출입이 있는 창고 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/안성/공도읍/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "안성 서비스 권역의 보행 출입이 있는 창고 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R42-local-만안구",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224285319849"
+   ],
+   "primaryIntent": "안양 만안구 자동문 수리·설치 · 롤러 파손으로 유리가 바닥에 닿을 때",
+   "aliases": [],
+   "path": "/안양/만안구/",
+   "parent": "/안양/",
+   "relatedIds": [
+    "R42-repair",
+    "C-install",
+    "C-repair",
+    "CASE-anyang-roller-floor-contact"
+   ],
+   "coverageEvidence": "안양 서비스 권역의 공동현관 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224285319849"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224285319849"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/안양/만안구/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "안양 서비스 권역의 공동현관 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결."
+   }
+  },
+  {
+   "pageId": "R43-local-광적면",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "양주 광적면 자동문 수리·설치 · 적재 높이에 따라 반복되는 되열림",
+   "aliases": [],
+   "path": "/양주/광적면/",
+   "parent": "/양주/",
+   "relatedIds": [
+    "R43-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "양주 서비스 권역의 자재 적재 작업장 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/양주/광적면/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "양주 서비스 권역의 자재 적재 작업장 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R44-local-서종면",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "양평 서종면 자동문 수리·설치 · 맞바람이 불 때만 닫힘 불량",
+   "aliases": [],
+   "path": "/양평/서종면/",
+   "parent": "/양평/",
+   "relatedIds": [
+    "R44-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "양평 서비스 권역의 외부 테라스와 연결된 상가 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/양평/서종면/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "양평 서비스 권역의 외부 테라스와 연결된 상가 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R45-local-가남읍",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "여주 가남읍 자동문 수리·설치 · 대차 통과 후 하부 걸림",
+   "aliases": [],
+   "path": "/여주/가남읍/",
+   "parent": "/여주/",
+   "relatedIds": [
+    "R45-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "여주 서비스 권역의 물류시설 상차 통로 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/여주/가남읍/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "여주 서비스 권역의 물류시설 상차 통로 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R46-local-전곡읍",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "연천 전곡읍 자동문 수리·설치 · 간헐 고장을 다시 찾는 접수 기록",
+   "aliases": [],
+   "path": "/연천/전곡읍/",
+   "parent": "/연천/",
+   "relatedIds": [
+    "R46-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "연천 서비스 권역의 대로변 점포 출입구 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/연천/전곡읍/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "연천 서비스 권역의 대로변 점포 출입구 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R47-local-세교지구",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224359251456"
+   ],
+   "primaryIntent": "오산 세교지구 자동문 수리·설치 · 상가 인테리어와 출입통제 설치 순서",
+   "aliases": [],
+   "path": "/오산/세교지구/",
+   "parent": "/오산/",
+   "relatedIds": [
+    "R47-repair",
+    "C-install",
+    "C-repair",
+    "CASE-osan-store-entry-system"
+   ],
+   "coverageEvidence": "오산 서비스 권역의 신규 점포 출입구 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224359251456"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224359251456"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/오산/세교지구/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "오산 서비스 권역의 신규 점포 출입구 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결."
+   }
+  },
+  {
+   "pageId": "R49-local-오전동",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224400773408"
+   ],
+   "primaryIntent": "의왕 오전동 자동문 수리·설치 · 초기 동작을 마치지 못하는 제어기",
+   "aliases": [],
+   "path": "/의왕/오전동/",
+   "parent": "/의왕/",
+   "relatedIds": [
+    "R49-repair",
+    "C-install",
+    "C-repair",
+    "CASE-uiwang-startup-controller"
+   ],
+   "coverageEvidence": "의왕 서비스 권역의 빌라 공동현관 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224400773408"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224400773408"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/의왕/오전동/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "의왕 서비스 권역의 빌라 공동현관 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결."
+   }
+  },
+  {
+   "pageId": "R50-local-민락동",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "의정부 민락동 자동문 수리·설치 · 대기 줄 때문에 열린 채인 문",
+   "aliases": [],
+   "path": "/의정부/민락동/",
+   "parent": "/의정부/",
+   "relatedIds": [
+    "R50-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "의정부 서비스 권역의 학원과 상가가 쓰는 공용 입구 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/의정부/민락동/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "의정부 서비스 권역의 학원과 상가가 쓰는 공용 입구 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R51-local-부발읍",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "이천 부발읍 자동문 수리·설치 · 하역 동선과 보행문 번호 구분",
+   "aliases": [],
+   "path": "/이천/부발읍/",
+   "parent": "/이천/",
+   "relatedIds": [
+    "R51-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "이천 서비스 권역의 하역장 보행 출입동 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/이천/부발읍/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "이천 서비스 권역의 하역장 보행 출입동 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R52-local-문발동",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "파주 문발동 자동문 수리·설치 · 종이 대차가 지나는 문틀과 레일",
+   "aliases": [],
+   "path": "/파주/문발동/",
+   "parent": "/파주/",
+   "relatedIds": [
+    "R52-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "파주 서비스 권역의 출판·인쇄시설 반입구 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/파주/문발동/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "파주 서비스 권역의 출판·인쇄시설 반입구 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R54-local-가산면",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "포천 가산면 자동문 수리·설치 · 바닥 보수 뒤 공장문 마찰",
+   "aliases": [],
+   "path": "/포천/가산면/",
+   "parent": "/포천/",
+   "relatedIds": [
+    "R54-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "포천 서비스 권역의 제조시설 출입구 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/포천/가산면/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "포천 서비스 권역의 제조시설 출입구 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R55-local-감일동",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "primaryIntent": "하남 감일동 자동문 수리·설치 · 로비 두 문이 연달아 열릴 때",
+   "aliases": [],
+   "path": "/하남/감일동/",
+   "parent": "/하남/",
+   "relatedIds": [
+    "R55-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "하남 서비스 권역의 공동현관 방풍실 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/하남/감일동/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "하남 서비스 권역의 공동현관 방풍실 상담 기준 및 설치 준비. 현장 방문·실적을 주장하지 않는 시설별 사전 안내."
+   }
+  },
+  {
+   "pageId": "R56-local-동탄",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224469979181",
+    "https://blog.naver.com/post8644/224448759981"
+   ],
+   "primaryIntent": "화성 동탄 자동문 수리·설치 · 주행 롤러와 안전빔의 증상 차이",
+   "aliases": [],
+   "path": "/화성/동탄/",
+   "parent": "/화성/",
+   "relatedIds": [
+    "R56-repair",
+    "C-install",
+    "C-repair",
+    "CASE-dongtan-office-two-worn-rollers",
+    "CASE-dongtan-sports-hall-safety-beam"
+   ],
+   "coverageEvidence": "화성 서비스 권역의 사무실·체육시설 출입구 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224469979181",
+    "https://blog.naver.com/post8644/224448759981"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224469979181",
+    "https://blog.naver.com/post8644/224448759981"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/화성/동탄/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "화성 서비스 권역의 사무실·체육시설 출입구 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결."
+   }
+  },
+  {
+   "pageId": "R56-local-병점",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224361747249"
+   ],
+   "primaryIntent": "화성 병점 자동문 수리·설치 · 모터 진동과 문짝 흔들림",
+   "aliases": [],
+   "path": "/화성/병점/",
+   "parent": "/화성/",
+   "relatedIds": [
+    "R56-repair",
+    "C-install",
+    "C-repair",
+    "CASE-byeongjeom-apartment-motor-vibration"
+   ],
+   "coverageEvidence": "화성 서비스 권역의 공동주택 출입구 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224361747249"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224361747249"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/화성/병점/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "화성 서비스 권역의 공동주택 출입구 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결."
+   }
+  },
+  {
+   "pageId": "R56-local-봉담읍",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224331715264"
+   ],
+   "primaryIntent": "화성 봉담읍 자동문 수리·설치 · 여닫이문을 편개 자동문으로 전환",
+   "aliases": [],
+   "path": "/화성/봉담읍/",
+   "parent": "/화성/",
+   "relatedIds": [
+    "R56-repair",
+    "C-install",
+    "C-repair",
+    "CASE-bongdam-store-sliding-conversion"
+   ],
+   "coverageEvidence": "화성 서비스 권역의 상가 강화유리 출입문 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224331715264"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224331715264"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/화성/봉담읍/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "화성 서비스 권역의 상가 강화유리 출입문 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결."
+   }
+  },
+  {
+   "pageId": "R56-local-정남면",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224324500953"
+   ],
+   "primaryIntent": "화성 정남면 자동문 수리·설치 · 양개문 한쪽 유리 파손",
+   "aliases": [],
+   "path": "/화성/정남면/",
+   "parent": "/화성/",
+   "relatedIds": [
+    "R56-repair",
+    "C-install",
+    "C-repair",
+    "CASE-hwaseong-one-damaged-leaf"
+   ],
+   "coverageEvidence": "화성 서비스 권역의 양쪽으로 열리는 유리 출입문 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224324500953"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224324500953"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/화성/정남면/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "화성 서비스 권역의 양쪽으로 열리는 유리 출입문 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결."
+   }
+  },
+  {
+   "pageId": "R56-local-남양읍",
+   "type": "local-area",
+   "sourceRows": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224305888884"
+   ],
+   "primaryIntent": "화성 남양읍 자동문 수리·설치 · 손을 가까이 대도 반응 없는 버튼",
+   "aliases": [],
+   "path": "/화성/남양읍/",
+   "parent": "/화성/",
+   "relatedIds": [
+    "R56-repair",
+    "C-install",
+    "C-repair",
+    "CASE-hwaseong-proximity-button-response"
+   ],
+   "coverageEvidence": "화성 서비스 권역의 근접 버튼을 쓰는 출입구 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결.",
+   "evidenceIds": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224305888884"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 근거 및 현장 안내 검수",
+   "reviewedAt": "2026-12-07",
+   "publishedAt": "2026-12-07T19:54:56.317Z",
+   "updatedAt": "2026-12-07T19:54:56.317Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "content:src/content/gen/regions-gyeonggi.ts",
+    "content:src/content/gyeonggi-fieldwork.ts",
+    "content:src/content/local-neighborhoods.json",
+    "https://blog.naver.com/post8644/224305888884"
+   ],
+   "technicalReviewed": false,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/화성/남양읍/",
+   "reviewNotes": {
+    "audit": "2026-12-07",
+    "why": "화성 서비스 권역의 근접 버튼을 쓰는 출입구 상담 기준 및 설치 준비. 공개 작업 원문에 확인된 장소·조치 연결."
    }
   }
  ]

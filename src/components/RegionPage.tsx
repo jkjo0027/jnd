@@ -117,6 +117,7 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
     };
   }).filter(c => c !== undefined);
   const neighborhoods = fieldwork ? neighborhoodsFor(g.rid).filter(r => isPublicPath(neighborhoodPath(g.path, r.name))) : [];
+  const localHeading = g.rid === 'r48' || g.rid === 'r53' ? '읍·면·동별 출장' : '세부 지역별 출장';
   const neighborhoodGroups = [...new Set(neighborhoods.map(r => r.group))];
   const localEvidence = exact.length > 0;
   const records = g.service === 'repair' || g.service === 'install' ? areaRecords(g.rid) : [];
@@ -125,7 +126,7 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
   const localSections: GenSection[] = [
     ...(fieldwork ? [{ id: 'field-checks', n: '03-1', h2: editorial?.question ?? `${g.region.short} 현장 유형별 접수와 실측` }] : []),
     ...(serviceDecision ? [{ id: 'repair-scope', n: '', h2: serviceDecision.question }] : []),
-    ...(neighborhoods.length ? [{ id: 'neighborhoods', n: '03-2', h2: `${g.region.short} 읍·면·동별 출장 안내` }] : []),
+    ...(neighborhoods.length ? [{ id: 'neighborhoods', n: '03-2', h2: `${g.region.short} ${localHeading} 안내` }] : []),
   ];
   const highlight: GenSection[] = featuredWork.length ? [{ id: 'featured-work', n: '', h2: `${g.region.short} 자동문 현장 사례` }] : [];
   const sections = [...highlight, ...g.sections.slice(0, 3), ...localSections, ...(installation ? [{ id: 'install', n: fieldwork ? '03-3' : '03-1', h2: `${g.region.short} 자동문 설치 준비` }] : []), ...g.sections.slice(3)].flatMap(s => s.id === 's-case' ? [
@@ -160,7 +161,7 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                   <a className="btn ghost" href="#field-checks">수리 접수</a>
                   <a className="btn ghost" href="#install">설치 견적 준비</a>
                   {(cityCases.length > 0 || records.length > 0 || localEvidence) && <a className="btn ghost" href={`#${caseAnchor}`}>이 지역 작업 사례</a>}
-                  {neighborhoods.length > 0 && <a className="btn ghost" href="#neighborhoods">읍·면·동별 출장</a>}
+                  {neighborhoods.length > 0 && <a className="btn ghost" href="#neighborhoods">{localHeading}</a>}
                 </nav>}
               </div>
               <dl>

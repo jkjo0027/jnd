@@ -1,7 +1,9 @@
 import neighborhoodData from './local-neighborhoods.json';
 import { branchCasePath, publicBranchCases } from './branch-cases';
 
-type Neighborhood = (typeof neighborhoodData.r48)[number];
+type Neighborhood = (typeof neighborhoodData.r48)[number] & {
+  intakeQuestion?: { question: string; answer: string };
+};
 
 export function neighborhoodsFor(rid: string): Neighborhood[] {
   return neighborhoodData[rid as keyof typeof neighborhoodData] ?? [];
