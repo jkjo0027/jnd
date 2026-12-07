@@ -219,6 +219,7 @@ export function FaqTop({ number = '08' }: { number?: string }) {
           {isPublicPath('/guides/g18/') && <p style={{ marginTop: 16 }}><Link href="/guides/g18/">신규 설치와 기존 문 교체의 견적 항목 비교 →</Link></p>}
           <p style={{ marginTop: 8 }}><Link href="/guides/">자동문 고장 증상별 점검 순서 보기 →</Link></p>
           <p style={{ marginTop: 16 }}><Link href="/handbook/">설치 준비·고장 기록·관리 방법 자세히 보기 →</Link></p>
+          {isPublicPath('/equipment/') && <p style={{ marginTop: 8 }}><Link href="/equipment/">자동문 장비 모델과 교체 부품 비교 →</Link></p>}
         </div>
         <div>{FAQ.slice(0, 4).map((f) => <article key={f.q} className="faq-item"><h3>{f.q}</h3><p>{f.a}</p></article>)}</div>
       </div>
