@@ -20,7 +20,7 @@ import { neighborhoodCases, neighborhoodPath, neighborhoodsFor } from '@/content
 import { REGIONS, SERVICE_IDS, SERVICE_BLOCKS } from '@/content/gen/compose';
 const P = {
     seoul: { name: '서울', path: '/areas/seoul/', title: '서울 자동문 수리·설치 | 25개 자치구 출장 안내 | 제이앤디시스템', description: '서울 25개 자치구 상가·병원·사무실·공용현관 자동문 수리와 설치. 자치구별 현장 특성, 출장 범위, 수리·설치 상담과 확인된 센서·모터 작업 안내. 평택 본사 기사 직접 출장.', lead: '서울 25개 자치구 전역에 평택 본사 기사가 직접 출장해요. 테헤란로 오피스, 홍대·연남 상권, 노원·목동 대단지 아파트, 가산·구로 지식산업센터처럼 자치구마다 현장 특성이 달라 자치구별 안내 페이지를 따로 두었어요. 금천구·용산구 등 실제 수리 사례가 있어요.' },
-    gyeonggi: { name: '경기도', path: '/areas/gyeonggi/', title: '경기도 자동문 수리·설치 | 31개 시·군 출장 | 제이앤디시스템', description: '경기도 31개 시·군 자동문 출장 수리·설치. 용인·평택 읍·면·동별 접수와 수원·화성·성남 등 지역별 시공사례를 확인하세요.', lead: '평택 진위면 본사에서 경기도 31개 시·군의 자동문 수리·설치를 상담합니다. 문이 안 열리거나 닫히다 다시 열린다면 해당 지역의 고장 접수 안내를, 새 문이나 교체를 알아본다면 설치 실측 항목을 확인하세요. 당일 방문 가능 여부는 접수할 때 안내해요.' },
+    gyeonggi: { name: '경기도', path: '/areas/gyeonggi/', title: '경기도 자동문 수리·설치 | 31개 시·군 출장 | 제이앤디시스템', description: '경기도 31개 시·군 자동문 출장 수리·설치. 수원 평동·금곡동, 화성 동탄·봉담읍 등 세부 지역의 출입문 고장 증상과 설치 사례, 현장 방문 전 확인할 항목을 안내합니다.', lead: '평택 진위면 본사에서 경기도 31개 시·군의 자동문 수리·설치를 상담합니다. 문이 안 열리거나 닫히다 다시 열린다면 해당 지역의 고장 접수 안내를, 새 문이나 교체를 알아본다면 설치 실측 항목을 확인하세요. 당일 방문 가능 여부는 접수할 때 안내해요.' },
 } as const;
 type Prov = keyof typeof P;
 export const dynamicParams = false;
@@ -71,14 +71,14 @@ export default async function ProvinceHub({ params }: {
           <Link href="/services/repair/">수리비와 부품 교체 범위</Link>
           <a href="#neighborhood-cases">비슷한 경기 현장 찾기</a>
           <Link href="/services/install/">설치 견적 준비</Link>
-          {cityDirectories.map(({ region, places }) =>
-            <a key={region.rid} href={`#districts-${region.rid}`}>{region.short} {places.length}개 읍·면·동 찾기</a>)}
+          {cityDirectories.filter(({ region }) => ['r38', 'r48', 'r53', 'r56'].includes(region.rid)).map(({ region, places }) =>
+            <a key={region.rid} href={`#districts-${region.rid}`}>{region.short} {places.length}개 세부 지역 찾기</a>)}
           <a href="#local-areas">31개 시·군에서 출장 지역 찾기</a>
         </div>}
         {cityDirectories.length > 0 && <section aria-labelledby="neighborhood-cases" style={{ margin: '24px 0 32px' }}>
           <h2 id="neighborhood-cases">경기도에서 내 출입문과 비슷한 수리 기록은 어떻게 찾나요?</h2>
           <p>같은 무선버튼 고장처럼 보여도 수리 범위는 달랐습니다. 용인 양지읍 빌라에서는 정상인 구동장치를 남기고 스위치를 교체했고, 상하동 빌라에서는 송신기와 수신기의 신호가 불안정해 두 장치를 함께 바꿨습니다. 평택 지산동 기록은 버튼을 눌렀을 때의 반응보다 문이 열리고 닫히는 내내 움직임이 불안정했던 경우에 가깝습니다.</p>
-          <p>아래 용인·평택 목록에서 ‘현장 사례 수록’ 표시는 해당 읍·면·동의 공개 작업 기록이 있다는 뜻입니다. 나머지 지역에서는 점검과 실측에 필요한 정보를 볼 수 있습니다. 다른 시·군은 지역별 안내에서 선택하세요.</p>
+          <p>시·군 이름을 펼쳐 출입구가 있는 지역을 선택하세요. ‘현장 사례 수록’은 그 지역에서 진행한 작업을 확인할 수 있는 표시입니다. 각 안내에서 고장 접수에 필요한 정보와 설치 전 실측할 위치도 볼 수 있습니다.</p>
           <ul>
             <li><Link href="/cases/ansan-e3-floor-drag/">안산 상가에서 문이 바닥에 끌린 사례</Link></li>
             <li><Link href="/cases/seongnam-public-tc500/">성남 공공시설 TC-500 센서 점검</Link></li>
