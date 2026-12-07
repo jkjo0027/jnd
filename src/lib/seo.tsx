@@ -5,6 +5,7 @@ import { contentLastmod } from '@/lib/lastmod';
 import type { Metadata } from 'next';
 import { searchDescription } from './search-description';
 import { searchTitle } from './search-title';
+import { serpImage } from './serp-image';
 import snippets from '@/content/search-snippets.json';
 
 const searchSummaries: Record<string, string> = {
@@ -33,7 +34,8 @@ export function pageMeta(o: { title: string; description: string; descriptionCon
   const preferred = articleSnippets[o.path] ?? authored ?? focused?.description ?? searchSummaries[o.path];
   const description = searchDescription(preferred ?? o.description,
     ...(preferred ? [o.description] : []), ...(o.descriptionContext ?? []));
-  const image = o.image ?? { src: '/og.png', alt: `${BRAND} 자동문 설치·수리`, width: 1200, height: 630 };
+  const card = serpImage(o.path);
+  const image = card ? { src: card.jpg, alt: title + ' · ' + card.alt + ' · 대표번호 ' + MAIN_PHONE, width: 1200, height: 900, type: 'image/jpeg' } : o.image ?? { src: '/og.png', alt: `${BRAND} 자동문 설치·수리`, width: 1200, height: 630 };
   const { src, ...imageProperties } = image;
   const socialImage = { url: abs(src), ...imageProperties };
   return {

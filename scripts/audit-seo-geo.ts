@@ -348,7 +348,14 @@ async function main() {
     if (p === '/' && !nodes.some(node => node['@id'] === SITE + '/#org' && typeof node.telephone === 'string')) {
       add('error', 'entity-root-missing', p);
     }
-    const hash = fingerprint({ title, description, text, images: imagesIn(main, p),
+    const social = head?.querySelector('meta[property="og:image"]')?.getAttribute('content');
+    const presentation = social?.includes('/images/serp/') ? {
+      src: social, alt: JSON.stringify([
+        ...['meta[property="og:site_name"]','meta[name="application-name"]','meta[name="apple-mobile-web-app-title"]'].map(selector => head?.querySelector(selector)?.getAttribute('content')),
+        nodes.filter(node => types(node).includes('BreadcrumbList')).map(node => node.itemListElement),
+      ]),
+    } : undefined;
+    const hash = fingerprint({ title, description, text, images: [...imagesIn(main, p), ...(presentation ? [presentation] : [])],
       links: [...new Set([...internalLinks(main, p, true), ...relatedFingerprintLinks])].sort() });
     return { path: p, status: document.status, group, title, h1: normalize(main?.querySelector('h1')?.text ?? ''), description, canonical, noindex, textLength, koreanCharCount,
       summaryLength: summary.length || null, structuredData,

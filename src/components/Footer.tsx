@@ -55,7 +55,7 @@ export default function Footer() {
         </p>
         <div className="links">
           <Link href="/privacy/" className="strong">개인정보처리방침</Link>
-          <a href="/admin/login/" rel="nofollow">관리자</a>
+          <Link href="/admin/login/" prefetch={false} rel="nofollow">관리자</Link>
         </div>
       </div>
       <MobileBarSpace />

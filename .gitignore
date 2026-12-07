@@ -16,3 +16,6 @@ next-env.d.ts
 /reports/parity/*.png
 /reports/parity/*/
 # /data/export/ — 2026-11-05 부터 감사 산출물(CSV) 커밋
+
+# Local Netlify folder
+.netlify

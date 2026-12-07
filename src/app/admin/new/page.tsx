@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import AdminShell from '@/components/admin/Shell';
 import Icon from '@/components/Icon';
 import { requireUser } from '@/lib/server/admin';
@@ -51,7 +52,7 @@ export default async function NewPage({ searchParams }: { searchParams: Promise<
           {picked.t === 'service' && <label>주소(영문 소문자·숫자·하이픈, 3~40자)<input name="slug" pattern="[a-z0-9][a-z0-9-]{2,39}" placeholder="battery" required /></label>}
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button type="submit" className="btn btn-primary" style={{ height: 56, padding: '0 24px' }} disabled={!editable}>초안 만들고 글쓰기</button>
-            <a href="/admin/new/" className="btn btn-g100" style={{ height: 56, padding: '0 20px' }}>다른 유형</a>
+            <Link href="/admin/new/" className="btn btn-g100" style={{ height: 56, padding: '0 20px' }}>다른 유형</Link>
           </div>
         </form>
       )}

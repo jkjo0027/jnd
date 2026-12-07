@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Icon from './Icon';
+import { encodePathname } from '@/lib/url-path';
 import { JsonLd } from '@/lib/seo';
 import { buildEntityJsonLd, type BreadcrumbItem, type SchemaNode } from '@/seo/entity-jsonld';
 
@@ -22,8 +22,8 @@ export default function Breadcrumb({ items, dark = false, schema }: {
       <ol>
         {items.map((it, i) => (
           <li key={it.path}>
-            {i > 0 && <Icon name="chevron-right" size={14} className="sep" />}
-            {i === items.length - 1 ? <span aria-current="page">{it.name}</span> : <Link href={it.path}>{it.name}</Link>}
+            {i > 0 && <span aria-hidden="true" className="sep">›</span>}
+            {i === items.length - 1 ? <span aria-current="page">{it.name}</span> : <Link href={encodePathname(it.path)}>{it.name}</Link>}
           </li>
         ))}
       </ol>

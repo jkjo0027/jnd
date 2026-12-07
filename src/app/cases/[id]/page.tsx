@@ -208,6 +208,7 @@ function BranchCaseDetail({ record }: { record: BranchCase }) {
         <h2>비슷한 현장에서 상담할 때</h2>
         <p>{record.handoff}</p>
         <CaseConsultation guide={guide} />
+        {record.slug === 'ansan-e3-floor-drag' && <p><Link href="/contact/#photo">문이 바닥에 닿는 위치를 사진으로 상담하기</Link></p>}
         <p className="ref-note"><a href={record.source}>제이앤디시스템 화성점 원문과 현장 사진 보기</a></p>
         {region && city?.published && <section aria-label="이 사례의 출장 지역">
           <h2>같은 지역의 출장 안내</h2>
