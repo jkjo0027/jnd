@@ -11,12 +11,16 @@ export function normalizePathname(pathname: string) {
   }).join('/');
 }
 
+function encodeSegment(segment: string) {
+  return encodeURIComponent(segment.normalize('NFC')).replace(/[!'()*]/g, char => '%' + char.charCodeAt(0).toString(16).toUpperCase());
+}
+
 export function encodePathname(pathname: string) {
   return pathname.split('/').map(segment => {
     try {
-      return encodeURIComponent(decodeURIComponent(segment).normalize('NFC'));
+      return encodeSegment(decodeURIComponent(segment));
     } catch {
-      return encodeURIComponent(segment.normalize('NFC'));
+      return encodeSegment(segment);
     }
   }).join('/');
 }

@@ -339,3 +339,8 @@ a.hub-cell:hover{background:var(--blue-50);text-decoration:none;color:var(--ink)
 .rd-checks caption { text-align: left; font-weight: 700; margin-bottom: 8px; }
 .rd-checks th, .rd-checks td { padding: 12px; border: 1px solid var(--g200); vertical-align: top; }
 .rd-checks thead th { background: var(--g50); }
+
+.region-photos { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); gap: 16px; }
+.region-photo { max-width: 320px; }
+.region-photo img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.region-photo strong { display: block; padding: 6px 0 14px; }

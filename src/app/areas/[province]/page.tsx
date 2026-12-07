@@ -67,6 +67,10 @@ export default async function ProvinceHub({ params }: {
         <h1 style={{ margin: '0 0 16px', fontSize: 'var(--fs-d)', letterSpacing: '-0.035em', fontWeight: 800, lineHeight: 1.2 }}>{p.name} 자동문 수리·설치</h1>
         <p style={{ margin: '0 0 40px', fontSize: 'var(--fs-3)', lineHeight: 1.6, color: 'var(--g600)', maxWidth: 760 }}>{p.lead}</p>
         {prov === 'gyeonggi' && <div className="related">
+          <Link href="/contact/#photo">고장 사진으로 접수</Link>
+          <Link href="/services/repair/">수리비와 부품 교체 범위</Link>
+          <a href="#neighborhood-cases">비슷한 경기 현장 찾기</a>
+          <Link href="/services/install/">설치 견적 준비</Link>
           {cityDirectories.map(({ region, places }) =>
             <a key={region.rid} href={`#districts-${region.rid}`}>{region.short} {places.length}개 읍·면·동 찾기</a>)}
           <a href="#local-areas">31개 시·군에서 출장 지역 찾기</a>
@@ -75,6 +79,11 @@ export default async function ProvinceHub({ params }: {
           <h2 id="neighborhood-cases">경기도에서 내 출입문과 비슷한 수리 기록은 어떻게 찾나요?</h2>
           <p>같은 무선버튼 고장처럼 보여도 수리 범위는 달랐습니다. 용인 양지읍 빌라에서는 정상인 구동장치를 남기고 스위치를 교체했고, 상하동 빌라에서는 송신기와 수신기의 신호가 불안정해 두 장치를 함께 바꿨습니다. 평택 지산동 기록은 버튼을 눌렀을 때의 반응보다 문이 열리고 닫히는 내내 움직임이 불안정했던 경우에 가깝습니다.</p>
           <p>아래 용인·평택 목록에서 ‘현장 사례 수록’ 표시는 해당 읍·면·동의 공개 작업 기록이 있다는 뜻입니다. 나머지 지역에서는 점검과 실측에 필요한 정보를 볼 수 있습니다. 다른 시·군은 지역별 안내에서 선택하세요.</p>
+          <ul>
+            <li><Link href="/cases/ansan-e3-floor-drag/">안산 상가에서 문이 바닥에 끌린 사례</Link></li>
+            <li><Link href="/cases/seongnam-public-tc500/">성남 공공시설 TC-500 센서 점검</Link></li>
+            <li><Link href="/cases/c1/">용인 양지읍 빌라 무선터치 교체</Link></li>
+          </ul>
           {cityDirectories.map(({ region, cityPath, places }) => <details key={region.rid} id={`districts-${region.rid}`}>
             <summary>{region.name} · {places.length}개 지역</summary>
             <p><Link href={cityPath}>{region.name} 수리·설치 접수 기준</Link></p>

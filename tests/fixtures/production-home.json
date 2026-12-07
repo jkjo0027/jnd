@@ -1,0 +1,246 @@
+{
+  "title": [
+    "제이앤디시스템 | 평택 자동문 설치·수리 · 서울·경기 출장"
+  ],
+  "heading": [
+    "자동문의 시작부터 끝까지, 제이앤디시스템이 책임집니다"
+  ],
+  "description": "제이앤디시스템은 평택 본사에서 서울·경기의 상가·사무실·공용현관 자동문을 설치하고 수리합니다. 신규 설치는 출입구 실측과 견적, 시공 뒤 1년 무상 A/S까지 안내합니다. 작동 이상은 센서·스위치·모터를 점검한 뒤 교체 범위를 확인합니다.",
+  "canonical": "https://jndsystem.kr/",
+  "paragraphs": [
+    "자동문 설치 · 수리 전문기업",
+    "자동문을 이해하는 기술력, 믿고 맡길 수 있는 전문가",
+    "자체 브랜드 스피드자동문의 오퍼레이터와 컨트롤러, 스위치를 직접 설계·공급합니다. 자동문 설치부터 정확한 고장 원인 진단, 합리적인 수리와 사후관리까지 함께합니다.",
+    "경기도권 당일 출장 · 긴급 출장 가능",
+    "관찰한 증상을 고르면 의심 부품과 수리 범위를 살펴볼 수 있어요. 사람이 지나갈 때 문이 닫히거나 문짝이 흔들리면 문 가까이에서 시험하지 말고 통행을 관리해 주세요.",
+    "가장 가까운 증상을 골라 주세요.",
+    "설립",
+    "2018년"
+  ],
+  "menu": [
+    {
+      "label": "제이앤디시스템J&D SYSTEM",
+      "href": "/",
+      "parents": [
+        [
+          "div",
+          "bar"
+        ],
+        [
+          "header",
+          "site-header"
+        ],
+        [
+          "body",
+          ""
+        ],
+        [
+          "html",
+          ""
+        ]
+      ]
+    },
+    {
+      "label": "서비스",
+      "href": "/services/",
+      "parents": [
+        [
+          "nav",
+          ""
+        ],
+        [
+          "div",
+          "bar"
+        ],
+        [
+          "header",
+          "site-header"
+        ],
+        [
+          "body",
+          ""
+        ],
+        [
+          "html",
+          ""
+        ]
+      ]
+    },
+    {
+      "label": "출장 지역",
+      "href": "/areas/",
+      "parents": [
+        [
+          "nav",
+          ""
+        ],
+        [
+          "div",
+          "bar"
+        ],
+        [
+          "header",
+          "site-header"
+        ],
+        [
+          "body",
+          ""
+        ],
+        [
+          "html",
+          ""
+        ]
+      ]
+    },
+    {
+      "label": "시공사례",
+      "href": "/cases/",
+      "parents": [
+        [
+          "nav",
+          ""
+        ],
+        [
+          "div",
+          "bar"
+        ],
+        [
+          "header",
+          "site-header"
+        ],
+        [
+          "body",
+          ""
+        ],
+        [
+          "html",
+          ""
+        ]
+      ]
+    },
+    {
+      "label": "자주 묻는 질문",
+      "href": "/faq/",
+      "parents": [
+        [
+          "nav",
+          ""
+        ],
+        [
+          "div",
+          "bar"
+        ],
+        [
+          "header",
+          "site-header"
+        ],
+        [
+          "body",
+          ""
+        ],
+        [
+          "html",
+          ""
+        ]
+      ]
+    },
+    {
+      "label": "업체 소개",
+      "href": "/about/",
+      "parents": [
+        [
+          "nav",
+          ""
+        ],
+        [
+          "div",
+          "bar"
+        ],
+        [
+          "header",
+          "site-header"
+        ],
+        [
+          "body",
+          ""
+        ],
+        [
+          "html",
+          ""
+        ]
+      ]
+    },
+    {
+      "label": "문의 남기기",
+      "href": "/contact/#inquiry",
+      "parents": [
+        [
+          "div",
+          "bar"
+        ],
+        [
+          "header",
+          "site-header"
+        ],
+        [
+          "body",
+          ""
+        ],
+        [
+          "html",
+          ""
+        ]
+      ]
+    },
+    {
+      "label": "1661-3088",
+      "href": "tel:1661-3088",
+      "parents": [
+        [
+          "div",
+          "bar"
+        ],
+        [
+          "header",
+          "site-header"
+        ],
+        [
+          "body",
+          ""
+        ],
+        [
+          "html",
+          ""
+        ]
+      ]
+    },
+    {
+      "label": "",
+      "href": "/areas/",
+      "parents": [
+        [
+          "div",
+          "header-mob"
+        ],
+        [
+          "div",
+          "bar"
+        ],
+        [
+          "header",
+          "site-header"
+        ],
+        [
+          "body",
+          ""
+        ],
+        [
+          "html",
+          ""
+        ]
+      ]
+    }
+  ],
+  "linkCount": 218,
+  "linkDigest": "41f385928291bfd174e6a5b8c49c587808ec702caacbb03cf1e72c9a8f0e578f"
+}

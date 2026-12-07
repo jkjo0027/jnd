@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `자동문 설치·수리 전문 | ${BRAND}`, template: `%s | ${BRAND}` },
   applicationName: BRAND,
+  other: { 'apple-mobile-web-app-title': BRAND },
   icons: {
     icon: { url: `${SITE_URL}/favicon-96x96.png`, type: 'image/png', sizes: '96x96' },
     shortcut: { url: `${SITE_URL}/favicon.ico`, type: 'image/x-icon' },

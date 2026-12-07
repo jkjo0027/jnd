@@ -1,3 +1,4 @@
+import { serpImage } from '@/lib/serp-image';
 import { EXTERNAL_LINKS } from '@/content/external-links';
 import { SVCS } from '@/content/site-data';
 import { abs, BRAND, INFO, MAIN_PHONE, SITE_URL } from '@/lib/site';
@@ -72,6 +73,8 @@ export function buildEntityJsonLd(input: {
   entities?: SchemaNode[];
 }) {
   const url = abs(input.path);
+  const card = serpImage(input.path);
+  const image = card && { '@type': 'ImageObject', url: abs(card.jpg), width: 1200, height: 900, caption: card.alt };
   const pageId = url + '#webpage';
   const breadcrumbs = input.breadcrumbs ?? [];
   const breadcrumb = breadcrumbs.length > 1 ? {
@@ -86,6 +89,7 @@ export function buildEntityJsonLd(input: {
     return {
       '@id': url + (type === 'FAQPage' ? '#faq' : '#detail'),
       ...entity,
+      ...(image && [type].flat().some(t => /Article$/.test(t)) ? { image } : {}),
       mainEntityOfPage: { '@id': pageId },
     };
   });
@@ -95,11 +99,12 @@ export function buildEntityJsonLd(input: {
       organization(),
       {
         '@type': 'WebSite', '@id': WEBSITE_ID, url: SITE_URL + '/', name: BRAND,
-        alternateName: 'J&D SYSTEM', inLanguage: 'ko-KR', publisher: { '@id': ORGANIZATION_ID },
+        alternateName: ['제이앤디시스템 자동문', 'jndsystem.kr'], inLanguage: 'ko-KR', publisher: { '@id': ORGANIZATION_ID },
       },
       {
         '@type': 'WebPage', '@id': pageId, url, name: input.name,
         ...(input.description ? { description: input.description } : {}),
+        ...(image ? { primaryImageOfPage: image } : {}),
         isPartOf: { '@id': WEBSITE_ID }, about: { '@id': ORGANIZATION_ID }, inLanguage: 'ko-KR',
         ...(breadcrumb ? { breadcrumb: { '@id': breadcrumb['@id'] } } : {}),
         ...(entities.length ? { mainEntity: entities.map(node => ({ '@id': node['@id'] })) } : {}),

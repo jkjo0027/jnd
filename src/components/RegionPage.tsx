@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
+import RegionPhotoCard from './RegionPhotoCard';
 import Breadcrumb from '@/components/Breadcrumb';
 import Icon from '@/components/Icon';
 import GyeonggiDirectory from '@/components/GyeonggiDirectory';
@@ -212,14 +213,10 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                 {s.id === 'repair-scope' && serviceDecision && <GyeonggiServiceDecision decision={serviceDecision} />}
                 {s.id === 'neighborhoods' && neighborhoodGroups.map(group => <div key={group} id={group}>
                   <h3>{g.rid === 'r53' ? `${group} 생활권` : group}</h3>
-                  <div className="related">{neighborhoods.filter(r => r.group === group).map(r => <Link key={r.name} href={neighborhoodPath(g.path, r.name)} aria-label={`${g.region.short} ${r.name} 자동문 출장 안내`}>{r.name}</Link>)}</div>
+                  <div className="region-photos">{neighborhoods.filter(r => r.group === group).map(r => <RegionPhotoCard key={r.name} path={neighborhoodPath(g.path, r.name)} title={r.name} />)}</div>
                 </div>)}
                 {s.id === 'local-cases' && <>
-                  <div className="case-list-sm">{cityCases.map(c => <Link key={c.slug} href={c.href} className="case-sm">
-                    <span className="tx"><span className="k" style={{ display: 'block' }}>{c.kind === 'install' ? '설치·교체' : '수리'}</span>
-                      <strong>{c.title}</strong><span style={{ display: 'block', marginTop: 6 }}>{c.work}</span></span>
-                    <Icon name="chevron-right" />
-                  </Link>)}</div>
+                  <div className="region-photos">{cityCases.map(c => <RegionPhotoCard key={c.slug} path={c.href} title={c.title} detail={c.work} />)}</div>
                 </>}
                 {s.id === 'install' && installation && <>
                   <p className="b">{useDistrictChecklist ? installation.lead : installNote?.note ?? installation.lead}</p>
