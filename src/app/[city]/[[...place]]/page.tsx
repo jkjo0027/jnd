@@ -8,7 +8,7 @@ import RegionPageView, { pinnedPhone } from '@/components/RegionPage';
 import { composeRegionPage } from '@/content/gen/compose';
 import { gyeonggiFieldwork, gyeonggiSearchTopic } from '@/content/gyeonggi-fieldwork';
 import { gyeonggiCityBySlug, gyeonggiCityPath } from '@/content/gyeonggi-paths';
-import { handbookArticle, handbookEditorial, handbookPath } from '@/content/handbook';
+import { handbookArticle, handbookPath } from '@/content/handbook';
 import { neighborhoodCases, neighborhoodConsultation, neighborhoodPath, neighborhoodsFor, sameGroupNeighborhoods } from '@/content/local-neighborhoods';
 import { publicCases } from '@/lib/gate';
 import { isPublicPath } from '@/lib/registry';
@@ -45,8 +45,8 @@ export async function generateMetadata({ params }: { params: Promise<Route> }): 
   if (local) {
     const area = region.regionId === 'r48' ? `${local.group} ${local.name}` : local.name;
     return pageMeta({
-      title: `${region.label} ${local.name} 자동문 수리·설치 | 제이앤디시스템`,
-      description: `${region.label} ${area} 자동문 출장. ${local.site}의 고장 접수와 설치 실측 안내. ${local.repair}`,
+      title: `${region.label} ${local.name} 자동문 수리·설치 · ${local.topic} | 제이앤디시스템`,
+      description: `${region.label} ${area} 자동문 수리·설치 안내. ${local.answer}`,
       descriptionContext: [local.install, ...local.guides.flatMap(slug => {
         const article = handbookArticle(slug);
         return article ? [article.decision] : [];
@@ -82,7 +82,7 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
   const cityName = region.label;
   const serviceArea = ['경기도', region.name, ...(region.regionId === 'r48' ? [local.group] : []), local.name].join(' ');
   const title = `${cityName} ${local.name} 자동문 수리·설치`;
-  const lead = local.repair;
+  const lead = local.answer;
   const consultation = neighborhoodConsultation(region.regionId, local.name);
   const serviceDecision = neighborhoodServiceDecision(region.regionId, local.name);
   const sameGroup = sameGroupNeighborhoods(region.regionId, local.name)
@@ -105,12 +105,6 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
         <a href="#repair">고장 접수</a>{serviceDecision && <a href="#repair-scope">점검·교체 판단</a>}<a href="#install">설치·교체 실측</a>
         {cases.length > 0 && <a href="#local-cases">공개 작업 사례</a>}
       </nav>
-      {serviceDecision && <section id="repair-scope">
-        <h2>{serviceDecision.question}</h2>
-        <GyeonggiServiceDecision decision={serviceDecision} />
-      </section>}
-      <h2 id="install">{local.site}에서 설치할 때 무엇을 확인하나요?</h2>
-      <p className="a">{local.install}</p>
       {cases.length > 0 && <section id="local-cases"><h2>{local.name} 공개 작업 사례</h2>
         <div className="case-list-sm">{cases.map(c => <Link key={c.href} className="case-sm" href={c.href}>
           <span className="tx">
@@ -120,6 +114,13 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
           </span>
         </Link>)}</div>
       </section>}
+      {serviceDecision && <section id="repair-scope">
+        <h2>{serviceDecision.question}</h2>
+        <p>{local.repair}</p>
+        <GyeonggiServiceDecision decision={serviceDecision} />
+      </section>}
+      <h2 id="install">{local.site}에서 설치할 때 무엇을 확인하나요?</h2>
+      <p className="a">{local.install}</p>
       {guides.length > 0 && <section><h2>{local.site}에서 점검 내용을 어떻게 남기나요?</h2>
         {consultation && <article>
           <h3>{consultation[0]}</h3>
@@ -130,9 +131,7 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
           <h3><Link href={handbookPath(article.slug)}>{article.title}</Link></h3>
           {!consultation && <>
             <p>{article.answer}</p>
-            <p>{handbookEditorial(article.slug)?.explanation}</p>
             <ul>{article.checks.map(check => <li key={check}>{check}</li>)}</ul>
-            <p>{article.decision}</p>
           </>}
         </article>)}
       </section>}
