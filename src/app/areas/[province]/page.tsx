@@ -16,6 +16,7 @@ import { publicCases } from '@/lib/gate';
 import { gyeonggiCasesFor, gyeonggiFieldwork } from '@/content/gyeonggi-fieldwork';
 import { gyeonggiCityPath } from '@/content/gyeonggi-paths';
 import { publicAreaCases, areaCasePath } from '@/content/area-records';
+import { districtsFor } from '@/content/district-service';
 import { neighborhoodCases, neighborhoodPath, neighborhoodsFor } from '@/content/local-neighborhoods';
 import { REGIONS, SERVICE_IDS, SERVICE_BLOCKS } from '@/content/gen/compose';
 const P = {
@@ -85,8 +86,9 @@ export default async function ProvinceHub({ params }: {
             <li><Link href="/cases/c1/">용인 양지읍 빌라 무선터치 교체</Link></li>
           </ul>
           {cityDirectories.map(({ region, cityPath, places }) => <details key={region.rid} id={`districts-${region.rid}`}>
-            <summary>{region.name} · {places.length}개 지역</summary>
-            <p><Link href={cityPath}>{region.name} 수리·설치 접수 기준</Link></p>
+            <summary>{region.name} · {districtsFor(region.rid).length || places.length}개 읍·면·동</summary>
+            <p><Link href={cityPath + '#neighborhoods'}>{region.name} 전체 읍·면·동별 수리·설치 접수 안내</Link></p>
+             {districtsFor(region.rid).length > 0 && <p>행정구역별 안내 · {districtsFor(region.rid).map((d,i) => <span key={d.code}>{i > 0 && ' · '}<Link prefetch={false} href={cityPath + d.name + '/'}>{d.name}</Link></span>)}</p>}
             {[...new Set(places.map(local => local.group))].map(group => <div key={group}>
               <h3>{group}</h3>
               <ul>{places.filter(local => local.group === group).map(local => <li key={local.href}>
