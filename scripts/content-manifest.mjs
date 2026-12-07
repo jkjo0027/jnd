@@ -14,6 +14,9 @@ for (const p of cand.pages) if (/^R\d{2}-/.test(p.pageId)) ids.add(p.pageId);
 for (const [rid, places] of Object.entries(JSON.parse(read('src/content/local-neighborhoods.json')))) {
   for (const { name } of places) ids.add(rid.toUpperCase() + '-local-' + name);
 }
+for (const [rid, city] of Object.entries(JSON.parse(read('src/content/gyeonggi-districts.json')))) {
+  for (const d of city.places) if (!ids.has(rid.toUpperCase() + '-local-' + d.name)) ids.add(rid.toUpperCase() + '-district-' + d.code);
+}
 for (const f of ['src/content/guides.ts', 'src/content/guides-more.ts']) for (const m of read(f).matchAll(/id: '(g\d{2})'/g)) ids.add(m[1].toUpperCase());
 for (const m of read('src/content/site-data.ts').matchAll(/\{ id: '(c\d)'/g)) ids.add('CASE-' + m[1]);
 for (const m of read('src/content/area-records.ts').matchAll(/^\s*slug: '([a-z0-9-]+)',/gm)) ids.add('CASE-' + m[1]);

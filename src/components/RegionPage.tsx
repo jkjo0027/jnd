@@ -21,6 +21,7 @@ import cityConsultation from '@/content/gyeonggi-consultation.json';
 import { areaCasePath, areaRecords } from '@/content/area-records';
 import { gyeonggiCasesFor, gyeonggiFieldwork } from '@/content/gyeonggi-fieldwork';
 import { nearbyGyeonggiCities } from '@/content/gyeonggi-paths';
+import { DistrictDirectory } from './DistrictService';
 import { neighborhoodPath, neighborhoodsFor } from '@/content/local-neighborhoods';
 import { borderingSeoulDistricts, seoulRepairIntake, seoulSpecialty } from '@/content/seoul-intake';
 
@@ -212,6 +213,7 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                   <Link href="/contact/#photo">출입구 사진으로 상담하기</Link>
                 </>}
                 {s.id === 'repair-scope' && serviceDecision && <GyeonggiServiceDecision decision={serviceDecision} />}
+                {s.id === 'neighborhoods' && <DistrictDirectory rid={g.rid} path={g.path} />}
                 {s.id === 'neighborhoods' && neighborhoodGroups.map(group => <div key={group} id={group}>
                   <h3>{g.rid === 'r53' ? `${group} 생활권` : group}</h3>
                   <div className="region-photos">{neighborhoods.filter(r => r.group === group).map(r => <RegionPhotoCard key={r.name} path={neighborhoodPath(g.path, r.name)} title={r.name} detail={r.topic} />)}</div>
