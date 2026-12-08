@@ -70,7 +70,7 @@ export async function generateMetadata({ params }: { params: Promise<Route> }): 
   const field = gyeonggiFieldwork[region.regionId]?.check;
   return pageMeta({
     title: topic ? `${region.label} 자동문 수리·설치 · ${topic} | 제이앤디시스템` : page.title,
-    description: page.description,
+    description: gyeonggiFieldwork[region.regionId]?.summary ?? page.description,
     descriptionContext: [page.lead, ...(field ? [field.repair, field.install] : []), page.region.access],
     path, image,
   });
