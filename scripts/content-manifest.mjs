@@ -17,6 +17,9 @@ for (const [rid, places] of Object.entries(JSON.parse(read('src/content/local-ne
 for (const [rid, city] of Object.entries(JSON.parse(read('src/content/gyeonggi-districts.json')))) {
   for (const d of city.places) if (!ids.has(rid.toUpperCase() + '-local-' + d.name)) ids.add(rid.toUpperCase() + '-district-' + d.code);
 }
+for (const places of Object.values(JSON.parse(read('src/content/gyeonggi-legal.json')))) {
+  for (const place of places) ids.add('GG-legal-' + place.code);
+}
 for (const f of ['src/content/guides.ts', 'src/content/guides-more.ts']) for (const m of read(f).matchAll(/id: '(g\d{2})'/g)) ids.add(m[1].toUpperCase());
 for (const m of read('src/content/site-data.ts').matchAll(/\{ id: '(c\d)'/g)) ids.add('CASE-' + m[1]);
 for (const m of read('src/content/area-records.ts').matchAll(/^\s*slug: '([a-z0-9-]+)',/gm)) ids.add('CASE-' + m[1]);
