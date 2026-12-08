@@ -19,6 +19,9 @@ import { ORGANIZATION_ID } from '@/seo/entity-jsonld';
 import { districtLead, districtsFor } from '@/content/district-service';
 import DistrictService, { DistrictFacts } from '@/components/DistrictService';
 
+import LegalPlaceService from '@/components/LegalPlaceService';
+import { legalLead, legalPlaces } from '@/content/legal-places';
+
 type Route = { city: string; place?: string[] };
 
 export const dynamicParams = false;
@@ -26,6 +29,7 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return [...gyeonggiCityBySlug.entries()].flatMap(([city, region]) => [
     { city, place: [] },
+    ...legalPlaces(city).map(p => ({ city, place: [p.slug] })),
     ...Array.from(new Set([...neighborhoodsFor(region.regionId), ...districtsFor(region.regionId)].map(p => p.name)), name => ({ city, place: [name] })),
   ].filter(route => resolveRoute(route)));
 }
@@ -35,16 +39,21 @@ function resolveRoute({ city, place = [] }: Route) {
   const cityPath = gyeonggiCityPath(region.regionId)!;
   const local = place.length ? neighborhoodsFor(region.regionId).find(r => r.name === decodeURIComponent(place[0])) : undefined;
   const district = place.length ? districtsFor(region.regionId).find(d => d.name === decodeURIComponent(place[0])) : undefined;
-  if (place.length && !local && !district) return null;
-  const name = local?.name ?? district?.name;
+  const legal = place.length ? legalPlaces(region.label).find(p => p.slug === decodeURIComponent(place[0])) : undefined;
+  if (place.length && !local && !district && !legal) return null;
+  const name = local?.name ?? district?.name ?? legal?.slug;
   const path = name ? neighborhoodPath(cityPath, name) : cityPath;
-  return isPublicPath(path) ? { region, cityPath, local, district, path } : null;
+  return isPublicPath(path) ? { region, cityPath, local, district, legal, path } : null;
 }
 
 export async function generateMetadata({ params }: { params: Promise<Route> }): Promise<Metadata> {
   const result = resolveRoute(await params);
   if (!result) return {};
-  const { region, local, district, path } = result;
+  const { region, local, district, legal, path } = result;
+  if (legal) return pageMeta({
+    title: [region.label, legal.gu, legal.name, '자동문 수리·설치'].filter(Boolean).join(' '),
+    description: legalLead(region.name, legal), path,
+  });
   if (district && !local) return pageMeta({
     title: `${region.label} ${district.name} 자동문 수리·설치 | ${district.roads[0]?.name ?? region.name} 출입구 상담`,
     description: districtLead(district, region.name),
@@ -79,7 +88,8 @@ export async function generateMetadata({ params }: { params: Promise<Route> }): 
 export default async function KoreanRegionRoute({ params }: { params: Promise<Route> }) {
   const result = resolveRoute(await params);
   if (!result) notFound();
-  const { region, cityPath, local, district, path } = result;
+  const { region, cityPath, local, district, legal, path } = result;
+  if (legal) return <LegalPlaceService city={region.name} base={cityPath} place={legal} phone={pinnedPhone(region.regionId)} />;
   if (district && !local) return <DistrictService rid={region.regionId} d={district} cityPath={cityPath} phone={pinnedPhone(region.regionId)} />;
   if (!local) {
     const page = composeRegionPage(region.regionId, 'repair');
