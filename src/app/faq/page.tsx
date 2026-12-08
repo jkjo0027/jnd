@@ -3,6 +3,7 @@ import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
 import { pageMeta } from '@/lib/seo';
+import { quoteComparison } from '@/content/guide-comparisons';
 import { FAQ } from '@/content/site-data';
 
 export const metadata: Metadata = pageMeta({
@@ -22,7 +23,28 @@ export default function Faq() {
           {groups.map((g) => (
             <section key={g.cat}>
               <h2>{g.cat}</h2>
-              <div className="list">{g.items.map((f) => <article key={f.q} className="faq-item"><h3>{f.q}</h3><p>{f.a}</p></article>)}</div>
+              <div className="list">{g.items.map((f) => (
+                <article key={f.q} className="faq-item">
+                  <h3>{f.q}</h3>
+                  <p>{f.a}</p>
+                  {f.repairCase && <p>{f.repairCase.observation}{' '}
+                    <Link href={f.repairCase.path}><u>{f.repairCase.label} 사례 보기</u></Link>
+                  </p>}
+                  {f.compareCosts && <>
+                    <p>부품 수리 견적은 교체할 부품명과 수량, 출장·작업비, 기존 장치를 어디까지 유지하는지 확인하세요. 문 전체를 바꾸자는 제안을 받았다면 아래 표로 철거와 마감까지 포함됐는지 대조해 보세요.</p>
+                    <div className="rd-table-wrap">
+                      <table className="rd-checks">
+                        <caption>{quoteComparison.caption}</caption>
+                        <thead><tr>{quoteComparison.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
+                        <tbody>{quoteComparison.rows.map(([item, install, replace]) => (
+                          <tr key={item}><th scope="row">{item}</th><td>{install}</td><td>{replace}</td></tr>
+                        ))}</tbody>
+                      </table>
+                    </div>
+                    <p><Link href="/guides/g18/"><u>자동문 설치·교체 견적과 실측 준비 안내</u></Link></p>
+                  </>}
+                </article>
+              ))}</div>
             </section>
           ))}
         </div>
