@@ -51,6 +51,8 @@ test('RSS includes every reviewed handbook article with its complete unique body
   }
   const output = rss.renderRss();
   assert.equal((output.match(/<item>/g) || []).length, fixedItemCount);
+  assert.match(output, /xmlns:dc="http:\/\/purl\.org\/dc\/elements\/1\.1\/"/);
+  assert.equal((output.match(/<dc:creator>제이앤디시스템<\/dc:creator>/g) || []).length, groups.length + publicGuidePaths.length);
   assert.ok(Buffer.byteLength(output) < 9_000_000);
   assert.ok(!output.includes('/admin/') && !output.includes('/preview/'));
 });
@@ -131,12 +133,17 @@ test('Published guides have unique RSS entries with diagnostic, safety, and FAQ 
   assert.ok(sample.html.includes('<dl>') && sample.html.includes('<h2>전문가가 하는 진단</h2>'));
   assert.ok(sample.html.includes('<h2>자주 묻는 질문</h2>'));
   assert.ok(sample.html.includes('자동문 센서와 버튼 중 어디에 문제가 있을까요?'));
+  assert.match(sample.html, /<h2>자동문 센서와 버튼 중 어디에 문제가 있을까요\?<\/h2><p>버튼으로는 열리고/);
+  assert.ok(sample.html.includes('href="https://jndsystem.kr/cases/c2/"'));
+  assert.ok(sample.html.includes('href="https://jndsystem.kr/equipment/parts/384/"'));
   assert.ok(items.find(item => item.path === '/guides/g18/').html.includes('<caption>신규 설치와 기존 문 교체의 견적 항목</caption>'));
+  assert.ok(items.find(item => item.path === '/guides/g18/').html.includes('href="https://jndsystem.kr/cases/c7/"'));
   const installation = items.find(item => item.path === '/guides/g20/').html;
   for (const slug of ['suwon-academy-door-remodel', 'ansan-dust-control-room', 'siheung-office-double-sliding-door']) {
     assert.ok(installation.includes(`href="https://jndsystem.kr/cases/${slug}/"`), slug);
   }
   assert.ok(installation.includes('외부 카드리더기를 연결했습니다.'));
+  assert.ok(installation.includes('href="https://jndsystem.kr/services/b2b/"'));
   assert.match(output, /<link>https:\/\/jndsystem\.kr\/guides\/g04\/<\/link>/);
   const priority = new Set(read('data/seo/tier1-100-urls.json').flatMap(group => group.links.map(link => link.path)));
   const urls = [...output.matchAll(/<item><title>[^<]*<\/title><link>https:\/\/jndsystem\.kr([^<]*)<\/link>/g)].map(match => match[1]);
