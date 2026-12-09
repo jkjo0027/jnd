@@ -56,7 +56,8 @@ export async function generateMetadata({ params }: {
         const a = (await liveByPath(`/cases/${id}/`));
         const photo = a?.photos[0];
         const image = photo ? { src: `/uploads/${photo.id}-${photo.sizes.at(-1)}.webp`, alt: photo.alt } : undefined;
-        return a ? pageMeta({ title: a.seoTitle || `${a.title} | 제이앤디시스템`, description: a.seoDesc || a.summary, path: a.path, image, article: true }) : {};
+        return a ? pageMeta({ title: a.seoTitle || `${a.title} | 제이앤디시스템`, description: a.seoDesc || a.summary, path: a.path, image, article: true,
+            dates: { publishedAt: a.publishedAt ?? undefined, modifiedAt: a.updatedAt } }) : {};
     }
     const headline = `${casePlace(c)} ${c.title}`;
     return pageMeta({ title: `${headline} 시공사례 | 제이앤디시스템`, description: caseNotes[id]?.description ?? `${headline}. ${c.res}`,

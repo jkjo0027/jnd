@@ -1,21 +1,21 @@
-import { handbookArticles, handbookTopics, handbookCategory, handbookEditorial, handbookPath, detachedHandbookTopics } from '@/content/handbook';
+import { handbookArticle, handbookArticles, handbookTopics, handbookCategory, handbookEditorial, handbookPath, detachedHandbookTopics } from '@/content/handbook';
 import { caseById, publicCases } from '@/lib/gate';
 import { CASE_DETAILS } from '@/content/case-details';
 import { areaCasePath, publicAreaCases } from '@/content/area-records';
 import { equipmentPath, equipmentSource, publicEquipment } from '@/content/equipment';
-import { ALL_GUIDES } from '@/content/guides';
+import { ALL_GUIDES, handbookSlugByGuide } from '@/content/guides';
 import { quoteComparison, sensorComparison } from '@/content/guide-comparisons';
+import { guideEditorial } from '@/content/guide-editorial';
 import { branchCasePath, caseEvidenceForPage, publicBranchCases } from '@/content/branch-cases';
 import { parseBody, FIELDS } from '@/lib/content-body';
 import { contentLastmod } from '@/lib/lastmod';
 import { isPublic, publicRecords, recordByPath } from '@/lib/registry';
 import { answerSummary } from '@/lib/search-description';
-import { BRAND, MAIN_PHONE, SITE_URL, abs } from '@/lib/site';
+import { BRAND, MAIN_PHONE, RSS_PATH, RSS_TITLE, SITE_URL, abs } from '@/lib/site';
 import type { AuthoredPage } from '@/lib/server/content';
 import tier1 from '../../data/seo/tier1-100-urls.json';
 
-type FeedItem = { path: string; title: string; html: string; published: string | null; updated: string };
-export const RSS_PATH = '/rss.xml';
+type FeedItem = { path: string; title: string; html: string; published: string | null; updated: string; creator?: string };
 const xml = (value: string) => value.toWellFormed().replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[ch]!);
 const cdata = (value: string) => `<![CDATA[${value.replace(/\]\]>/g, ']]]]><![CDATA[>')}]]>`;
 const p = (text: string) => `<p>${xml(text)}</p>`;
@@ -55,7 +55,7 @@ export function handbookFeedItems(): FeedItem[] {
     const links = detached.length
       ? heading('상황별 개별 안내') + `<ul>${detached.map(a => `<li><a href="${xml(abs(handbookPath(a.slug)))}">${xml(a.title)}</a></li>`).join('')}</ul>`
       : '';
-    return { path, title: group.title, html: `<article><h1>${xml(group.title)}</h1>${p(group.answer)}${bodies}${links}</article>`, published: group.publishedAt, updated: contentLastmod(record).toISOString() };
+    return { path, title: group.title, html: `<article><h1>${xml(group.title)}</h1>${p(group.answer)}${bodies}${links}</article>`, published: group.publishedAt, updated: contentLastmod(record).toISOString(), creator: BRAND };
   });
 }
 
@@ -115,13 +115,11 @@ export function equipmentFeedItems(): FeedItem[] {
 
 export function guideFeedItems(): FeedItem[] {
   return ALL_GUIDES.flatMap(guide => {
-    const record = recordByPath(guide.path);
+    const { record, lead, primary, faqs, notes } = guideEditorial(guide);
     if (!record || !isPublic(record) || record.indexPolicy !== 'index') return [];
-    const answer = record.answerLead ?? answerSummary(guide.answer, guide.detail?.paras[0], guide.causes[0]?.d);
     const detail = guide.detail?.paras ?? [];
-    const faq = guide.detail?.faq ?? [];
-    const comparison = guide.id === 'g04' ? heading(sensorComparison.heading) + definitions(sensorComparison.rows)
-      : guide.id === 'g18' ? heading(quoteComparison.heading)
+    const comparison = guide.id === 'g04' ? heading(sensorComparison.heading) + p(sensorComparison.answer) + definitions(sensorComparison.rows)
+      : guide.id === 'g18' ? heading(quoteComparison.heading) + p(quoteComparison.answer)
         + `<table><caption>${xml(quoteComparison.caption)}</caption><thead><tr>${quoteComparison.columns.map(label => `<th scope="col">${xml(label)}</th>`).join('')}</tr></thead><tbody>`
         + quoteComparison.rows.map(([label, install, replace]) => `<tr><th scope="row">${xml(label)}</th><td>${xml(install)}</td><td>${xml(replace)}</td></tr>`).join('')
         + '</tbody></table>' : '';
@@ -134,17 +132,22 @@ export function guideFeedItems(): FeedItem[] {
     });
     const fieldExamples = caseEvidenceForPage(guide.path)
       .map(({ href, title, decision }) => `<h3><a href="${xml(abs(href))}">${xml(title)}</a></h3>${p(decision)}`);
-    const html = `<article><h1>${xml(guide.h1)}</h1>${p(answer)}`
-      + heading(guide.question) + (answer.includes(guide.answer) ? '' : p(guide.answer)) + comparison
+    const practicalGuide = handbookArticle(handbookSlugByGuide[guide.id]);
+    const html = `<article><h1>${xml(guide.h1)}</h1>${p(lead)}`
+      + heading(primary.q) + p(primary.a) + comparison
+      + notes.map(note => p(note.text) + `<p>${note.links.map(link => `<a href="${xml(abs(link.href))}">${xml(link.label)}</a>`).join(' · ')}</p>`).join('')
       + (detail.length ? heading('자세히 알아보기') + detail.map(p).join('') : '')
-      + heading('확인할 항목') + definitions(guide.causes.map(({ t, d }) => ({ label: t, value: d })))
+      + heading(guide.serviceIds[0] === 'install' ? '설치 조건과 선택 기준' : '확인할 항목')
+      + definitions(guide.causes.map(({ t, d }) => ({ label: t, value: d })))
       + heading('안전하게 볼 수 있는 것') + list(guide.observe)
       + (guide.stop.length ? heading('여기서 멈추세요') + list(guide.stop) : '')
       + heading('전문가가 하는 진단') + list(guide.pro)
-      + (faq.length ? heading('자주 묻는 질문') + faq.map(({ q, a }) => `<h3>${xml(q)}</h3>${p(a)}`).join('') : '')
+      + (practicalGuide ? heading('현장에서 준비할 자료')
+        + `<p><a href="${xml(abs(handbookPath(practicalGuide.slug)))}">${xml(practicalGuide.title)}</a></p>` + p(practicalGuide.answer) : '')
       + (fieldExamples.length ? heading('이 조건과 비교할 현장 작업 기록') + fieldExamples.join('') : '')
-      + (cases.length ? heading('관련 시공사례') + cases.join('') : '') + '</article>';
-    return [{ path: guide.path, title: guide.h1, html, published: record.publishedAt, updated: contentLastmod(record).toISOString() }];
+      + (cases.length ? heading('관련 시공사례') + cases.join('') : '')
+      + (faqs.length ? heading('자주 묻는 질문') + faqs.map(({ q, a }) => `<h3>${xml(q)}</h3>${p(a)}`).join('') : '') + '</article>';
+    return [{ path: guide.path, title: guide.h1, html, published: record.publishedAt, updated: contentLastmod(record).toISOString(), creator: BRAND }];
   });
 }
 
@@ -176,12 +179,13 @@ export function renderRss(pages: AuthoredPage[] = []): string {
     if (seen.has(item.path)) continue;
     const url = xml(abs(item.path));
     const publicationDate = item.published ? `<pubDate>${koreanRssDate(item.published)}</pubDate>` : '';
-    const entry = `<item><title>${xml(item.title)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid>${publicationDate}<atom:updated>${date(item.updated).toISOString()}</atom:updated><description>${cdata(item.html)}</description><content:encoded>${cdata(item.html)}</content:encoded></item>`;
+    const creator = item.creator ? `<dc:creator>${xml(item.creator)}</dc:creator>` : '';
+    const entry = `<item><title>${xml(item.title)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid>${publicationDate}${creator}<atom:updated>${date(item.updated).toISOString()}</atom:updated><description>${cdata(item.html)}</description><content:encoded>${cdata(item.html)}</content:encoded></item>`;
     const size = Buffer.byteLength(entry, 'utf8');
     // Keep complete bodies and stay comfortably below Naver's 10 MB submission limit.
     if (bytes + size > 9_000_000) break;
     seen.add(item.path); bytes += size; selected.push(entry);
   }
   const updated = items[0] ? koreanRssDate(items[0].updated) : undefined;
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>${BRAND} 설치·관리 안내</title><link>${SITE_URL}/</link><description>자동문 설치·점검·수리와 출입구 관리에 관한 검수된 안내 및 공개 글의 본문 전체</description><language>ko-KR</language><atom:link href="${abs(RSS_PATH)}" rel="self" type="application/rss+xml"/>${updated ? `<lastBuildDate>${updated}</lastBuildDate>` : ''}${selected.join('\n')}</channel></rss>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>${xml(RSS_TITLE)}</title><link>${SITE_URL}/</link><description>자동문 설치·점검·수리와 출입구 관리에 관한 검수된 안내 및 공개 글의 본문 전체</description><language>ko-KR</language><atom:link href="${abs(RSS_PATH)}" rel="self" type="application/rss+xml"/>${updated ? `<lastBuildDate>${updated}</lastBuildDate>` : ''}${selected.join('\n')}</channel></rss>\n`;
 }

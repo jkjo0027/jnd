@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
+import PublicationLine from '@/components/PublicationLine';
 import { fieldArticleJsonLd, pageMeta } from '@/lib/seo';
 import { MAIN_PHONE } from '@/lib/site';
 import { handbookArticle, handbookArticles, handbookTopics, handbookCategory, handbookPath, handbookEditorial, detachedHandbookTopics, originalHandbookGroup } from '@/content/handbook';
@@ -18,7 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const a = handbookArticles.find(a => a.slug === slug);
   return a ? pageMeta({ title: `${a.title} | 제이앤디시스템`, description: a.answer,
-    descriptionContext: [handbookEditorial(a.slug).explanation, a.decision, ...a.checks], path: handbookPath(a.slug) }) : {};
+    descriptionContext: [handbookEditorial(a.slug).explanation, a.decision, ...a.checks], path: handbookPath(a.slug), article: true,
+    dates: { publishedAt: a.publishedAt, modifiedAt: a.updatedAt } }) : {};
 }
 const serviceNames: Record<string, string> = { repair: '자동문 수리', install: '자동문 설치', sensor: '자동문 센서', switch: '자동문 스위치', keypad: '번호키·출입통제' };
 
@@ -41,8 +43,8 @@ export default async function HandbookArticle({ params }: { params: Promise<{ sl
       schema={{ description: a.answer, entities: [fieldArticleJsonLd({ path: handbookPath(a.slug), headline: a.title,
         description: a.answer, section: c.title, publishedAt: a.publishedAt, modifiedAt: a.updatedAt })] }} />
     <p className="handbook-eyebrow">{c.title}</p><h1>{a.title}</h1>
-    <p className="handbook-lead">{a.answer}</p>
-    <p className="handbook-date">제이앤디시스템 · 안내 갱신 <time dateTime={a.updatedAt}>{a.updatedAt}</time></p>
+    <section aria-label="핵심 요약"><p className="handbook-lead">{a.answer}</p></section>
+    <PublicationLine publishedAt={a.publishedAt} modifiedAt={a.updatedAt} />
     <nav className="handbook-topics" aria-label="필요한 상황으로 이동">{topics.map(t => <a key={t.slug} href={`#${t.slug}`}>{t.title}</a>)}{evidence.length > 0 && <a href="#field-records">사진과 실제 작업 기록</a>}{detached.length > 0 && <a href="#related-situations">상황별 개별 안내</a>}</nav>
     {original && <p><Link href={handbookPath(original.slug)}>{original.title} 전체 보기</Link></p>}
     {standaloneParts.length > 0 && <section className="handbook-topic">

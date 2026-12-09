@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
+import PublicationLine from '@/components/PublicationLine';
 import Icon from '@/components/Icon';
 import TelLink from '@/components/TelLink';
 import { RollingPhone } from '@/components/PhoneProvider';
@@ -51,8 +52,9 @@ export default async function AuthoredPageView({ p, draft = false }: {
     }[];
     const crumbs = [{ name: '홈', path: '/' }, ...(p.hub.startsWith('/areas/') ? [{ name: '출장 지역', path: '/areas/' }] : []), { name: HUB_NAME[p.hub] || p.hub, path: p.hub }, { name: p.title, path: p.path }];
     const ld: SchemaNode[] = [];
-    if (p.type === 'case' && !draft) ld.push(fieldArticleJsonLd({ path: p.path, headline: p.title, description: p.summary,
-      section: '자동문 시공사례', image: cover ? srcOf(cover, 1600) : undefined,
+    const article = p.type === 'case' || p.type === 'guide';
+    if (article && !draft) ld.push(fieldArticleJsonLd({ path: p.path, headline: p.title, description: p.summary,
+      section: p.type === 'case' ? '자동문 시공사례' : '자동문 증상 가이드', image: cover ? srcOf(cover, 1600) : undefined,
       publishedAt: p.publishedAt ?? undefined, modifiedAt: p.updatedAt }));
     if (p.type === 'service') ld.push(serviceJsonLd({ path: p.path, h1: p.title, lead: p.summary }));
     if (p.type === 'guide' && p.fields.answer)
@@ -66,8 +68,9 @@ export default async function AuthoredPageView({ p, draft = false }: {
         <Breadcrumb items={crumbs} schema={draft ? false : { description: p.summary, entities: ld }} />
         <p className="k">{TYPE_LABEL[p.type]}{p.type === 'case' && p.fields.place ? ` · ${p.fields.place}` : ''}{region ? ` · ${region.name}` : ''}{svc && p.type === 'region' ? ` · ${svc.h1}` : ''}</p>
         <h1>{p.title}</h1>
-        <p className="lede">{p.summary}</p>
-        {metaLine && <p className="au-meta">{metaLine}</p>}
+        <section aria-label="핵심 요약"><p className="lede">{p.summary}</p></section>
+        {article && !draft && <PublicationLine publishedAt={p.publishedAt ?? undefined} modifiedAt={p.updatedAt} />}
+        {(!article || draft) && metaLine && <p className="au-meta">{metaLine}</p>}
         {cover && <figure className="field-photo">
             <div className="photo"><img src={srcOf(cover, 1600)} srcSet={srcset(cover)} sizes="(max-width: 720px) 100vw, 720px" alt={cover.alt} width={cover.w} height={cover.h} className="img-cover"/></div>
             {cover.caption && <figcaption>{cover.caption}</figcaption>}

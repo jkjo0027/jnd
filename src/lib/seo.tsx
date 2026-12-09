@@ -1,7 +1,7 @@
-import { BRAND, MAIN_PHONE, abs } from '@/lib/site';
+import { BRAND, MAIN_PHONE, RSS_ALTERNATES, abs } from '@/lib/site';
 import { ORGANIZATION_ID, type SchemaNode } from '@/seo/entity-jsonld';
 import { recordByPath } from '@/lib/registry';
-import { contentLastmod } from '@/lib/lastmod';
+import { publicationDates, type PublicationDates } from '@/lib/lastmod';
 import type { Metadata } from 'next';
 import { searchDescription } from './search-description';
 import { searchTitle } from './search-title';
@@ -26,11 +26,12 @@ const focusedSearchPages: Record<string, { title?: string; description?: string 
 
 type PreferredImage = { src: string; alt: string; width?: number; height?: number };
 
-export function pageMeta(o: { title: string; description: string; descriptionContext?: (string | undefined)[]; path: string; image?: PreferredImage; article?: boolean; noindex?: boolean }): Metadata {
+export function pageMeta(o: { title: string; description: string; descriptionContext?: (string | undefined)[]; path: string; image?: PreferredImage; article?: boolean; dates?: PublicationDates; noindex?: boolean }): Metadata {
   const url = abs(o.path);
+  const record = recordByPath(o.path);
   const focused = focusedSearchPages[o.path];
   const title = searchTitle(focused?.title ?? o.title, o.path);
-  const authored = recordByPath(o.path)?.answerLead;
+  const authored = record?.answerLead;
   const preferred = articleSnippets[o.path] ?? authored ?? focused?.description ?? searchSummaries[o.path];
   const description = searchDescription(preferred ?? o.description,
     ...(preferred ? [o.description] : []), ...(o.descriptionContext ?? []));
@@ -45,13 +46,18 @@ export function pageMeta(o: { title: string; description: string; descriptionCon
   const { src, ...imageProperties } = image ?? {};
   const socialImages = src ? [{ url: abs(src), ...imageProperties }] : undefined;
   const hasFieldImage = Boolean(card?.fieldPhoto || (fieldArticle && o.image));
+  const noindex = o.noindex || record?.indexPolicy === 'noindex';
+  const { publishedAt, modifiedAt } = o.article ? publicationDates(record, o.dates) : {};
+  const openGraph = { title, description, url, siteName: BRAND, locale: 'ko_KR', images: socialImages ?? [] };
   return {
     title: { absolute: title }, description,
-    alternates: { canonical: url, types: { 'application/rss+xml': abs('/rss.xml') } },
-    robots: o.noindex ? { index: false, follow: false } : {
+    alternates: { canonical: url, types: RSS_ALTERNATES },
+    robots: noindex ? { index: false, follow: false } : {
       index: true, follow: true, ...(hasFieldImage ? { 'max-image-preview': 'large' } : {}),
     },
-    openGraph: { title, description, url, siteName: BRAND, locale: 'ko_KR', type: o.article ? 'article' : 'website', images: socialImages ?? [] },
+    openGraph: o.article
+      ? { ...openGraph, type: 'article', publishedTime: publishedAt, modifiedTime: modifiedAt }
+      : { ...openGraph, type: 'website' },
     twitter: { card: socialImages ? 'summary_large_image' : 'summary', title, description, images: socialImages ?? [] },
   };
 }
@@ -67,9 +73,7 @@ export function fieldArticleJsonLd(article: {
   modifiedAt?: string;
   mentions?: string[];
 }): SchemaNode {
-  const record = recordByPath(article.path);
-  const publishedAt = article.publishedAt ?? record?.publishedAt;
-  const modifiedAt = article.modifiedAt ?? (record ? contentLastmod(record).toISOString() : undefined);
+  const { publishedAt, modifiedAt } = publicationDates(recordByPath(article.path), article);
   const mentions = article.mentions?.filter(Boolean);
   return {
     '@type': 'Article', '@id': abs(article.path) + '#article',
@@ -77,7 +81,7 @@ export function fieldArticleJsonLd(article: {
     author: { '@id': ORGANIZATION_ID }, publisher: { '@id': ORGANIZATION_ID },
     ...(article.image ? { image: abs(article.image) } : {}),
     ...(publishedAt ? { datePublished: publishedAt } : {}),
-    ...(modifiedAt && (!publishedAt || Date.parse(modifiedAt) >= Date.parse(publishedAt)) ? { dateModified: modifiedAt } : {}),
+    ...(modifiedAt ? { dateModified: modifiedAt } : {}),
     ...(mentions?.length ? { mentions: mentions.map(name => ({ '@type': 'Thing', name })) } : {}),
   };
 }

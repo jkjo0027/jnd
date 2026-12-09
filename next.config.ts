@@ -49,7 +49,7 @@ const nextConfig: NextConfig = {
         source: '/:path(.*)',
         has: [{ type: 'host', value: 'jndsystem-kr.netlify.app' }],
         destination: 'https://jndsystem.kr/:path',
-        permanent: true,
+        statusCode: 301,
       },
       ...mergeRedirects,
       ...provinceRedirects,

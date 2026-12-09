@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
+import PublicationLine from '@/components/PublicationLine';
 import Icon from '@/components/Icon';
 import TelLink from '@/components/TelLink';
 import { RollingPhone } from '@/components/PhoneProvider';
@@ -11,6 +12,7 @@ import { SERVICES, serviceById, symsOf } from '@/content/services';
 import { ALL_GUIDES } from '@/content/guides';
 import { FAQ, SVCS } from '@/content/site-data';
 import { isPublicPath, recordByPath } from '@/lib/registry';
+import { publicationDates } from '@/lib/lastmod';
 import { publicCases } from '@/lib/gate';
 import { caseEvidenceForPage } from '@/content/branch-cases';
 import { handbookArticles, handbookCategories, handbookPath } from '@/content/handbook';
@@ -76,13 +78,15 @@ export default async function ServiceDetail({ params }: {
         .concat([{ t: '서울 전체 지역', href: '/areas/seoul/' }, { t: '경기 전체 지역', href: '/areas/gyeonggi/' }].filter((x) => isPublicPath(x.href.split('#')[0])));
     const hs = Array.from(s.id).reduce((a, c) => (Math.imul(a, 31) + c.charCodeAt(0)) >>> 0, 7);
     const faqs = s.faqIdx.map(i => FAQ[i]).filter(Boolean);
+    const isInstall = s.id === 'install';
     return (<PublicShell>
       <main className="page-narrow svcd">
         <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '서비스', path: '/services/' }, { name: s.h1, path: s.path }]}
           schema={{ description: s.lead, entities: [serviceJsonLd(s), ...faqJsonLd(faqs)] }} />
         <span className="ic"><Icon name={s.icon}/></span>
         <h1>{s.h1}</h1>
-        <p className="lede">{s.lead}</p>
+        <section aria-label="핵심 요약"><p className="lede">{s.lead}</p></section>
+        <PublicationLine {...publicationDates(recordByPath(s.path))} />
         {s.id === 'install' && <p id="machine" className="sr-only">자동문 기계(오퍼레이터·레일·행거) 설치·교체</p>}
         {s.extra && s.extra.map((t, i) => <p key={i} className="lede" style={{ fontSize: 'var(--fs-b)', color: 'var(--g700)', marginBottom: 16 }}>{t}</p>)}
         <h2>작업 범위</h2>
@@ -93,7 +97,8 @@ export default async function ServiceDetail({ params }: {
               {symsOf(s).map((y) => <div key={y.id} className="sym-card"><p className="t"><Icon name={y.icon}/>{y.t}</p><p className="d">{y.cause}</p></div>)}
             </div>
           </>)}
-        <h2>{s.id === 'install' ? '자동문 설치 방법과 6단계 시공 절차' : '작업 절차'}</h2>
+        <h2>{isInstall ? '자동문 설치는 어떤 순서로 진행하나요?' : '작업 절차'}</h2>
+        {isInstall && <p>현장에서 실제 통행 폭과 문짝 이동 공간을 잰 뒤 편개·양개·스윙 중 설치 방식을 정합니다. 출입 장치와 전원, 철거·마감 범위를 확인해 견적을 확정하고, 시공 뒤 안전 감지와 개폐를 시험합니다.</p>}
         <ol className="proc">{s.procedure.map((p, i) => <li key={p.t}><i>{i + 1}</i><div><p className="t">{p.t}</p><p className="d">{p.d}</p></div></li>)}</ol>
         {s.id === 'install' && <p><Link href="/services/b2b/">자동문 B2B 협업 규격서에서 목공·금속·배선 공정 확인</Link></p>}
         <h2>수리·교체 판단</h2>
@@ -106,7 +111,7 @@ export default async function ServiceDetail({ params }: {
           </Link>)}</div>
         </section>}
         <div className="cost">
-          <p className="k">비용</p>
+          <h2>{isInstall ? '자동문 설치 견적에는 무엇이 포함되나요?' : '비용'}</h2>
           {s.id === 'install' ? <p>출입구 사진과 대략 치수로 공사 범위를 안내하고, 현장 실측으로 설치 견적을 확정합니다. 철거·마감과 전원 공사까지 비교하려면 <Link href="/guides/g18/">자동문 설치 비용과 견적 항목</Link>을 확인하세요.</p>
             : <p>출장비 {INFO.fee} · 부품비와 작업비는 현장 점검 후 먼저 안내해 드려요. 비용에 영향을 주는 조건:</p>}
           <ul>{s.quoteFactors.map((f) => <li key={f}>{f}</li>)}</ul>
@@ -137,13 +142,13 @@ export default async function ServiceDetail({ params }: {
           <div className="related">{preparationGuides.map(a => <Link key={a.slug} href={handbookPath(a.slug)}>{a.title}</Link>)}</div>
           <p><Link href="/handbook/">설치·관리 실무 안내 전체 보기 →</Link></p>
         </section>}
-        {s.faqIdx.length > 0 && (<>
-            <h2>자주 묻는 질문</h2>
-            <div style={{ marginBottom: 40 }}>{s.faqIdx.map((i) => FAQ[i]).filter(Boolean).map((f) => <article key={f.q} className="faq-item"><h3>{f.q}</h3><p>{f.a}</p></article>)}</div>
-          </>)}
         {regionLinks.length > 0 && (<><h2>지역별 {s.h1} 안내</h2><p className="lede" style={{ fontSize: 'var(--fs-b)', marginBottom: 12 }}>평택 본사에서 서울 25개 자치구와 경기 31개 시·군 전역에 출장해요. 지역 페이지에서 현장 특성과 출장 범위를 확인하세요.</p><div className="related">{regionLinks.map((r) => <Link key={r.href} href={r.href}>{r.t}</Link>)}</div></>)}
         <h2>관련 서비스</h2>
         <div className="related">{s.relatedServices.map((id) => serviceById(id)).filter((x) => x && isPublicPath(x.path)).map((x) => <Link key={x!.id} href={x!.path}>{x!.h1}<Icon name="arrow-right" size={14}/></Link>)}</div>
+        {faqs.length > 0 && <section>
+          <h2>자주 묻는 질문</h2>
+          {faqs.map((f) => <article key={f.q} className="faq-item"><h3>{f.q}</h3><p>{f.a}</p></article>)}
+        </section>}
         <div className="cta-box">
           <p className="q">{card ? card.t : s.h1} 문제로 고민 중이세요?</p>
           <TelLink className="btn btn-primary"><Icon name="phone" size={20}/>전화 상담 <RollingPhone h={24}/></TelLink>

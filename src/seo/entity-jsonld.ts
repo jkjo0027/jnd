@@ -74,7 +74,10 @@ export function buildEntityJsonLd(input: {
 }) {
   const url = abs(input.path);
   const card = serpImage(input.path);
-  const image = card && { '@type': 'ImageObject', url: abs(card.jpg), width: 1200, height: 900, caption: card.alt };
+  const caseArticle = input.path.startsWith('/cases/') && input.path !== '/cases/';
+  const image = card && (!caseArticle || card.fieldPhoto)
+    ? { '@type': 'ImageObject', url: abs(card.jpg), width: 1200, height: 900, caption: card.alt }
+    : undefined;
   const pageId = url + '#webpage';
   const breadcrumbs = input.breadcrumbs ?? [];
   const breadcrumb = breadcrumbs.length > 1 ? {
@@ -89,7 +92,7 @@ export function buildEntityJsonLd(input: {
     return {
       '@id': url + (type === 'FAQPage' ? '#faq' : '#detail'),
       ...entity,
-      ...(image && [type].flat().some(t => /Article$/.test(t)) ? { image } : {}),
+      ...(image && !entity.image && [type].flat().some(t => /Article$/.test(t)) ? { image } : {}),
       mainEntityOfPage: { '@id': pageId },
     };
   });

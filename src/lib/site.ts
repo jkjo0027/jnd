@@ -6,6 +6,11 @@ export const SITE_HOST = 'jndsystem.kr';
 export const BRAND = '제이앤디시스템';
 export const BRAND_EN = 'J&D SYSTEM';
 export const SUB_BRAND = '스피드자동문';
+export const RSS_PATH = '/rss.xml';
+export const RSS_TITLE = `${BRAND} 설치·관리 안내 RSS`;
+export const RSS_ALTERNATES = {
+  'application/rss+xml': [{ url: SITE_URL + RSS_PATH, title: RSS_TITLE }],
+};
 
 /** 법인 대표번호 — 구조화 데이터·푸터·초기 HTML 의 기본 번호. 변경 시 docs/owner-approvals.md 근거 갱신 */
 export const MAIN_PHONE = '1661-3088';

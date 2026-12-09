@@ -4,7 +4,7 @@ import 'lucide-static/font/lucide.css';
 import './globals.css';
 import './home.css';
 import './pages.css';
-import { SITE_URL, BRAND } from '@/lib/site';
+import { SITE_URL, BRAND, RSS_ALTERNATES } from '@/lib/site';
 import NavigationScroll from '@/components/NavigationScroll';
 import { MotionProvider } from '@/components/MotionContext';
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     shortcut: { url: `${SITE_URL}/favicon.ico`, type: 'image/x-icon' },
     apple: { url: `${SITE_URL}/apple-touch-icon.png`, type: 'image/png', sizes: '180x180' },
   },
-  alternates: { types: { 'application/rss+xml': `${SITE_URL}/rss.xml` } },
+  alternates: { types: RSS_ALTERNATES },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
     other: process.env.NAVER_SITE_VERIFICATION ? { 'naver-site-verification': process.env.NAVER_SITE_VERIFICATION } : undefined,
