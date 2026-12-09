@@ -119,9 +119,17 @@ export async function syncIndexNow({ snapshot, store, key, publicKey, fetcher = 
 
   let acknowledged = previous.pages;
   let retryAt = 0;
+  let nextProbe = previous.nextProbe;
   try {
     const ownership = await verifyRootKey([key, publicKey], request);
-    const urls = await liveCandidates(pending.slice(0, batchSize), snapshot.pages, request);
+    const start = nextProbe?.deployId === snapshot.deployId ? Math.max(0, pending.indexOf(nextProbe.url)) : 0;
+    const end = start + batchSize;
+    const batch = pending.slice(start, end);
+    const urls = await liveCandidates(batch, snapshot.pages, request);
+    // If any live checks fail, give the following group a turn on the next run.
+    nextProbe = urls.length < batch.length && end < pending.length
+      ? { deployId: snapshot.deployId, url: pending[end] }
+      : null;
     if (!urls.length) return { status: 'awaiting-live-urls', pending: pending.length };
     if (!await matchesProduction(snapshot, request)) return { status: 'superseded', submitted: 0 };
     const result = await request(endpoint, {
@@ -145,7 +153,7 @@ export async function syncIndexNow({ snapshot, store, key, publicKey, fetcher = 
     return { status: 'accepted', http: result.status, submitted: urls.length, pending: pending.length - urls.length };
   } finally {
     const completed = await store.setJSON(checkpoint, {
-      ...previous, pages: acknowledged, lockUntil: 0, retryAt,
+      ...previous, pages: acknowledged, lockUntil: 0, retryAt, nextProbe,
     }, { onlyIfMatch: lock.etag });
     if (!completed.modified) throw new Error('IndexNow checkpoint changed before the run could save its result.');
   }
