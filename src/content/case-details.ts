@@ -1,4 +1,9 @@
 /** Details transcribed from the supplied eight case records. Advice is separated from work performed. */
+export const CASE_PHOTO_SIZE: Record<string, [width: number, height: number]> = {
+  c1: [700, 525], c2: [700, 933], c3: [700, 933], c4: [800, 500],
+  c5: [800, 500], c6: [800, 500], c7: [800, 500], c8: [800, 500],
+};
+
 export const CASE_DETAILS: Record<string, { caption: string; facts: [string, string][]; explanation: string; preparation: string; guides: string[] }> = {
   c1: {
     caption: '용인 양지읍 빌라에서 구동장치는 유지하고 간헐적 열림 불량의 원인인 무선터치 스위치를 교체했습니다.',
@@ -56,4 +61,14 @@ export const CASE_DETAILS: Record<string, { caption: string; facts: [string, str
     preparation: '이용자가 천천히 이동하는 구간과 출입구 앞 대기 공간, 철거할 바닥 부품의 위치를 알려 주세요. 통행 조건과 마감 범위는 현장 실측에서 함께 확인해 주세요.',
     guides: ['elderly-route', 'demolition-scope', 'wheelchair-route'],
   },
+};
+
+const repairCost = { href: '/guides/g17/', label: '자동문 수리비의 출장비·부품비·작업비 기준' };
+const installCost = { href: '/guides/g18/', label: '신규 설치와 기존 문 교체의 견적 비교표' };
+const repairService = { href: '/services/repair/', label: '자동문 고장 진단과 단품 수리 범위' };
+export const CASE_DECISION_LINKS: Record<string, { description: string; links: { href: string; label: string }[] }> = {
+  c1: { description: '기존 구동장치를 유지할 수 있었던 현장입니다. 다른 현장의 비용을 확인할 때는 스위치만 바꾸는지, 제어기나 모터도 점검하는지 구분하세요.', links: [repairService, repairCost] },
+  c2: { description: '이 현장에서는 안전센서 렌즈만 교체했습니다. 비슷한 증상의 견적을 비교할 때는 안전빔 점검과 센서 단품 교체 범위를 나누어 보세요.', links: [repairService, repairCost] },
+  c6: { description: '기존 여닫이문을 철거하는 작업이 포함됐습니다. 견적 비교 시 기존 문 철거와 바닥 마감의 포함 여부를 함께 확인하세요.', links: [installCost] },
+  c7: { description: '신설할 개구부를 실측해 시공한 현장입니다. 비슷한 공사라면 문짝·프레임 제작과 전원 인입을 누가 맡는지 견적에 따로 표시해 두세요.', links: [installCost] },
 };

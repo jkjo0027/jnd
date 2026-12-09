@@ -45,7 +45,6 @@ export function pageMeta(o: { title: string; description: string; descriptionCon
     : cardImage ?? o.image ?? { src: '/og.png', alt: `${BRAND} 자동문 설치·수리`, width: 1200, height: 630 };
   const { src, ...imageProperties } = image ?? {};
   const socialImages = src ? [{ url: abs(src), ...imageProperties }] : undefined;
-  const hasFieldImage = Boolean(card?.fieldPhoto || (fieldArticle && o.image));
   const noindex = o.noindex || record?.indexPolicy === 'noindex';
   const { publishedAt, modifiedAt } = o.article ? publicationDates(record, o.dates) : {};
   const openGraph = { title, description, url, siteName: BRAND, locale: 'ko_KR', images: socialImages ?? [] };
@@ -53,7 +52,7 @@ export function pageMeta(o: { title: string; description: string; descriptionCon
     title: { absolute: title }, description,
     alternates: { canonical: url, types: RSS_ALTERNATES },
     robots: noindex ? { index: false, follow: false } : {
-      index: true, follow: true, ...(hasFieldImage ? { 'max-image-preview': 'large' } : {}),
+      index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1,
     },
     openGraph: o.article
       ? { ...openGraph, type: 'article', publishedTime: publishedAt, modifiedTime: modifiedAt }

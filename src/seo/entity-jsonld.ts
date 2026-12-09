@@ -1,7 +1,7 @@
 import { serpImage } from '@/lib/serp-image';
 import { EXTERNAL_LINKS } from '@/content/external-links';
 import { SVCS } from '@/content/site-data';
-import { abs, BRAND, INFO, MAIN_PHONE, SITE_URL } from '@/lib/site';
+import { abs, BRAND, HEADQUARTERS, INFO, MAIN_PHONE, OFFICE_HOURS, SITE_URL } from '@/lib/site';
 
 export type SchemaNode = { '@type': string | string[]; [key: string]: unknown };
 export type BreadcrumbItem = { name: string; path: string };
@@ -22,16 +22,14 @@ function organization(): SchemaNode {
     taxID: INFO.biz,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '진위면 진위2산단로 140, 4층 421호',
-      addressLocality: '평택시',
-      addressRegion: '경기도',
-      addressCountry: 'KR',
+      streetAddress: HEADQUARTERS.streetAddress,
+      addressLocality: HEADQUARTERS.addressLocality,
+      addressRegion: HEADQUARTERS.addressRegion,
+      addressCountry: HEADQUARTERS.addressCountry,
     },
     openingHoursSpecification: [{
       '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '08:00',
-      closes: '18:00',
+      ...OFFICE_HOURS,
     }],
     sameAs: EXTERNAL_LINKS.filter(link => link.id === 'PL01').map(link => link.href),
     contactPoint: {

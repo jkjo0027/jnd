@@ -6,6 +6,7 @@ import cases from '@/content/branch-cases.json';
 import { isPublicPath } from '@/lib/registry';
 import { abs } from '@/lib/site';
 import { ORGANIZATION_ID } from '@/seo/entity-jsonld';
+import { legalAddressChecks, legalIntake } from '@/content/legal-intake';
 
 export function LegalDirectory({ city, base }: { city: string; base: string }) {
   const places = legalPlaces(city);
@@ -35,8 +36,10 @@ export default function LegalPlaceService({ city, base, place, phone }: { city: 
   const path = base + place.slug + '/';
   const lead = legalLead(city, place);
   const facilityNotes = legalFacilityNotes(place);
-  const sharedRoad = place.roads.find(road => road.shared);
-  const shared = sharedRoad?.shared;
+  const intake = legalIntake(place, cityLabel);
+  const addressChecks = intake || place.admins.length > 1 ? legalAddressChecks(place) : [];
+  const sharedRoad = !addressChecks.length && place.roads.find(road => road.shared);
+  const shared = sharedRoad ? sharedRoad.shared : undefined;
   const localCases = cases.filter(c => {
     const words = c.title.split(/\s+/);
     return (words.includes(cityLabel) || words.includes(city)) && words.includes(place.name) && isPublicPath('/cases/' + c.slug + '/');
@@ -56,17 +59,22 @@ export default function LegalPlaceService({ city, base, place, phone }: { city: 
       <tbody>{place.roads.map(r => <tr key={r.name}><th scope="row">{r.name}</th><td>{r.numbers.join(', ')}</td><td>{count(r.buildings)}곳</td><td>{count(r.businesses)}건</td><td>{r.kind.join('·')}</td></tr>)}</tbody></table></div>
       {sharedRoad && shared && <p>{sharedRoad.name} {shared.number}에는 {shared.sectors.join('·')} 등 사업체 {count(shared.count)}건이 같은 도로명주소로 수록돼 있습니다. 이런 주소라면 층·호수와 건물 공용문인지 점포 전용문인지도 알려 주세요.</p>}
     </section>}
+    {intake && <section><h2>{place.name} 주소에서 출장·설치를 문의하려면 무엇을 준비하나요?</h2>
+      <dl>{intake.rows.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    </section>}
     {localCases.length > 0 && <section><h2>{place.name}에서 실제로 어떤 수리를 했나요?</h2>{localCases.map(c => <p key={c.slug}><Link href={'/cases/'+c.slug+'/'}>{c.title}</Link> · {c.result}</p>)}</section>}
     <section><h2>{place.name} 출입구 상담에서는 무엇을 확인하나요?</h2>
-      {facilityNotes.map(({ kind, note }) => {
+      {facilityNotes.slice(0, addressChecks.length ? 1 : 2).map(({ kind, note }) => {
         const road = place.roads.find(item => item.kind.includes(kind));
         return <article key={note.title}>
           <h3>{road ? road.name + ' 일대 ' : ''}{note.title}</h3>
           <dl><dt>수리 전 관찰</dt><dd>{note.repair}</dd><dt>설치 실측</dt><dd>{note.install}</dd></dl>
         </article>;
       })}
+      {!!addressChecks.length && <dl>{addressChecks.map(({ label, value }) =>
+        <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
       <p><Link href="/faq/">증상별 실제 수리 사례</Link> · <Link href="/guides/g18/">설치·철거 견적 비교표</Link></p>
       <div className="cta-box"><a className="btn btn-primary" href={'tel:'+phone}>전화 상담 {phone}</a><Link className="btn btn-g100" href="/contact/#photo">현장 사진으로 문의</Link></div>
-    </section><p><small>지역 근거 · <a href="https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardList.do?bbsId=BBSMSTR_000000000052">행정안전부 관할구역 자료</a>{place.roads.length > 0 && <> · <a href="https://www.data.go.kr/data/15083033/fileData.do">소상공인시장진흥공단 상가정보</a></>}</small></p>
+    </section><p><small>지역 근거 · <a href="https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardList.do?bbsId=BBSMSTR_000000000052">행정안전부 관할구역 자료</a>{(place.roads.length > 0 || intake) && <> · <a href="https://www.data.go.kr/data/15083033/fileData.do">소상공인시장진흥공단 상가정보</a></>}</small></p>
   </main></PublicShell>;
 }

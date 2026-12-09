@@ -1,5 +1,6 @@
 import data from './equipment-models.json';
 import { isPublicPath } from '@/lib/registry';
+import { equipmentModelHandoff, equipmentModelIntake } from './equipment-model-intake';
 
 export const equipmentCategories = [
   { id: 'sensor', title: '감지·안전센서', service: '/services/sensor/' },
@@ -11,6 +12,13 @@ export const equipmentCategories = [
 export const equipmentPath = (slug: string) => `/equipment/${slug}/`;
 export const equipmentSource = (source: string) => data.sources[source as keyof typeof data.sources];
 export const publicEquipment = data.items.filter(item => isPublicPath(equipmentPath(item.slug)));
+type Equipment = typeof publicEquipment[number];
+
+export function equipmentRequestDetails(item: Equipment) {
+  const handoff = equipmentModelHandoff[item.slug];
+  const checks = equipmentModelIntake[item.slug] ?? [];
+  return (handoff ? [...checks, handoff] : checks).map(([label, value]) => ({ label, value }));
+}
 
 export function adjacentEquipment(item: typeof publicEquipment[number]) {
   const group = publicEquipment.filter(entry => entry.category === item.category);

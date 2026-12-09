@@ -19,6 +19,18 @@ export const CONSULT_PHONES = ['1661-3088', '1661-5863', '1661-6878'] as const;
 /** 사진 견적 문자 수신 휴대폰 (기존 사이트·시안). 업무용 알림 번호(010-6227-8644)와 분리한다 */
 export const SMS_PHONE = '010-8804-1555';
 
+export const HEADQUARTERS = {
+  addressRegion: '경기도',
+  addressLocality: '평택시',
+  streetAddress: '진위면 진위2산단로 140, 4층 421호',
+  addressCountry: 'KR',
+  building: '더퍼스트타워 평택',
+} as const;
+export const OFFICE_HOURS = {
+  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+  opens: '08:00', closes: '18:00',
+} as const;
+
 /** 사업자등록증(평택세무서 2021-03-10 발급, 운영자 제공 2026-11-05)과 대조한 값. 등록증 이미지는 저장소·공개 번들에 넣지 않는다 */
 export const INFO = {
   ceo: '김동훈 · 김준오 (공동사업자)',
@@ -28,9 +40,9 @@ export const INFO = {
   bizItems: '그 외 기타 전기장비 제조업 · 전자상거래업 · 기타 일반 기계 및 장비 수리업 · 자동문설치',
   bizKind: '일반과세자',
   biz: '619-64-00198',
-  addr: '경기도 평택시 진위면 진위2산단로 140, 4층 421호 (더퍼스트타워 평택)',
+  addr: `${HEADQUARTERS.addressRegion} ${HEADQUARTERS.addressLocality} ${HEADQUARTERS.streetAddress} (${HEADQUARTERS.building})`,
   addrShort: '경기 평택',
-  hours: '평일 08:00–18:00 (주말·공휴일 휴무)',
+  hours: `평일 ${OFFICE_HOURS.opens}–${OFFICE_HOURS.closes} (주말·공휴일 휴무)`,
   privacyOfficer: '김동훈 · 김준오 (공동사업자)',
   agencies: '27',
   fee: '사진 확인 후 안내',

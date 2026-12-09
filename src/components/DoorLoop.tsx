@@ -142,18 +142,45 @@ export default function DoorLoop({ bare = false, fit = 'cover', paused = false, 
     const el = ref.current; if (!el) return;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (paused || reduce) { const id = requestAnimationFrame(() => setT(STILL_FRAME)); return () => cancelAnimationFrame(id); }
-    let raf = 0, last: number | null = null, t = 0.6, vis = true;
-    const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; });
-    io.observe(el);
+    let raf: number | null = null, last: number | null = null, t = 0.6, visible = false;
     const mql = matchMedia('print');
-    const onPrint = () => setT(STILL_FRAME);
-    mql.addEventListener?.('change', onPrint);
+    const running = () => visible && !document.hidden && !mql.matches;
     const tick = (ts: number) => {
-      if (last != null && vis && !document.hidden) { t = (t + Math.min(0.1, (ts - last) / 1000)) % LOOP_TOTAL; setT(t); }
-      last = ts; raf = requestAnimationFrame(tick);
+      raf = null;
+      if (!running()) { last = null; return; }
+      if (last !== null) {
+        t = (t + Math.min(0.1, (ts - last) / 1000)) % LOOP_TOTAL;
+        setT(t);
+      }
+      last = ts;
+      raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(raf); io.disconnect(); mql.removeEventListener?.('change', onPrint); };
+    const sync = () => {
+      if (running()) {
+        if (raf === null) raf = requestAnimationFrame(tick);
+      } else {
+        if (raf !== null) cancelAnimationFrame(raf);
+        raf = null;
+        last = null;
+      }
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    const onPrint = () => {
+      if (mql.matches) setT(STILL_FRAME);
+      sync();
+    };
+    io.observe(el);
+    document.addEventListener('visibilitychange', sync);
+    mql.addEventListener?.('change', onPrint);
+    return () => {
+      if (raf !== null) cancelAnimationFrame(raf);
+      io.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      mql.removeEventListener?.('change', onPrint);
+    };
   }, [paused]);
   const sx = box.w / 1920, sy = box.h / 1080;
   const sc = fit === 'contain' ? Math.min(sx, sy) : Math.max(sx, sy);

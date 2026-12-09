@@ -14,6 +14,8 @@ import { faqJsonLd } from '@/seo/entity-jsonld';
 import '../../../handbook/handbook.css';
 
 import { comparisons, comparisonPath } from '@/content/catalog-comparisons';
+import { catalogIdentity, catalogOptionReason, individualListingNotes, listingCheck, partChecklist } from '@/content/catalog-intake';
+import { catalogEvidence, documentedAlternatives, listingIntake, partDecision, usesPartEvidence } from '@/content/catalog-evidence';
 
 type Editorial = {
   lead: string;
@@ -30,6 +32,8 @@ const catalogSearchTitles: Record<string, string> = {
   '68': '순흥전기 SH-1220CN·SH-24122CN 어댑터 12V 2A',
   '98': '태양 SUN-4500BT 비상배터리 | SUN-3500용',
   '99': '태양 SUN-5000BT 비상배터리 | SUN-4000용',
+  '63': '태양 SUN-2500·3500·4000 호환 안전빔 렌즈·케이블',
+  '127': '태양 SUN-2500·3500·4000 정품 안전빔 렌즈·케이블',
   '332': '태양 M-224 리모컨 2개·SUN-205K 수신기 세트',
   '365': 'TC-2400 무선리모컨 2개·TC-2400 RX 수신기 세트',
   '372': 'H&T HT-SPRING 리모컨·HT-BR100 수신기 세트',
@@ -37,6 +41,7 @@ const catalogSearchTitles: Record<string, string> = {
   '378': 'YC-UT-T1-MG 근접센서·SD-RX1 수신기 세트',
   '383': 'GN-W IR Mini 근접센서·GN-IR WR 수신기 세트',
   '385': 'SM6-TC-2600 리모컨·TC-2500RX 수신기 세트',
+  '388': 'H&T HT-FT3 리모컨 2개·HT-FR3 수신기 세트',
   '404': '태양 S-TOL1707 무선스위치·S-REL-1707 수신기 세트',
   '405': '태양 SUN-2500·3500·4000 안전센서 호환 케이블',
   '414': '태양 SUN-2500·3500·4000 안전센서 정품 케이블',
@@ -77,6 +82,13 @@ export default async function CatalogPartPage({ params }: Props) {
     : partVariants(part).slice(0, 2);
   const relatedPairs = comparisons.filter(item => item.left.id === id || item.right.id === id);
   const brand = part.brand;
+  const useEvidence = usesPartEvidence(id);
+  const evidence = catalogEvidence(part);
+  const decision = partDecision(part);
+  const intake = listingIntake(part);
+  const documented = documentedAlternatives(part).filter(({item}) => !evidence.links.some(row => row.item.id === item.id));
+  const { rows: identity, others } = catalogIdentity(part);
+  const checks = partChecklist(part.category).filter((_, index) => index !== (others.length ? 0 : 2));
   const photo = localPartPhoto[id] ?? part.photo;
   const description = answerSummary(editorial?.lead ?? comparison?.check ?? `${part.title}의 제품 표기를 확인하세요.`,
     editorial?.decision, group.compare, group.record);
@@ -127,6 +139,38 @@ export default async function CatalogPartPage({ params }: Props) {
         </div>)}</dl>
         <ul className="handbook-checks">{[...new Set(editorial.specs.map(spec => spec.source))].map(source =>
           <li key={source}><a href={source}>원자료에서 내용 확인</a></li>)}</ul>
+      </>}
+      <h2>{part.models[0] ?? group.title} 주문서에는 무엇을 적어야 하나요?</h2>
+      {!useEvidence && <p>{listingCheck(part)}</p>}
+      {individualListingNotes[id] && <p>{individualListingNotes[id]}</p>}
+      {useEvidence ? <><dl className="equipment-facts">
+        {intake.map(([label, value]) => <div key={label} style={{ display: 'contents' }}><dt>{label}</dt><dd>{value}</dd></div>)}
+        <dt>고장 접수</dt><dd>{decision.isolate}</dd>
+      </dl>
+      {decision.tags.length > 0 ? <p>{decision.tags[0]}</p> : <p>{decision.compare}</p>}
+      {evidence.links.length > 0 && <>
+        <h2>{evidence.model} 표기가 있는 다른 판매 구성</h2>
+        <dl className="equipment-facts">{evidence.links.map(({ item, shared, differences, role }) => <div key={item.id} style={{ display: 'contents' }}>
+          <dt><Link href={partPath(item.id)}>{item.title}</Link></dt>
+          <dd>{shared} 표기가 함께 확인됩니다. 별도 공급 항목은 {role}{differences.length ? ` · ${differences.join('·')}` : ''}입니다.</dd>
+        </div>)}</dl>
+        <p>상품 목록에서 함께 나타나는 모델 표기입니다. 기존 장치와 교차 사용할 때는 장착 방식과 실제 공급 구성까지 확인하세요.</p>
+      </>}
+      {documented.length > 0 && <section>
+        <h2>공급 범위를 더 좁혀 볼 때 참고할 품목</h2>
+        <dl className="equipment-facts">{documented.map(({item, basis, distinct, detail}) => <div key={item.id} style={{ display: 'contents' }}>
+          <dt><Link href={partPath(item.id)}>{item.title}</Link></dt>
+          <dd>{basis}{distinct.length > 0 && ` · 구성 구분 ${distinct.join('·')}`}{detail && <p>{detail}</p>}</dd>
+        </div>)}</dl>
+      </section>}
+      </> : <>
+        <dl className="equipment-facts">{[...identity, ...checks].map(([label, guidance]) => <div key={label} style={{ display: 'contents' }}>
+          <dt>{label}</dt><dd>{guidance}</dd>
+        </div>)}</dl>
+        <p>{group.record}</p>
+        {others.length > 0 && <ul className="handbook-checks">{others.map(other => <li key={other.id}>
+          <Link href={partPath(other.id)}>{other.title}</Link><p>{catalogOptionReason(part, other)}</p>
+        </li>)}</ul>}
       </>}
       {references.length > 0 ? <>
         <h2>주문 전에 비교할 부품</h2>

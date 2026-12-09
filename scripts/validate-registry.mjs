@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { inspectTopicCatalog } from '../src/lib/seo-quality-gate.ts';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const R = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data/registry', f), 'utf8'));
 const errs = [];
@@ -66,6 +67,13 @@ if (fs.existsSync(manifestPath)) {
   const has = new Set(man.pageIds);
   for (const r of led.records) if ((r.status === 'approved' || r.status === 'published' || r.status === 'review' || r.status === 'evidence_ready') && !has.has(r.pageId)) err(`본문 없는 ${r.status} 페이지 ${r.pageId}`);
 }
+const topicCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/seo/field-topics.json'), 'utf8'));
+const casePaths = new Set(led.records.filter(record => record.type === 'case' && record.contentStatus === 'PUBLISHED'
+  && record.indexEligibility && record.indexPolicy === 'index').map(record => record.path));
+const topicChecks = inspectTopicCatalog(topicCatalog, led.records.map(record => ({
+  path: record.path, title: record.primaryIntent, intent: record.primaryIntent,
+})), url => casePaths.has(url));
+for (const url of topicChecks.errors) err(`허브·가이드 등록 오류 ${url}`);
 if (errs.length) { console.error('[validate-registry] 실패\n - ' + errs.join('\n - ')); process.exit(1); }
 const pub = led.records.filter((r) => r.contentStatus === 'PUBLISHED' && r.indexEligibility).length;
 console.log(`[validate-registry] OK pages ${cand.pages.length} keywords ${kw.keywords.length} aliases ${al.aliases.length} ledger ${led.records.length} published ${pub}`);

@@ -9,13 +9,16 @@ import { RollingPhone } from '@/components/PhoneProvider';
 import { fieldArticleJsonLd, pageMeta } from '@/lib/seo';
 import { answerSummary } from '@/lib/search-description';
 import { publicCases, caseById } from '@/lib/gate';
-import { CASE_DETAILS } from '@/content/case-details';
+import { CASE_DETAILS, CASE_PHOTO_SIZE } from '@/content/case-details';
+import CaseDecisionLinks from '@/components/CaseDecisionLinks';
+import PublicationLine from '@/components/PublicationLine';
 import { areaCasePath, publicAreaCases } from '@/content/area-records';
 import { branchCasePath, casePartGroups, casesForPartGroup, publicBranchCases, type BranchCase } from '@/content/branch-cases';
 import { partGroups } from '@/content/parts';
 import { SVCS } from '@/content/site-data';
 import { SERVICES } from '@/content/services';
-import { isPublicPath } from '@/lib/registry';
+import { isPublicPath, recordByPath } from '@/lib/registry';
+import { publicationDates } from '@/lib/lastmod';
 import { handbookArticle, handbookEditorial, handbookPath } from '@/content/handbook';
 import { gyeonggiRegionForCase } from '@/content/gyeonggi-fieldwork';
 import { GYEONGGI } from '@/content/gen/regions-gyeonggi';
@@ -91,6 +94,7 @@ export default async function CaseDetail({ params }: {
     const neighborhoods = c.regionId ? caseNeighborhoods(c.regionId, rl.href, c.id) : [];
     const path = `/cases/${c.id}/`;
     const headline = `${casePlace(c)} ${c.title}`;
+    const [width, height] = CASE_PHOTO_SIZE[c.id] ?? [];
     const article = fieldArticleJsonLd({ path, headline, description: caseNotes[id]?.description ?? c.res,
         section: c.kind === 'repair' ? '자동문 수리' : '자동문 설치·교체', image: c.img, mentions: [c.svcT] });
     const steps = [{ k: c.kind === 'repair' ? '증상' : '설치 요청', v: c.sym, icon: 'circle-alert', n: '01' }, { k: '점검', v: c.check, icon: 'search', n: '02' }, { k: '조치', v: c.act, icon: 'wrench', n: '03' }, { k: '결과', v: c.res, icon: 'circle-check', n: '04' }];
@@ -100,8 +104,9 @@ export default async function CaseDetail({ params }: {
         <p className="k">{svcCard?.t || c.svcT} 작업 기록</p>
         <h1>{headline}</h1>
         <p className="lede">{answerSummary(caseNotes[id]?.description ?? c.sym, c.res, c.act)}</p>
+        <PublicationLine {...publicationDates(recordByPath(path))} />
         <figure className="field-photo">
-          <div className="photo"><img src={c.img} alt={headline} width={800} height={600} className="img-cover"/></div>
+          <div className="photo"><img src={c.img} alt={headline} width={width} height={height} fetchPriority="high" className="img-cover"/></div>
           {detail && <figcaption>{detail.caption}</figcaption>}
         </figure>
         <ol className="steps4">{steps.map((t) => <li key={t.k}><span className="ic"><Icon name={t.icon}/></span><div><p className="kk">{t.n} {t.k}</p><p className="v">{t.v}</p></div></li>)}</ol>
@@ -119,6 +124,7 @@ export default async function CaseDetail({ params }: {
           <h2>비슷한 현장을 상담할 때</h2><p className="lede" style={{ fontSize: 'var(--fs-b)' }}>{detail.preparation}</p>
           <div className="case-list-sm">{relatedArticles.map(a => <Link className="case-sm" key={a.slug} href={handbookPath(a.slug)}><span className="tx"><strong>{a.title}</strong><span style={{ display: 'block', marginTop: 6 }}>{a.answer}</span></span><Icon name="chevron-right" /></Link>)}</div>
         </section>}
+        <CaseDecisionLinks id={id}/>
         <div className="cta-box">
           <p className="q">{c.kind === 'repair' ? '같은 증상으로 고민 중이세요?' : '비슷한 출입구에 자동문 설치를 알아보고 계세요?'}</p>
           <TelLink className="btn btn-primary"><Icon name="phone" size={20}/>전화 상담 <RollingPhone h={24}/></TelLink>

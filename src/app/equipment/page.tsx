@@ -3,6 +3,7 @@ import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
 import { equipmentCategories, equipmentPath, publicEquipment } from '@/content/equipment';
 import { partGroups, partPath, publicParts } from '@/content/parts';
+import { comparisons, comparisonPath, productLabel } from '@/content/catalog-comparisons';
 import { casesForPartGroup, branchCasePath } from '@/content/branch-cases';
 import { handbookArticle, handbookPath } from '@/content/handbook';
 import { pageMeta } from '@/lib/seo';
@@ -16,11 +17,15 @@ export const metadata = pageMeta({
 
 export default function EquipmentIndex() {
   const groups = Object.entries(partGroups).filter(([id]) => publicParts.some(part => part.category === id));
+  const comparisonGroups = groups.flatMap(([id, group]) => {
+    const items = comparisons.filter(item => item.left.category === id);
+    return items.length ? [{ id, title: group.title, items }] : [];
+  });
   return <PublicShell><main className="page-narrow handbook">
     <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '설치·관리 실무 안내', path: '/handbook/' }, { name: '장비 모델 확인', path: '/equipment/' }]} />
     <h1>자동문 장비 모델 확인</h1>
     <p className="handbook-lead">자동문에서 보이는 모델명으로 장비를 찾아보세요. 제조사 자료와 대조할 부분, 시설에서 남길 점검 자료가 정리되어 있습니다.</p>
-    <nav className="handbook-topics" aria-label="장비 종류">{equipmentCategories.map(group => <a key={group.id} href={`#${group.id}`}>{group.title}</a>)}<a href="#parts">부품 사진과 모델</a></nav>
+    <nav className="handbook-topics" aria-label="장비 종류">{equipmentCategories.map(group => <a key={group.id} href={`#${group.id}`}>{group.title}</a>)}<a href="#parts">부품 사진과 모델</a><a href="#comparisons">부품 비교표</a></nav>
     {equipmentCategories.map(group => <section key={group.id} id={group.id} className="handbook-category">
       <h2>{group.title}</h2>
       <div className="handbook-grid">{publicEquipment.filter(item => item.category === group.id).map(item => <Link key={item.slug} href={equipmentPath(item.slug)} className="handbook-card">
@@ -52,5 +57,15 @@ export default function EquipmentIndex() {
         </section>;
       })}
     </section>
+    {comparisonGroups.length > 0 && <section className="handbook-category" id="comparisons">
+      <h2>부품 이름으로 비교표 찾기</h2>
+      <p>기존 부품의 브랜드와 모델을 확인한 뒤, 교체 후보의 판매 구성과 원문 사양을 비교하세요.</p>
+      {comparisonGroups.map(group => <section key={group.id}>
+        <h3>{group.title}</h3>
+        <ul className="equipment-list">{group.items.map(item => <li key={item.slug}>
+          <Link href={comparisonPath(item.slug)} prefetch={false}>{productLabel(item.left)} · {productLabel(item.right)} 비교</Link>
+        </li>)}</ul>
+      </section>)}
+    </section>}
   </main></PublicShell>;
 }

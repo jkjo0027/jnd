@@ -21,6 +21,7 @@ import DistrictService, { DistrictFacts } from '@/components/DistrictService';
 
 import LegalPlaceService, { LegalDistrictLinks } from '@/components/LegalPlaceService';
 import { legalLead, legalPlaces } from '@/content/legal-places';
+import { legalIntake } from '@/content/legal-intake';
 
 type Route = { city: string; place?: string[] };
 
@@ -53,7 +54,11 @@ export async function generateMetadata({ params }: { params: Promise<Route> }): 
   if (legal) return pageMeta({
     title: [region.label, legal.gu, legal.name, '자동문 수리·설치'].filter(Boolean).join(' '),
     description: legalLead(region.name, legal),
-    descriptionContext: [`${legal.admins.join('·')} 관할과 ${legal.roads.slice(0, 2).map(road => road.name).join('·') || legal.name} 주소별 출입구 접수 안내입니다.`],
+    descriptionContext: [
+      `${legal.admins.join('·')} 관할과 ${legal.roads.slice(0, 2).map(road => road.name).join('·') || legal.name} 주소별 출입구 접수 안내입니다.`,
+      legalIntake(legal, region.label)?.rows[0].value,
+      `${legal.name} 건물의 공용 출입구와 점포 전용문을 구분해 접수하세요.`,
+    ],
     path,
   });
   if (district && !local) return pageMeta({

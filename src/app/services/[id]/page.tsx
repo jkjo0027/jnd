@@ -62,6 +62,7 @@ export default async function ServiceDetail({ params }: {
     const guides = ALL_GUIDES.filter((g) => s.guideIds.includes(g.id) && isPublicPath(g.path));
     const moreGuides = ALL_GUIDES.filter((g) => {
         if (s.guideIds.includes(g.id) || !isPublicPath(g.path)) return false;
+        if ((s.id === 'install' && g.id === 'g18') || (s.id === 'repair' && g.id === 'g17')) return false;
         const primaryPublicService = g.serviceIds.map(serviceById).find((service) => service && isPublicPath(service.path));
         return primaryPublicService?.id === s.id;
     });
@@ -115,6 +116,7 @@ export default async function ServiceDetail({ params }: {
           {s.id === 'install' ? <p>출입구 사진과 대략 치수로 공사 범위를 안내하고, 현장 실측으로 설치 견적을 확정합니다. 철거·마감과 전원 공사까지 비교하려면 <Link href="/guides/g18/">자동문 설치 비용과 견적 항목</Link>을 확인하세요.</p>
             : <p>출장비 {INFO.fee} · 부품비와 작업비는 현장 점검 후 먼저 안내해 드려요. 비용에 영향을 주는 조건:</p>}
           <ul>{s.quoteFactors.map((f) => <li key={f}>{f}</li>)}</ul>
+          {s.id === 'repair' && <p><Link href="/guides/g17/">출장비·부품비·작업비를 구분하는 자동문 수리 견적 기준</Link></p>}
         </div>
         <h2>상담 때 알려주시면 빨라요</h2>
         <ul className="checks">{s.customerInfo.map((it) => <li key={it}><Icon name="check"/>{it}</li>)}</ul>
