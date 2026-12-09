@@ -19,7 +19,7 @@ import { ORGANIZATION_ID } from '@/seo/entity-jsonld';
 import { districtLead, districtsFor } from '@/content/district-service';
 import DistrictService, { DistrictFacts } from '@/components/DistrictService';
 
-import LegalPlaceService from '@/components/LegalPlaceService';
+import LegalPlaceService, { LegalDistrictLinks } from '@/components/LegalPlaceService';
 import { legalLead, legalPlaces } from '@/content/legal-places';
 
 type Route = { city: string; place?: string[] };
@@ -52,7 +52,9 @@ export async function generateMetadata({ params }: { params: Promise<Route> }): 
   const { region, local, district, legal, path } = result;
   if (legal) return pageMeta({
     title: [region.label, legal.gu, legal.name, '자동문 수리·설치'].filter(Boolean).join(' '),
-    description: legalLead(region.name, legal), path,
+    description: legalLead(region.name, legal),
+    descriptionContext: [`${legal.admins.join('·')} 관할과 ${legal.roads.slice(0, 2).map(road => road.name).join('·') || legal.name} 주소별 출입구 접수 안내입니다.`],
+    path,
   });
   if (district && !local) return pageMeta({
     title: `${region.label} ${district.name} 자동문 수리·설치 | ${district.roads[0]?.name ?? region.name} 출입구 상담`,
@@ -161,6 +163,7 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
         </article>)}
       </section>}
       {district && <DistrictFacts rid={region.regionId} d={district} />}
+      <LegalDistrictLinks base={cityPath} district={local.name} />
       <p><Link href={`${cityPath}#neighborhoods`}>{cityName} {region.regionId === 'r48' || region.regionId === 'r53' ? '전체 읍·면·동' : '세부 지역별'} 자동문 출장 안내</Link></p>
       {sameGroup.length > 0 && <section>
         <h2>{local.group}의 다른 출장 지역</h2>

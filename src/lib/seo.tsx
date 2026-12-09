@@ -35,15 +35,24 @@ export function pageMeta(o: { title: string; description: string; descriptionCon
   const description = searchDescription(preferred ?? o.description,
     ...(preferred ? [o.description] : []), ...(o.descriptionContext ?? []));
   const card = serpImage(o.path);
-  const image = card ? { src: card.jpg, alt: title + ' · ' + card.alt + ' · 대표번호 ' + MAIN_PHONE, width: 1200, height: 900, type: 'image/jpeg' } : o.image ?? { src: '/og.png', alt: `${BRAND} 자동문 설치·수리`, width: 1200, height: 630 };
-  const { src, ...imageProperties } = image;
-  const socialImage = { url: abs(src), ...imageProperties };
+  const fieldArticle = o.article && o.path.startsWith('/cases/');
+  const cardImage = card && {
+    src: card.jpg, alt: title + ' · ' + card.alt + ' · 대표번호 ' + MAIN_PHONE, width: 1200, height: 900, type: 'image/jpeg',
+  };
+  const image = fieldArticle
+    ? (card?.fieldPhoto ? cardImage : o.image)
+    : cardImage ?? o.image ?? { src: '/og.png', alt: `${BRAND} 자동문 설치·수리`, width: 1200, height: 630 };
+  const { src, ...imageProperties } = image ?? {};
+  const socialImages = src ? [{ url: abs(src), ...imageProperties }] : undefined;
+  const hasFieldImage = Boolean(card?.fieldPhoto || (fieldArticle && o.image));
   return {
     title: { absolute: title }, description,
     alternates: { canonical: url, types: { 'application/rss+xml': abs('/rss.xml') } },
-    robots: o.noindex ? { index: false, follow: false } : { index: true, follow: true },
-    openGraph: { title, description, url, siteName: BRAND, locale: 'ko_KR', type: o.article ? 'article' : 'website', images: [socialImage] },
-    twitter: { card: 'summary_large_image', title, description, images: [socialImage] },
+    robots: o.noindex ? { index: false, follow: false } : {
+      index: true, follow: true, ...(hasFieldImage ? { 'max-image-preview': 'large' } : {}),
+    },
+    openGraph: { title, description, url, siteName: BRAND, locale: 'ko_KR', type: o.article ? 'article' : 'website', images: socialImages ?? [] },
+    twitter: { card: socialImages ? 'summary_large_image' : 'summary', title, description, images: socialImages ?? [] },
   };
 }
 
