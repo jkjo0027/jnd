@@ -18,7 +18,7 @@ function fixture(initial = null, liveUrls = []) {
   let record = initial;
   let version = 0;
   const posts = [];
-  const env = { deployId: first.deployId, http: 200, removalStatus: 308, proof: fixtureKey };
+  const env = { deployId: first.deployId, http: 200, removalStatus: 308, proof: fixtureKey, unavailable: new Set() };
   const store = {
     async getWithMetadata() { return structuredClone(record); },
     async setJSON(_key, data, options) {
@@ -31,6 +31,7 @@ function fixture(initial = null, liveUrls = []) {
     if (url === site + '/jnd-indexnow-deploy.txt') return new Response(env.deployId);
     if (url === site + '/stale-env-key.txt') return new Response('missing', { status: 404 });
     if (url === site + '/' + fixtureKey + '.txt') return new Response(env.proof);
+    if (options.method === 'HEAD' && env.unavailable.has(url)) return new Response(null, { status: 503 });
     if (url === old && options.method === 'HEAD') return new Response(null, { status: env.removalStatus });
     if ((url === yen || liveUrls.includes(url)) && options.method === 'HEAD') return new Response(null, { headers: { 'content-type': 'text/html' } });
     assert.equal(url, 'https://searchadvisor.naver.com/indexnow');
@@ -86,6 +87,23 @@ test('IndexNow posts new and verified moved URLs once across concurrent schedule
   await Promise.all([f.run(second), f.run(second)]);
   assert.deepEqual(f.posts, [[yen, old].sort()]);
   assert.equal((await f.run(second)).status, 'unchanged');
+});
+
+test('IndexNow checks URLs after a full batch of temporarily unavailable new URLs', async () => {
+  const updated = site + '/a-published/';
+  const pages = Object.fromEntries(Array.from({ length: 200 }, (_, i) => [site + '/b-new-' + i + '/', 'b'.repeat(64)]));
+  const f = fixture(null, [updated, ...Object.keys(pages)]);
+  const prior = { ...first, pages: { [updated]: 'a'.repeat(64) } };
+  await f.run(prior);
+  f.env.deployId = second.deployId;
+  f.env.unavailable = new Set(Object.keys(pages));
+  const current = { ...second, pages: { ...pages, [updated]: 'c'.repeat(64) } };
+  assert.equal((await f.run(current)).status, 'awaiting-live-urls');
+  assert.equal((await f.run(current)).submitted, 1);
+  assert.deepEqual(f.posts, [[updated]]);
+  f.env.unavailable.clear();
+  assert.equal((await f.run(current)).submitted, 200);
+  assert.equal((await f.run(current)).status, 'unchanged');
 });
 
 test('IndexNow keeps failed POSTs and unverified removals pending across calls', async () => {

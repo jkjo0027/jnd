@@ -39,7 +39,13 @@ const catalog = new Map(JSON.parse(R('src/content/parts-catalog.json')).map(p =>
 const comparisonNotes = JSON.parse(R('src/content/comparison-editorial.json'));
 const equipmentNotes = JSON.parse(R('src/content/part-editorial.json'));
 const pairs = JSON.parse(R('src/content/part-comparison-pairs.json'));
+const legalPlaces = new Map(Object.values(JSON.parse(R('src/content/gyeonggi-legal.json')))
+  .flatMap(places => places.map(place => ['GG-legal-' + place.code, place])));
+const legalTemplates = ['src/components/LegalPlaceService.tsx', 'src/content/legal-places.ts', 'src/content/district-service.ts']
+  .map(file => tpl(file).replaceAll('\r\n', '\n'));
 const sourceFor = (r) => {
+  const legal = legalPlaces.get(r.pageId);
+  if (legal) return JSON.stringify([legal, ...legalTemplates]);
   if (r.pageId.startsWith('EQ-compare-')) {
     const ids = r.pageId.slice('EQ-compare-'.length).split('-');
     return JSON.stringify([comparisonNotes[ids.join("-")], ids.map(id => [catalog.get(id), equipmentNotes[id]])]) + tpl('src/app/equipment/compare/[pair]/page.tsx') + tpl('src/content/catalog-comparisons.ts');
@@ -81,7 +87,11 @@ for (const r of ledger) {
   }
   const h = crypto.createHash('sha256').update(material).digest('hex').slice(0, 16);
   hashes[r.pageId] = h;
-  if (prev[r.pageId] !== h) { lm[r.pageId] = changedAt; changed++; }
+  if (prev[r.pageId] === h) continue;
+  // An absent baseline only establishes the current fingerprint.
+  if (!prev[r.pageId] && lm[r.pageId]) continue;
+  lm[r.pageId] = prev[r.pageId] ? changedAt : r.publishedAt || r.updatedAt;
+  changed++;
 }
 fs.writeFileSync(HASHES, JSON.stringify(hashes, null, 1) + '\n');
 fs.writeFileSync(LM, JSON.stringify(lm, null, 1) + '\n');

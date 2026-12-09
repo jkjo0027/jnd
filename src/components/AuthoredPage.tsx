@@ -69,7 +69,10 @@ export default async function AuthoredPageView({ p, draft = false }: {
         <p className="k">{TYPE_LABEL[p.type]}{p.type === 'case' && p.fields.place ? ` · ${p.fields.place}` : ''}{region ? ` · ${region.name}` : ''}{svc && p.type === 'region' ? ` · ${svc.h1}` : ''}</p>
         <h1>{p.title}</h1>
         <section aria-label="핵심 요약"><p className="lede">{p.summary}</p></section>
-        {article && !draft && <PublicationLine publishedAt={p.publishedAt ?? undefined} modifiedAt={p.updatedAt} />}
+        {article && !draft && p.showMeta && <PublicationLine
+          createdAt={p.createdAt} publishedAt={p.publishedAt ?? undefined}
+          modifiedAt={p.updatedAt} reviewedAt={p.reviewedAt ?? undefined}
+        />}
         {(!article || draft) && metaLine && <p className="au-meta">{metaLine}</p>}
         {cover && <figure className="field-photo">
             <div className="photo"><img src={srcOf(cover, 1600)} srcSet={srcset(cover)} sizes="(max-width: 720px) 100vw, 720px" alt={cover.alt} width={cover.w} height={cover.h} className="img-cover"/></div>
