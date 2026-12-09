@@ -21,7 +21,12 @@ test('법정동별 대표 주소와 실제 관할 행정동을 연결하고 동�
       assert(entry.indexEligibility);
       assert(place.admins.length > 0);
       for (const name of place.admins) assert(records.get('/' + city + '/' + name + '/')?.indexEligibility, name);
-      for (const road of place.roads) assert(road.numbers.length && road.kind.length, path);
+      for (const sector of place.sectors) assert(sector.name && sector.count > 0 && sector.count <= place.count, path);
+      for (const road of place.roads) {
+        assert(road.numbers.length && road.kind.length, path);
+        assert(road.buildings >= road.numbers.length && road.businesses >= road.buildings && road.businesses <= place.count, path);
+        if (road.shared) assert(road.shared.count > 1 && road.shared.count <= road.businesses, path);
+      }
     }
   }
   assert.equal(codes.size, 456);

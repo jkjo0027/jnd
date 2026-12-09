@@ -32,7 +32,11 @@ const intake = [
   { kind: /미용|미용실|세탁|욕탕/, title: '예약제 매장·생활서비스 점포', repair: '예약 손님이 쓰는 외부 버튼과 직원이 쓰는 실내 버튼에서 각각 반응하는지 기억나는 증상을 알려 주세요. 임대 건물이라면 매장 문과 공용 현관 중 어느 문인지 구분해 주세요.', install: '카운터에서 입구가 보이는지, 고객 대기 좌석이 문짝 이동 구간에 놓이는지, 실내 버튼 설치면이 어디인지 사진으로 남겨 주세요.' },
 ];
 const office = { title: '사무실·공용 로비', repair: '카드 승인 표시, 잠금 해제 소리, 문짝 움직임 중 어느 단계에서 멈추는지 알려 주세요. 임차 공간의 전용문과 건물 관리실이 담당하는 공동현관은 접수 때 구분하는 것이 좋습니다.', install: '기존 출입카드 유지 여부와 퇴실 버튼 위치, 공용 복도 작업 허용 시간, 문짝이 열려 들어갈 벽면 길이를 시설 담당자와 확인하세요.' };
-export function facilityNotes(d: District) {
-  const choices = [...d.focus, ...d.industries].map(({ kind }) => ({ kind, note: intake.find(rule => rule.kind.test(kind)) ?? office }));
+export function facilityNotesForSectors(sectors: string[]) {
+  const choices = sectors.map(kind => ({ kind, note: intake.find(rule => rule.kind.test(kind)) ?? office }));
   return choices.filter((c, i) => choices.findIndex(other => other.note.title === c.note.title) === i).slice(0, 2);
+}
+
+export function facilityNotes(d: District) {
+  return facilityNotesForSectors([...d.focus, ...d.industries].map(item => item.kind));
 }

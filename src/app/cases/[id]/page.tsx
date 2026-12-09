@@ -24,7 +24,7 @@ import { regionLink } from '@/lib/links';
 import AuthoredPageView from '@/components/AuthoredPage';
 import { liveByPath } from '@/lib/server/content';
 const caseNotes: Record<string, { description: string; guide: string }> = {
-    c1: { description: '용인 양지읍(당시 양지읍) 빌라에서 문이 간헐적으로 열리지 않았습니다. 구동장치를 점검한 뒤 무선터치 스위치만 교체하고 반복 작동을 확인했습니다.', guide: 'switch-replacement-record' },
+    c1: { description: '용인 양지읍 빌라에서 문이 간헐적으로 열리지 않았습니다. 구동장치를 점검한 뒤 무선터치 스위치만 교체하고 반복 작동을 확인했습니다.', guide: 'switch-replacement-record' },
     c2: { description: '서울 시흥동 빌라에서 닫히던 문이 반복해서 열렸습니다. 안전빔 계통을 점검하고 센서 렌즈를 교체해 문이 끝까지 닫히는지 확인했습니다.', guide: 'sensor-identification' },
     c3: { description: '서울 용산 쇼핑몰 주차장에서 자동문이 충격음을 내며 저절로 열렸습니다. 컨트롤러를 교체한 뒤 반복 개폐 시험으로 동작을 확인했습니다.', guide: 'repeat-impact' },
     c4: { description: '화성 동탄 지식산업센터에서 기존 방화문을 유지하고 안쪽에 편개형 자동문을 설치했습니다. 카드리더기와 안팎의 무선터치 스위치를 연동했습니다.', guide: 'visitor-entry' },

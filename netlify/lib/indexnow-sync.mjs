@@ -108,7 +108,10 @@ export async function syncIndexNow({ snapshot, store, key, publicKey, fetcher = 
   }
   const changed = Object.keys(snapshot.pages).filter(url => previous.pages[url] !== snapshot.pages[url]).sort();
   const removed = Object.keys(previous.pages).filter(url => !Object.hasOwn(snapshot.pages, url)).sort();
-  const pending = [...changed, ...removed];
+  // Announce new and retired URLs before existing pages that only changed their images.
+  const added = changed.filter(url => !Object.hasOwn(previous.pages, url));
+  const updated = changed.filter(url => Object.hasOwn(previous.pages, url));
+  const pending = [...removed, ...added, ...updated];
   if (!pending.length) return { status: 'unchanged', submitted: 0 };
 
   const lock = await store.setJSON(checkpoint, { ...previous, lockUntil: now() + 120000 }, { onlyIfMatch: saved.etag });

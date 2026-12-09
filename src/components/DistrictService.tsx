@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import DirectorySearch from './DistrictDirectory';
 import Breadcrumb from './Breadcrumb';
+import { LegalDistrictLinks } from './LegalPlaceService';
 import PublicShell from './PublicShell';
 import { gyeonggiCityPath } from '@/content/gyeonggi-paths';
 import fieldCases from '@/content/branch-cases.json';
@@ -66,6 +67,7 @@ export default function DistrictService({ rid, d, cityPath, phone }: { rid: stri
     }]}} />
     <h1>{title}</h1><p className="lede">{lead}</p>
     <DistrictFacts rid={rid} d={d} />
+    <LegalDistrictLinks base={cityPath} district={d.name} />
     {cases.length > 0 && <section><h2>{d.name}에서 진행한 작업</h2>{cases.map(c => <article key={c.slug}><h3><Link href={'/cases/' + c.slug + '/'}>{c.title}</Link></h3><p>{c.work}</p><p>{c.result}</p></article>)}</section>}
     <h2>{d.name} 현장 상담은 어떻게 신청하나요?</h2>
     <p>수리 문의에는 문 전체 사진과 멈추는 위치를, 신규 설치 문의에는 문이 열려 들어갈 벽면과 바닥 단차가 보이는 사진을 함께 보내 주세요. 상담 시간은 {INFO.hours}입니다.</p>

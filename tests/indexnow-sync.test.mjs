@@ -14,7 +14,7 @@ const second = { ...first, deployId: '2'.repeat(24), pages: {
   [site + '/']: 'a'.repeat(64), [yen]: 'c'.repeat(64),
 } };
 
-function fixture(initial = null) {
+function fixture(initial = null, liveUrls = []) {
   let record = initial;
   let version = 0;
   const posts = [];
@@ -32,7 +32,7 @@ function fixture(initial = null) {
     if (url === site + '/stale-env-key.txt') return new Response('missing', { status: 404 });
     if (url === site + '/' + fixtureKey + '.txt') return new Response(env.proof);
     if (url === old && options.method === 'HEAD') return new Response(null, { status: env.removalStatus });
-    if (url === yen && options.method === 'HEAD') return new Response(null, { headers: { 'content-type': 'text/html' } });
+    if ((url === yen || liveUrls.includes(url)) && options.method === 'HEAD') return new Response(null, { headers: { 'content-type': 'text/html' } });
     assert.equal(url, 'https://searchadvisor.naver.com/indexnow');
     assert.equal(options.method, 'POST');
     const body = JSON.parse(options.body);
@@ -63,6 +63,20 @@ test('IndexNow activates without resubmitting the live inventory and ignores an 
   assert.equal((await f.run(first)).status, 'baseline-initialized');
   assert.equal((await f.run(first)).status, 'unchanged');
   assert.deepEqual(f.posts, []);
+});
+
+test('IndexNow gives a new URL a slot ahead of a full batch of updates', async () => {
+  const updated = Array.from({ length: 200 }, (_, i) => site + '/a-' + i + '/');
+  const original = { ...first, pages: Object.fromEntries(updated.map(url => [url, 'a'.repeat(64)])) };
+  const f = fixture(null, updated);
+  await f.run(original);
+  f.env.deployId = second.deployId;
+  const current = { ...second, pages: { ...Object.fromEntries(updated.map(url => [url, 'b'.repeat(64)])), [yen]: 'c'.repeat(64) } };
+  assert.equal((await f.run(current)).pending, 1);
+  assert.equal(f.posts[0].length, 200);
+  assert(f.posts[0].includes(yen));
+  assert.equal((await f.run(current)).submitted, 1);
+  assert(!f.posts[1].includes(yen));
 });
 
 test('IndexNow posts new and verified moved URLs once across concurrent scheduled invocations', async () => {

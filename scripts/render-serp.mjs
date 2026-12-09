@@ -27,6 +27,11 @@ const cases = {
   c1:['yongin-yangji-wireless-switch-replacement.webp','용인 양지읍 무선스위치 교체 현장'],
   c2:['seoul-geumcheon-safety-sensor-lens-replacement.webp','서울 금천구 안전센서 교체 현장'],
   c3:['seoul-yongsan-autodoor-controller-replacement.webp','서울 용산구 제어기 교체 현장'],
+  c4:['hwaseong-dongtan-autodoor-card-reader-installation.webp','화성 동탄 카드리더기 연동 자동문 설치 현장'],
+  c5:['seongnam-office-double-sliding-door-installation.webp','성남 사무실 이중슬라이딩 자동문 설치 현장'],
+  c6:['anyang-storefront-sliding-door-conversion.webp','안양 상가 유리문 슬라이딩 자동문 교체 현장'],
+  c7:['gwangju-gyeonggi-retail-autodoor-installation.webp','경기광주 주택상가 자동문 설치 현장'],
+  c8:['hwaseong-church-sliding-door-conversion.webp','화성 교회 강화도어 자동문 교체 현장'],
 };
 const examples = [
   [/스위치|버튼|무선/, 'photo-02.jpg', 'SD 무선스위치'],
@@ -34,7 +39,7 @@ const examples = [
   [/.*/s, 'photo-01.jpg', 'SD-2000 오퍼레이터'],
 ];
 function photoFor(path, label) {
-  const sourceCase = /^\/cases\/(c[123])\/$/.exec(path)?.[1] ?? ({'/용인/':'c1','/용인/양지읍/':'c1'})[path];
+  const sourceCase = /^\/cases\/(c[1-8])\/$/.exec(path)?.[1] ?? ({'/용인/':'c1','/용인/양지읍/':'c1'})[path];
   if (sourceCase) return {file: cases[sourceCase][0], subject: cases[sourceCase][1], note: '현장 사진', evidence: 'docs/owner-approvals.md #12 / '+sourceCase};
   const [,file,subject] = examples.find(([test])=>test.test(label));
   return {file, subject, note:'장비 예시', evidence:'업체 제공 사이트 시안 · reference/jnd_handoff/site/assets/photos/manifest.json'};
