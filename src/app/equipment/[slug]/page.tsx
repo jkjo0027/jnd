@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
-import { adjacentEquipment, equipmentCategories, equipmentPath, equipmentSource, publicEquipment } from '@/content/equipment';
+import { adjacentEquipment, equipmentCategories, equipmentPath, equipmentRequestDetails, equipmentSource, publicEquipment } from '@/content/equipment';
 import { handbookArticle, handbookPath } from '@/content/handbook';
 import { fieldArticleJsonLd, pageMeta } from '@/lib/seo';
 import { answerSummary } from '@/lib/search-description';
@@ -52,6 +52,10 @@ export default async function EquipmentDetail({ params }: { params: Promise<{ sl
       </>}
       <h2>점검 요청에 전달할 자료</h2>
       <ul className="handbook-checks">{item.checklist.map(check => <li key={check}>{check}</li>)}</ul>
+      <h2>{item.model} 점검과 교체를 맡길 때 무엇을 구분하나요?</h2>
+      <dl className="equipment-facts">{equipmentRequestDetails(item).map(({ label, value }) => <div key={label} style={{ display: 'contents' }}>
+        <dt>{label}</dt><dd>{value}</dd>
+      </div>)}</dl>
       <p className="handbook-note">기존 장치와의 호환이나 교체 범위는 명판·설치 상태·제조사 자료를 함께 확인해 판단합니다. 외부에서 보이는 정보만 기록하고 전기 장치나 커버는 열지 마세요.</p>
     </section>
     <div className="handbook-links">

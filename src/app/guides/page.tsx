@@ -5,6 +5,8 @@ import Breadcrumb from '@/components/Breadcrumb';
 import Icon from '@/components/Icon';
 import { pageMeta } from '@/lib/seo';
 import { ALL_GUIDES } from '@/content/guides';
+import { visibleTopicHubs } from '@/content/field-topics';
+import { topicHubPath } from '@/lib/seo-quality-gate';
 import { isPublicPath } from '@/lib/registry';
 import AuthoredList from '@/components/AuthoredList';
 import { liveByType } from '@/lib/server/content';
@@ -15,6 +17,7 @@ export const metadata: Metadata = pageMeta({
 });
 export default async function Guides() {
     const pub = ALL_GUIDES.filter((g) => isPublicPath(g.path));
+    const hubs = visibleTopicHubs();
     return (<PublicShell>
       <main className="page-narrow">
         <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '증상 가이드', path: '/guides/' }]}/>
@@ -24,6 +27,10 @@ export default async function Guides() {
           <p style={{ margin: '0 0 8px' }}><b>가이드를 읽는 법.</b> 각 가이드는 질문에 먼저 답하고, 가능한 원인을 부품별로 나눈 뒤, 이용자가 눈으로 안전하게 확인할 수 있는 항목과 여기서 멈춰야 하는 기준, 그리고 전문가가 계측·교체로 처리하는 진단을 구분해요.</p>
           <p style={{ margin: 0 }}>원인이 같은 증상은 하나의 가이드로 묶었고, 실제 수리 사례가 있는 경우 사례 기록으로 연결해요. 기사 점검이 필요하면 <Link href="/services/">자동문 부품별 수리·설치 범위</Link>를 확인하고 증상과 제조사를 알려주세요.</p>
         </section>
+        {hubs.length > 0 && <section>
+          <h2>시설별 공사·점검 안내</h2>
+          <ul>{hubs.map(hub => <li key={hub.slug}><Link href={topicHubPath(hub.slug)}>{hub.title}</Link></li>)}</ul>
+        </section>}
         <section style={{ margin: '0 0 32px', padding: 24, border: '1px solid var(--g200)', borderRadius: 'var(--r-l)' }}>
           <h2 style={{ margin: '0 0 12px', fontSize: 'var(--fs-3)' }}>설치 준비부터 유지관리까지</h2>
           <p>현장 사진 준비, 스위치·센서 관찰, 출입통제 인계, 견적 확인과 이용자 동선을 질문별로 찾아보세요.</p>

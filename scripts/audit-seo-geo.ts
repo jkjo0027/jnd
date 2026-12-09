@@ -4,6 +4,7 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 import { encodePathname, normalizePathname as pagePath } from '../src/lib/url-path.ts';
 import { fingerprint, FINGERPRINT_VERSION } from './search-fingerprint.ts';
+import { seoShingles } from '../src/lib/seo-quality-gate.ts';
 
 type Element = {
   text: string;
@@ -121,20 +122,13 @@ async function readDirectory(dir: string) {
   return files;
 }
 
-function shingles(text: string) {
-  const words = text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-  const result = new Set<string>();
-  for (let i = 0; i + 2 < words.length; i++) result.add(words.slice(i, i + 3).join(' '));
-  return result;
-}
-
 function similarPairs(pages: Page[], nearest: Record<string, { path: string; score: number }>) {
   const groups = [
     { name: 'region', pages: pages.filter(page => ['region-service', 'local-area'].includes(page.group)) },
     { name: 'equipment', pages: pages.filter(page => page.group === 'equipment') },
   ];
   return groups.flatMap(group => {
-    const entries = group.pages.map(p => ({ path: p.path, shingles: shingles(p.text) }));
+    const entries = group.pages.map(p => ({ path: p.path, shingles: seoShingles(p.text) }));
     const pairs: { group: string; first: string; second: string; jaccard: number }[] = [];
     for (let i = 0; i < entries.length; i++) {
       for (let j = i + 1; j < entries.length; j++) {
@@ -297,6 +291,8 @@ async function main() {
     if (values['require-graph'] && scripts.length !== 1) add('error', 'entity-graph-count', p, String(scripts.length));
     const allLinks = internalLinks(dom, p);
     const main = dom.querySelector('main') ?? dom.querySelector('article');
+    const h1s = main?.querySelectorAll('h1') ?? [];
+    if (h1s.length !== 1 || !normalize(h1s[0]?.text ?? '')) add('error', 'h1-count', p, String(h1s.length));
     const relatedNavigation = main?.querySelectorAll('nav[data-related-content]') ?? [];
     const relatedLinks = relatedNavigation.flatMap(nav => internalLinks(nav, p));
     const relatedFingerprintLinks = relatedNavigation.flatMap(nav => internalLinks(nav, p, true));
@@ -366,9 +362,9 @@ async function main() {
 
   const pages = readPages.filter((page): page is Page => page !== null).sort((a, b) => a.path.localeCompare(b.path, 'ko'));
   const pageMap = new Map(pages.map(page => [page.path, page]));
-  const duplicateMaps = { title: new Map<string, string>(), description: new Map<string, string>() };
+  const duplicateMaps = { title: new Map<string, string>(), description: new Map<string, string>(), h1: new Map<string, string>() };
   for (const page of pages) {
-    for (const field of ['title', 'description'] as const) {
+    for (const field of ['title', 'description', 'h1'] as const) {
       const value = page[field];
       if (!value) continue;
       const previous = duplicateMaps[field].get(value);
@@ -381,6 +377,25 @@ async function main() {
     }
   }
   for (const page of pages) if (page.path !== '/' && page.inbound < 2) add('review', 'inbound-context-links', page.path, String(page.inbound));
+  const homeDepth = new Map<string, number>();
+  const home = pageMap.get('/');
+  if (home) {
+    const queue = [{ page: home, depth: 0 }];
+    homeDepth.set('/', 0);
+    for (let index = 0; index < queue.length; index++) {
+      const { page, depth } = queue[index]!;
+      for (const path of page.allLinks) {
+        const target = pageMap.get(path);
+        if (!target || homeDepth.has(path)) continue;
+        homeDepth.set(path, depth + 1);
+        queue.push({ page: target, depth: depth + 1 });
+      }
+    }
+    for (const page of pages) {
+      const depth = homeDepth.get(page.path);
+      if (depth === undefined || depth > 3) add('review', 'home-click-depth', page.path, depth === undefined ? 'unreachable' : String(depth));
+    }
+  }
 
   const checkedLinks = new Map(await mapLimit([...new Set(pages.flatMap(page => page.allLinks))], async href => {
     let p = href;
@@ -440,7 +455,9 @@ async function main() {
   await mkdir(dirname(out), { recursive: true });
   const report = { source: values.dir ? resolve(values.dir) : base.origin, scannedAt: new Date().toISOString(),
     fingerprintVersion: FINGERPRINT_VERSION, userAgent: values.yeti ? 'Yeti/1.1' : 'default',
-    summary, similarPairs: pairs, findings, pages: pages.map(page => ({ ...page, text: undefined, nearest: nearest[page.path] })) };
+    summary, similarPairs: pairs, findings, pages: pages.map(page => ({
+      ...page, text: undefined, nearest: nearest[page.path], homeClickDepth: homeDepth.get(page.path) ?? null,
+    })) };
   await writeFile(out, JSON.stringify(report, null, 2) + '\n');
   console.table(summary);
   console.log(out);

@@ -1,11 +1,13 @@
 import { handbookArticle, handbookArticles, handbookTopics, handbookCategory, handbookEditorial, handbookPath, detachedHandbookTopics } from '@/content/handbook';
 import { caseById, publicCases } from '@/lib/gate';
-import { CASE_DETAILS } from '@/content/case-details';
+import { CASE_DECISION_LINKS, CASE_DETAILS } from '@/content/case-details';
 import { areaCasePath, publicAreaCases } from '@/content/area-records';
-import { equipmentPath, equipmentSource, publicEquipment } from '@/content/equipment';
+import { equipmentPath, equipmentRequestDetails, equipmentSource, publicEquipment } from '@/content/equipment';
 import { ALL_GUIDES, handbookSlugByGuide } from '@/content/guides';
 import { quoteComparison, sensorComparison } from '@/content/guide-comparisons';
 import { guideEditorial } from '@/content/guide-editorial';
+import { visibleTopics } from '@/content/field-topics';
+import { topicGuidePath } from '@/lib/seo-quality-gate';
 import { branchCasePath, caseEvidenceForPage, publicBranchCases } from '@/content/branch-cases';
 import { parseBody, FIELDS } from '@/lib/content-body';
 import { contentLastmod } from '@/lib/lastmod';
@@ -13,7 +15,6 @@ import { isPublic, publicRecords, recordByPath } from '@/lib/registry';
 import { answerSummary } from '@/lib/search-description';
 import { BRAND, MAIN_PHONE, RSS_PATH, RSS_TITLE, SITE_URL, abs } from '@/lib/site';
 import type { AuthoredPage } from '@/lib/server/content';
-import tier1 from '../../data/seo/tier1-100-urls.json';
 
 type FeedItem = { path: string; title: string; html: string; published: string | null; updated: string; creator?: string };
 const xml = (value: string) => value.toWellFormed().replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[ch]!);
@@ -65,6 +66,12 @@ export function caseFeedItems(): FeedItem[] {
     const page = recordByPath(path)!;
     const title = `${record.place} · ${record.title}`;
     const detail = CASE_DETAILS[record.id];
+    const decision = CASE_DECISION_LINKS[record.id];
+    const links = decision?.links.filter(link => isPublic(recordByPath(link.href))) ?? [];
+    const decisionBody = decision && links.length
+      ? heading('비슷한 현장의 견적에서 무엇을 확인하나요?') + p(decision.description)
+        + `<ul>${links.map(link => `<li><a href="${xml(abs(link.href))}">${xml(link.label)}</a></li>`).join('')}</ul>`
+      : '';
     const facts = detail ? heading('이 현장의 작업 범위') + p(detail.explanation)
       + `<dl>${detail.facts.map(([label, value]) => `<dt>${xml(label)}</dt><dd>${xml(value)}</dd>`).join('')}</dl>`
       + heading('비슷한 현장을 상담할 때') + p(detail.preparation) : '';
@@ -72,7 +79,7 @@ export function caseFeedItems(): FeedItem[] {
       + (detail ? `<figcaption>${xml(detail.caption)}</figcaption>` : '') + '</figure>'
       + heading(record.kind === 'repair' ? '증상' : '설치 요청') + p(record.sym)
       + heading('점검') + p(record.check) + heading('조치') + p(record.act) + heading('결과') + p(record.res)
-      + heading('현장 정보') + p(`${record.city} · ${record.brand} · ${record.svcT}`) + facts + '</article>';
+      + heading('현장 정보') + p(`${record.city} · ${record.brand} · ${record.svcT}`) + facts + decisionBody + '</article>';
     return { path, title, html, published: page.publishedAt, updated: contentLastmod(page).toISOString() };
   });
   const archived = publicAreaCases().map(record => {
@@ -108,7 +115,8 @@ export function equipmentFeedItems(): FeedItem[] {
       + `<p><a href="${xml(sourceUrl)}">${xml(sourceTitle)}</a></p>`
       + heading('현장에서 구분할 상황') + p(item.decision)
       + (item.application ? heading(item.application.question) + item.application.paragraphs.map(p).join('') : '')
-      + heading('점검 요청에 전달할 자료') + list(item.checklist) + '</article>';
+      + heading('점검 요청에 전달할 자료') + list(item.checklist)
+      + heading(`${item.model} 점검과 교체를 맡길 때 무엇을 구분하나요?`) + definitions(equipmentRequestDetails(item)) + '</article>';
     return { path, title: item.title, html, published: record.publishedAt, updated: contentLastmod(record).toISOString() };
   });
 }
@@ -168,14 +176,30 @@ export function authoredFeedItems(pages: AuthoredPage[]): FeedItem[] {
   });
 }
 
-export function renderRss(pages: AuthoredPage[] = []): string {
-  const priority = new Set(tier1.flatMap(group => group.links.map(item => item.path)));
-  const items = [...handbookFeedItems(), ...caseFeedItems(), ...equipmentFeedItems(), ...guideFeedItems(), ...authoredFeedItems(pages)]
+function topicFeedItems(now: number): FeedItem[] {
+  return visibleTopics(now).map(guide => {
+    const { comparison } = guide;
+    const table = `<table><caption>${xml(comparison.caption)}</caption><thead><tr>${comparison.columns.map(label => `<th scope="col">${xml(label)}</th>`).join('')}</tr></thead><tbody>`
+      + comparison.rows.map(row => `<tr><th scope="row">${xml(row.condition)}</th><td>${xml(row.decision)} <a href="${xml(abs(guide.evidence[row.source].path))}">${xml(guide.evidence[row.source].title)}</a></td></tr>`).join('')
+      + '</tbody></table>';
+    const evidence = guide.evidence.map(item => `<h3><a href="${xml(abs(item.path))}">${xml(item.title)}</a></h3>${p(item.observation)}`).join('');
+    const faq = guide.faqs.map(item => `<h3>${xml(item.q)}</h3>${p(item.a)}`).join('');
+    const html = `<article><h1>${xml(guide.title)}</h1>${p(guide.summary)}${heading(guide.question)}${p(guide.answer)}${table}`
+      + heading('현장 상담 준비') + list(guide.checklist) + heading('현장 근거') + evidence + heading('자주 묻는 질문') + faq + '</article>';
+    const updated = new Date(Math.max(Date.parse(guide.updatedAt), Date.parse(guide.publishedAt!))).toISOString();
+    return { path: topicGuidePath(guide.parentHubSlug, guide.slug), title: guide.title, html, published: guide.publishedAt, updated, creator: BRAND };
+  });
+}
+
+export function renderRss(pages: AuthoredPage[] = [], now = Date.now()): string {
+  const rssItemLimit = 100;
+  const items = [...handbookFeedItems(), ...caseFeedItems(), ...equipmentFeedItems(), ...guideFeedItems(), ...authoredFeedItems(pages), ...topicFeedItems(now)]
+    .filter(item => !item.published || Date.parse(item.published) <= now)
     .sort((a, b) => date(b.updated).getTime() - date(a.updated).getTime() || a.path.localeCompare(b.path));
-  const ordered = [...items.filter(item => priority.has(item.path)), ...items.filter(item => !priority.has(item.path))];
   const selected: string[] = [], seen = new Set<string>();
   let bytes = 0;
-  for (const item of ordered) {
+  for (const item of items) {
+    if (selected.length >= rssItemLimit) break;
     if (seen.has(item.path)) continue;
     const url = xml(abs(item.path));
     const publicationDate = item.published ? `<pubDate>${koreanRssDate(item.published)}</pubDate>` : '';

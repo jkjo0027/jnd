@@ -75,7 +75,7 @@ export default async function AuthoredPageView({ p, draft = false }: {
         />}
         {(!article || draft) && metaLine && <p className="au-meta">{metaLine}</p>}
         {cover && <figure className="field-photo">
-            <div className="photo"><img src={srcOf(cover, 1600)} srcSet={srcset(cover)} sizes="(max-width: 720px) 100vw, 720px" alt={cover.alt} width={cover.w} height={cover.h} className="img-cover"/></div>
+            <div className="photo"><img src={srcOf(cover, 1600)} srcSet={srcset(cover)} sizes="(max-width: 720px) 100vw, 720px" alt={cover.alt} width={cover.w} height={cover.h} fetchPriority="high" className="img-cover"/></div>
             {cover.caption && <figcaption>{cover.caption}</figcaption>}
           </figure>}
         {p.type === 'case' && (<ol className="steps4">

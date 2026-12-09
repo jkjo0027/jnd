@@ -3,6 +3,8 @@ import { contentLastmod } from '@/lib/lastmod';
 import { publicRecords } from '@/lib/registry';
 import { abs } from '@/lib/site';
 import { livePages } from '@/lib/server/content';
+import { visibleTopicHubs } from '@/content/field-topics';
+import { topicGuidePath, topicHubPath } from '@/lib/seo-quality-gate';
 
 export const SITEMAP_INDEX_PATH = '/sitemap-index.xml';
 const groups = ['services', 'areas', 'cases', 'guides', 'equipment'] as const;
@@ -35,6 +37,17 @@ export async function sitemapPages(group?: Group): Promise<MetadataRoute.Sitemap
     entries.set(url, { group: groupFor(record.path, record.type), page: {
       url, lastModified: new Date(record.updatedAt), changeFrequency: 'monthly', priority: 0.6,
     } });
+  }
+  if (!group || group === 'guides') {
+    for (const hub of visibleTopicHubs()) {
+      const dates = hub.guides.map(guide => Math.max(Date.parse(guide.updatedAt), Date.parse(guide.publishedAt!)));
+      const hubUrl = abs(topicHubPath(hub.slug));
+      entries.set(hubUrl, { group: 'guides', page: { url: hubUrl, lastModified: new Date(Math.max(...dates)) } });
+      hub.guides.forEach((guide, index) => {
+        const url = abs(topicGuidePath(hub.slug, guide.slug));
+        entries.set(url, { group: 'guides', page: { url, lastModified: new Date(dates[index]) } });
+      });
+    }
   }
   return [...entries.values()].filter(entry => !group || entry.group === group).map(entry => entry.page);
 }
