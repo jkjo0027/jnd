@@ -22,6 +22,9 @@ const notes: Record<string, GuideNote[]> = {
   }, {
     text: '현대 센서가 기울어 보인다면 상부센서 고정 가이드의 제품 표시와 현재 부착 상태를 대조해 주세요.',
     links: [{ href: '/equipment/parts/384/', label: '현대 상부센서 고정 가이드' }],
+  }, {
+    text: '실내 퇴실 버튼에서만 반응이 없던 수원 영통 지식산업센터는 기존 유선 장치를 확인한 뒤 PS-100 근접터치를 설치했습니다. 한쪽 입력만 끊길 때 점검 부위를 좁힌 기록입니다.',
+    links: [{ href: '/cases/suwon-industrial-center-ps100/', label: '수원 지식산업센터의 유선 근접터치 교체 기록' }],
   }],
   g12: [{
     text: '레일 지지 상태에 이상이 있을 때는 고정 부속의 모델과 결합 상태도 담당자에게 확인받으세요.',
@@ -35,8 +38,11 @@ const notes: Record<string, GuideNote[]> = {
     ],
   }],
   g20: [{
-    text: '인테리어 공사와 동시에 설치한다면 문틀 보강과 배선을 맡을 공정부터 구분하세요.',
-    links: [{ href: '/services/b2b/', label: '목공·금속·시설팀의 자동문 시공 인계 기준' }],
+    text: '수원 평동 사무실은 기존 여닫이문의 열림 반경이 보행 통로와 사무실 가구 배치에 각각 어떤 제약을 주는지 확인했습니다. 출입구 정면 치수와 함께 문 옆 벽과 가구 위치도 사진에 담아 두세요.',
+    links: [
+      { href: '/cases/suwon-office-new-sliding-door/', label: '수원 평동 사무실 슬라이딩 자동문 시공 기록' },
+      { href: '/services/b2b/', label: '목공·금속·시설팀의 자동문 시공 인계 기준' },
+    ],
   }],
 };
 

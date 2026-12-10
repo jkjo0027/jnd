@@ -129,7 +129,8 @@ export function guideFeedItems(): FeedItem[] {
     const comparison = guide.id === 'g04' ? heading(sensorComparison.heading) + p(sensorComparison.answer) + definitions(sensorComparison.rows)
       : guide.id === 'g18' ? heading(quoteComparison.heading) + p(quoteComparison.answer)
         + `<table><caption>${xml(quoteComparison.caption)}</caption><thead><tr>${quoteComparison.columns.map(label => `<th scope="col">${xml(label)}</th>`).join('')}</tr></thead><tbody>`
-        + quoteComparison.rows.map(([label, install, replace]) => `<tr><th scope="row">${xml(label)}</th><td>${xml(install)}</td><td>${xml(replace)}</td></tr>`).join('')
+        + quoteComparison.rows.map(([label, ...values]) =>
+          `<tr><th scope="row">${xml(label)}</th>${values.map(value => `<td>${xml(value)}</td>`).join('')}</tr>`).join('')
         + '</tbody></table>' : '';
     const cases = guide.caseIds.flatMap(id => {
       const entry = caseById(id);

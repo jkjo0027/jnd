@@ -159,8 +159,12 @@ test('Published guides have unique RSS entries with diagnostic, safety, and FAQ 
   assert.match(sample.html, /<h2>자동문 센서와 버튼 중 어디에 문제가 있을까요\?<\/h2><p>버튼으로는 열리고/);
   assert.ok(sample.html.includes('href="https://jndsystem.kr/cases/c2/"'));
   assert.ok(sample.html.includes('href="https://jndsystem.kr/equipment/parts/384/"'));
-  assert.ok(items.find(item => item.path === '/guides/g18/').html.includes('<caption>신규 설치와 기존 문 교체의 견적 항목</caption>'));
-  assert.ok(items.find(item => item.path === '/guides/g18/').html.includes('href="https://jndsystem.kr/cases/c7/"'));
+  const estimate = items.find(item => item.path === '/guides/g18/').html;
+  assert.ok(estimate.includes('<th scope="col">기존 중문에 구동장치 부착</th>'));
+  const estimateRows = estimate.match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1].match(/<tr>[\s\S]*?<\/tr>/g) ?? [];
+  assert.equal(estimateRows.length, 4);
+  assert.ok(estimateRows.every(row => (row.match(/<td>/g) ?? []).length === 3));
+  assert.ok(estimate.includes('href="https://jndsystem.kr/cases/c7/"'));
   const installation = items.find(item => item.path === '/guides/g20/').html;
   for (const slug of ['suwon-academy-door-remodel', 'ansan-dust-control-room', 'siheung-office-double-sliding-door']) {
     assert.ok(installation.includes(`href="https://jndsystem.kr/cases/${slug}/"`), slug);

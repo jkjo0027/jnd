@@ -50,7 +50,7 @@ export default function GuidePageView({ g, draft = false }: { g: Guide; draft?: 
               <caption>{quoteComparison.caption}</caption>
               <thead><tr>{quoteComparison.columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr></thead>
               <tbody>
-                {quoteComparison.rows.map(([label, install, replace]) => <tr key={label}><th scope="row">{label}</th><td>{install}</td><td>{replace}</td></tr>)}
+                {quoteComparison.rows.map(([label, ...values]) => <tr key={label}><th scope="row">{label}</th>{values.map((value, index) => <td key={quoteComparison.columns[index + 1]}>{value}</td>)}</tr>)}
               </tbody>
             </table>
           </div>

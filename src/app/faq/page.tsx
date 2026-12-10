@@ -36,8 +36,8 @@ export default function Faq() {
                       <table className="rd-checks">
                         <caption>{quoteComparison.caption}</caption>
                         <thead><tr>{quoteComparison.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
-                        <tbody>{quoteComparison.rows.map(([item, install, replace]) => (
-                          <tr key={item}><th scope="row">{item}</th><td>{install}</td><td>{replace}</td></tr>
+                        <tbody>{quoteComparison.rows.map(([item, ...values]) => (
+                          <tr key={item}><th scope="row">{item}</th>{values.map((value, index) => <td key={quoteComparison.columns[index + 1]}>{value}</td>)}</tr>
                         ))}</tbody>
                       </table>
                     </div>
