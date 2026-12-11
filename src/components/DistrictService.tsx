@@ -9,6 +9,7 @@ import { isPublicPath } from '@/lib/registry';
 import { districtCity, districtLead, districtsFor, facilityNotes, type District } from '@/content/district-service';
 import { abs, INFO } from '@/lib/site';
 import { ORGANIZATION_ID } from '@/seo/entity-jsonld';
+import RegionalServiceEvidence from './RegionalServiceEvidence';
 
 const count = (n: number) => n.toLocaleString('ko-KR');
 const share = (n: number, total: number) => (100 * n / total).toFixed(1) + '%';
@@ -66,6 +67,7 @@ export default function DistrictService({ rid, d, cityPath, phone }: { rid: stri
       '@type':'Service','@id':abs(path)+'#service',name:title,url:abs(path),description:lead,provider:{'@id':ORGANIZATION_ID},areaServed:{'@type':'AdministrativeArea',name:['경기도',city,d.gu,d.name].filter(Boolean).join(' ')},
     }]}} />
     <h1>{title}</h1><p className="lede">{lead}</p>
+    <RegionalServiceEvidence path={path} existingCases={cases.map(record => record.slug)} />
     <DistrictFacts rid={rid} d={d} />
     <LegalDistrictLinks base={cityPath} district={d.name} />
     {cases.length > 0 && <section><h2>{d.name}에서 진행한 작업</h2>{cases.map(c => <article key={c.slug}><h3><Link href={'/cases/' + c.slug + '/'}>{c.title}</Link></h3><p>{c.work}</p><p>{c.result}</p></article>)}</section>}

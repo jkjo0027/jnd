@@ -7,6 +7,7 @@ import { isPublicPath } from '@/lib/registry';
 import { abs } from '@/lib/site';
 import { ORGANIZATION_ID } from '@/seo/entity-jsonld';
 import { legalAddressChecks, legalIntake } from '@/content/legal-intake';
+import RegionalServiceEvidence from './RegionalServiceEvidence';
 
 export function LegalDirectory({ city, base }: { city: string; base: string }) {
   const places = legalPlaces(city);
@@ -48,6 +49,7 @@ export default function LegalPlaceService({ city, base, place, phone }: { city: 
     <Breadcrumb items={[{name:'홈',path:'/'},{name:'경기도 출장 지역',path:'/areas/gyeonggi/'},{name:city,path:base},{name:place.name,path}]}
       schema={{name:title,description:lead,entities:[{'@type':'Service','@id':abs(path)+'#service',url:abs(path),name:title,provider:{'@id':ORGANIZATION_ID},areaServed:{'@type':'AdministrativeArea',name:[city,place.gu,place.name].filter(Boolean).join(' ')}}]}} />
     <h1>{title}</h1><p className="lede">{lead}</p>
+    <RegionalServiceEvidence path={path} existingCases={localCases.map(record => record.slug)} />
     <section><h2>{place.name} 주소로 어느 지역에 문의하면 되나요?</h2>
       <p>{place.admins.join('·')} {place.admins.length > 1 ? '여러 행정동에 걸친 주소입니다.' : '관할에 속하는 주소입니다.'} 문의 시 {place.roads[0] ? place.roads[0].name + '처럼 도로명과 건물번호' : '도로명과 건물번호'}를 같이 적어 주세요.</p>
       <ul>{place.admins.map(n => <li key={n}><Link href={base+n+'/'}>{city} {n} 출입구 점검·출장 안내</Link></li>)}</ul>

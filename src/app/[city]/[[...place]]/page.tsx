@@ -22,6 +22,7 @@ import DistrictService, { DistrictFacts } from '@/components/DistrictService';
 import LegalPlaceService, { LegalDistrictLinks } from '@/components/LegalPlaceService';
 import { legalLead, legalPlaces } from '@/content/legal-places';
 import { legalIntake } from '@/content/legal-intake';
+import RegionalServiceEvidence from '@/components/RegionalServiceEvidence';
 
 type Route = { city: string; place?: string[] };
 
@@ -127,6 +128,7 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
       }] }} />
       <h1>{title}</h1>
       <p id="repair" className="lede">{lead}</p>
+      <RegionalServiceEvidence path={path} existingCases={local.cases} />
       <dl className="meta"><dt>출장 지역</dt><dd>{serviceArea}</dd>
         <dt>상담 시간</dt><dd>{INFO.hours}</dd><dt>출장비</dt><dd>{INFO.fee}</dd></dl>
       <nav className="related" aria-label="수리·설치 바로가기">

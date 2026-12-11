@@ -23,6 +23,7 @@ import { handbookArticle, handbookEditorial, handbookPath } from '@/content/hand
 import { gyeonggiRegionForCase } from '@/content/gyeonggi-fieldwork';
 import { GYEONGGI } from '@/content/gen/regions-gyeonggi';
 import { neighborhoodPath, neighborhoodsFor } from '@/content/local-neighborhoods';
+import { documentedCaseLocations } from '@/content/regional-service-evidence';
 import { regionLink } from '@/lib/links';
 import AuthoredPageView from '@/components/AuthoredPage';
 import { liveByPath } from '@/lib/server/content';
@@ -195,6 +196,8 @@ function BranchCaseDetail({ record }: { record: BranchCase }) {
     const region = GYEONGGI.find(item => item.rid === rid);
     const city = region && regionLink('gyeonggi', region.rid);
     const neighborhoods = region && city?.published ? caseNeighborhoods(region.rid, city.href, record.slug) : [];
+    const documentedLocations = documentedCaseLocations(record.slug)
+      .filter(location => isPublicPath(location.href) && !neighborhoods.some(local => local.href === location.href));
     return <PublicShell>
       <main className="page-narrow cased">
         <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '시공사례', path: '/cases/' }, { name: record.title, path }]} schema={{ description: record.summary, entities: [article] }} />
@@ -217,11 +220,12 @@ function BranchCaseDetail({ record }: { record: BranchCase }) {
         <CaseConsultation guide={guide} />
         {record.slug === 'ansan-e3-floor-drag' && <p><Link href="/contact/#photo">문이 바닥에 닿는 위치를 사진으로 상담하기</Link></p>}
         <p className="ref-note"><a href={record.source}>제이앤디시스템 화성점 원문과 현장 사진 보기</a></p>
-        {region && city?.published && <section aria-label="이 사례의 출장 지역">
+        {(city?.published || documentedLocations.length > 0) && <section aria-label="이 사례의 출장 지역">
           <h2>같은 지역의 출장 안내</h2>
           <div className="related">
-            <Link href={city.href}>{region.short} 자동문 수리·설치</Link>
+            {region && city?.published && <Link href={city.href}>{region.short} 자동문 수리·설치</Link>}
             {neighborhoods.map(local => <Link key={local.href} href={local.href}>{local.name} 자동문 출장 안내</Link>)}
+            {documentedLocations.map(local => <Link key={local.href} href={local.href}>{local.name} 자동문 출장 안내</Link>)}
           </div>
         </section>}
         <div className="cta-box">
