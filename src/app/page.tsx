@@ -11,6 +11,9 @@ import { Targets, Overview, ServicesGrid, Steps, CasesSection, Reviews, Areas, C
 import { publicCases, publicClients, smsPhone } from '@/lib/gate';
 import { pageMeta, JsonLd } from '@/lib/seo';
 import { buildEntityJsonLd } from '@/seo/entity-jsonld';
+import { recentHomeCases } from '@/lib/server/home-cases';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = pageMeta({
   title: '제이앤디시스템 | 평택 자동문 설치·수리 · 서울·경기 출장',
@@ -18,8 +21,8 @@ export const metadata: Metadata = pageMeta({
   path: '/',
 });
 
-export default function Home() {
-  const cases = publicCases();
+export default async function Home() {
+  const cases = await recentHomeCases(publicCases());
   const clients = publicClients();
   const areaNumber = REVIEW_IMAGES.length >= 4 ? 6 : 5;
   const sectionNumber = (n: number) => String(n).padStart(2, '0');

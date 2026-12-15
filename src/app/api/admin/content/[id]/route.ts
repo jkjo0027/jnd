@@ -85,7 +85,7 @@ async function POSTImpl(req: NextRequest, ctx: {
         try {
             const now = new Date().toISOString();
             const pub = (await setStatus(id, u!.id, 'publishing', { publishedAt: p.publishedAt || now, reviewedBy: u!.id, reviewedAt: now, lastPublishedVersion: p.version + 1, check: null }, 'publish', p.version))!;
-            revalidateFor([pub.path, pub.hub, '/sitemap.xml', '/cases/', '/guides/', '/services/', '/areas/seoul/', '/areas/gyeonggi/']);
+            revalidateFor([...(pub.type === 'case' ? ['/'] : []), pub.path, pub.hub, '/sitemap.xml', '/cases/', '/guides/', '/services/', '/areas/seoul/', '/areas/gyeonggi/']);
             (await audit({ who: u!.id, action: 'content.publish', target: id, detail: pub.path }));
             // 캐시 재검증은 이 응답이 끝난 뒤 반영된다 → 검색 발견 준비 검사는 응답 후 실행하고 결과를 저장(화면은 상태를 폴링)
             after(async () => {
@@ -121,7 +121,7 @@ async function POSTImpl(req: NextRequest, ctx: {
         if (!can(u, 'manage'))
             return NextResponse.json({ error: '비공개 전환은 승인 권한이 필요해요.' }, { status: 403 });
         const n = (await setStatus(id, u!.id, 'unpublished', {}, 'unpublish', p.version))!;
-        revalidateFor([n.path, n.hub, '/sitemap.xml', '/cases/', '/guides/', '/services/', '/areas/seoul/', '/areas/gyeonggi/']);
+        revalidateFor([...(n.type === 'case' ? ['/'] : []), n.path, n.hub, '/sitemap.xml', '/cases/', '/guides/', '/services/', '/areas/seoul/', '/areas/gyeonggi/']);
         (await audit({ who: u!.id, action: 'content.unpublish', target: id, detail: n.path }));
         after(async () => { const check = await postUnpublishCheck(origin, n); (await setStatus(id, u!.id, 'unpublished', { check: { at: new Date().toISOString(), ...check } }, 'unpublish-check', n.version).catch((e) => { if (!(e instanceof StorageConflict)) throw e; })); });
         return NextResponse.json({ page: n, pending: true });

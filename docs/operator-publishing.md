@@ -48,7 +48,8 @@
 
 - `ADMIN_USERS="id:email:scrypt-hash:role,…"` — `admin`(승인·공개·비공개 포함 전체), `editor`(작성·사진·검수 요청), `viewer`(열람). 해시는 `node scripts/admin-hash.mjs '<비밀번호>'`. 세션 비밀키 `ADMIN_SESSION_SECRET`.
 - 관리자·미리보기·관리 API 는 인증 없이는 로그인으로 보내거나 401 이며 `X-Robots-Tag: noindex`. 초안은 공개 주소로 절대 나가지 않는다.
-- 문의 내역 화면은 두지 않는다(2026-11-05 운영자 결정). 문의 폼 접수는 알림 채널(`CONTACT_NOTIFY_WEBHOOK` / `CONTACT_NOTIFY_EMAIL`)로 전달하고 `var/inquiries.jsonl` 은 접수 ID·중복 방지·복구용 백업 기록이다.
+- `admin` 계정은 관리자 → 문의 관리에서 최신 접수 내역을 확인하고 상태를 신규·확인·완료로 변경한다. 운영 접수는 제이앤디 전용 Netlify Blobs에 저장된다. 운영에서 `CONTACT_MODE=live`, `CONTACT_NOTIFY_PROVIDER=netlify-forms`를 사용하면 Netlify Forms의 `jnd-inquiry` 제출 알림이 전달된다. 수신 주소 `post8642@naver.com`은 해당 폼의 Submission notifications에서 확인한다.
+- 시공사례 공개본은 메인 최근 시공사례에 최초 발행일 기준 최신순으로 표시된다. 편집 화면의 메인 시공사례 분류에서 설치·수리를 선택할 수 있다. 이전 사례는 제목을 기준으로 자동 분류된다.
 
 ## 7. 운영 수용 테스트(재현)
 

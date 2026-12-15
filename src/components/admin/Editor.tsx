@@ -161,6 +161,16 @@ export default function Editor({ initial, validation: v0, snapshots: s0, canEdit
           )}
           <section className="ed-sec">
             <h2>{TYPE_LABEL[p.type]} 필수 내용</h2>
+            {p.type === 'case' && <label>메인 시공사례 분류 <small>공개하면 선택한 분류에 표시돼요.</small>
+              <select value={p.caseKind || ''} onChange={(e) => {
+                const kind = e.target.value;
+                set('caseKind', kind === 'install' || kind === 'repair' ? kind : null);
+              }} disabled={locked}>
+                <option value="">자동 분류</option>
+                <option value="install">자동문 설치</option>
+                <option value="repair">자동문 수리</option>
+              </select>
+            </label>}
             {FIELDS[p.type].map((d) => (
               <div key={d.key} id={'f-' + d.key}>
                 <label>{d.label}{d.required && <em> 필수</em>} <small>{d.hint}</small>

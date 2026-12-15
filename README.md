@@ -44,4 +44,4 @@ npm run seo:audit               # 사이트맵 100% 크롤 감사
 운영자가 코드·배포 없이 시공사례·증상 가이드·서비스·지역 서비스 페이지를 만들고 공개·수정·비공개한다. 절차·상태·사진 규칙·자동 검사·권한은 `docs/operator-publishing.md`. 수용 테스트: `node scripts/publish-acceptance.mjs --base http://127.0.0.1:3000` (관리자 계정 환경변수 필요, 44항목).
 
 - 저장소 `var/content/`(페이지·이력), 사진 `var/uploads/`(원본 비공개 / 공개 WebP → `/uploads/{id}-{w}.webp`). `var/` 는 백업 대상이며 git 에 넣지 않는다.
-- 문의 내역 화면은 두지 않는다. 문의 폼 접수는 알림 채널로 전달하고 `var/inquiries.jsonl` 은 백업 기록이다.
+- 문의 폼은 제이앤디사이트 전용 저장소에 접수한다. 승인 권한 계정은 관리자 → 문의 관리에서 내역과 처리 상태를 확인한다.
