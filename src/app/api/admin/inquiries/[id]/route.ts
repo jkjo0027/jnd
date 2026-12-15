@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { adminFormOrigin } from '@/lib/server/admin';
 import { can, currentUser } from '@/lib/server/auth';
 import { StorageConflict } from '@/lib/server/persistence';
 import { isInquiryStatus, setInquiryStatus } from '@/lib/server/store';
@@ -9,8 +10,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const user = await currentUser();
   if (!can(user, 'manage')) return NextResponse.json({ error: 'forbidden' }, { status: 403 });
 
-  // Netlify can expose the internal deploy hostname in req.url.
-  const origin = new URL(process.env.NEXT_PUBLIC_SITE_URL || req.url).origin;
+  const origin = adminFormOrigin(req);
   if (req.headers.get('origin') !== origin) return NextResponse.json({ error: 'forbidden' }, { status: 403 });
 
   const form = await req.formData().catch(() => null);

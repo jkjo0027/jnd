@@ -1,4 +1,4 @@
-import { BRAND, MAIN_PHONE, RSS_ALTERNATES, abs } from '@/lib/site';
+import { BRAND, MAIN_PHONE, RSS_ALTERNATES, SEARCH_SITE_NAME, abs } from '@/lib/site';
 import { ORGANIZATION_ID, type SchemaNode } from '@/seo/entity-jsonld';
 import { recordByPath } from '@/lib/registry';
 import { publicationDates, type PublicationDates } from '@/lib/lastmod';
@@ -30,24 +30,34 @@ export function pageMeta(o: { title: string; description: string; descriptionCon
   const url = abs(o.path);
   const record = recordByPath(o.path);
   const focused = focusedSearchPages[o.path];
-  const title = searchTitle(focused?.title ?? o.title, o.path);
+  const originalTitle = searchTitle(focused?.title ?? o.title, o.path);
+  const topic = originalTitle.startsWith(BRAND + ' | ')
+    ? originalTitle.slice(BRAND.length + 3) : originalTitle;
+  const budget = 42 - MAIN_PHONE.length - 3;
+  const heading = topic.length > budget ? topic.split(/\s*[|—]\s*/u)[0] : topic;
+  const boundary = heading.lastIndexOf(' ', budget + 1);
+  const shortTitle = heading.length > budget ? heading.slice(0, boundary >= 20 ? boundary : budget).trimEnd() : heading;
+  const title = originalTitle.includes(MAIN_PHONE) ? originalTitle
+    : o.path.startsWith('/equipment/') ? `${MAIN_PHONE} · ${originalTitle}` : `${shortTitle} · ${MAIN_PHONE}`;
   const authored = record?.answerLead;
   const preferred = articleSnippets[o.path] ?? authored ?? focused?.description ?? searchSummaries[o.path];
-  const description = searchDescription(preferred ?? o.description,
-    ...(preferred ? [o.description] : []), ...(o.descriptionContext ?? []));
+  const phonePattern = new RegExp(`(?:☎\\s*|대표전화\\s*|대표번호\\s*|전화 상담\\s*|상담\\s*)?${MAIN_PHONE}`, 'gu');
+  const clean = (value?: string) => value?.replace(phonePattern, '').replace(/\s+([.!?])/gu, '$1').trim();
+  const description = searchDescription(`상담 ${MAIN_PHONE}. ${clean(preferred ?? o.description) ?? ''}`,
+    ...(preferred ? [clean(o.description)] : []), ...(o.descriptionContext ?? []).map(clean));
   const card = serpImage(o.path);
   const fieldArticle = o.article && o.path.startsWith('/cases/');
   const cardImage = card && {
-    src: card.jpg, alt: title + ' · ' + card.alt + ' · 대표번호 ' + MAIN_PHONE, width: 1200, height: 900, type: 'image/jpeg',
+    src: card.og, alt: title + ' · ' + card.alt + ' · 대표번호 ' + MAIN_PHONE, width: 1200, height: card.ogHeight, type: 'image/jpeg',
   };
   const image = fieldArticle
-    ? (card?.fieldPhoto ? cardImage : o.image)
+    ? (cardImage ?? (o.path.startsWith('/cases/cs-') ? { src: `/case-search-image/${o.path.split('/')[2]}/og.png`, alt: title, width: 1200, height: 630 } : o.image))
     : cardImage ?? o.image ?? { src: '/og.png', alt: `${BRAND} 자동문 설치·수리`, width: 1200, height: 630 };
   const { src, ...imageProperties } = image ?? {};
   const socialImages = src ? [{ url: abs(src), ...imageProperties }] : undefined;
   const noindex = o.noindex || record?.indexPolicy === 'noindex';
   const { publishedAt, modifiedAt } = o.article ? publicationDates(record, o.dates) : {};
-  const openGraph = { title, description, url, siteName: BRAND, locale: 'ko_KR', images: socialImages ?? [] };
+  const openGraph = { title, description, url, siteName: SEARCH_SITE_NAME, locale: 'ko_KR', images: socialImages ?? [] };
   return {
     title: { absolute: title }, description,
     alternates: { canonical: url, types: RSS_ALTERNATES },

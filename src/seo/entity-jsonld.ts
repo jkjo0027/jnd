@@ -1,7 +1,7 @@
 import { serpImage } from '@/lib/serp-image';
 import { EXTERNAL_LINKS } from '@/content/external-links';
 import { SVCS } from '@/content/site-data';
-import { abs, BRAND, HEADQUARTERS, INFO, MAIN_PHONE, OFFICE_HOURS, SITE_URL } from '@/lib/site';
+import { abs, BRAND, HEADQUARTERS, INFO, MAIN_PHONE, OFFICE_HOURS, SEARCH_SITE_NAME, SITE_URL } from '@/lib/site';
 
 export type SchemaNode = { '@type': string | string[]; [key: string]: unknown };
 export type BreadcrumbItem = { name: string; path: string };
@@ -12,8 +12,8 @@ function organization(): SchemaNode {
   return {
     '@type': ['Organization', 'HomeAndConstructionBusiness'],
     '@id': ORGANIZATION_ID,
-    name: BRAND,
-    alternateName: 'J&D SYSTEM',
+    name: SEARCH_SITE_NAME,
+    alternateName: [BRAND, 'J&D SYSTEM'],
     url: abs('/'),
     telephone: '+82-' + MAIN_PHONE,
     image: abs('/og.png'),
@@ -72,9 +72,10 @@ export function buildEntityJsonLd(input: {
 }) {
   const url = abs(input.path);
   const card = serpImage(input.path);
-  const caseArticle = input.path.startsWith('/cases/') && input.path !== '/cases/';
-  const image = card && (!caseArticle || card.fieldPhoto)
-    ? { '@type': 'ImageObject', url: abs(card.jpg), width: 1200, height: 900, caption: card.alt }
+  const authoredCase = /^\/cases\/cs-\d{8}-[a-f0-9]{8}\/$/u.test(input.path);
+  const image = card
+    ? { '@type': 'ImageObject', url: abs(card.og), width: 1200, height: card.ogHeight, caption: card.alt }
+    : authoredCase ? { '@type': 'ImageObject', url: abs(`/case-search-image/${input.path.split('/')[2]}/og.png`), width: 1200, height: 630, caption: input.name }
     : undefined;
   const pageId = url + '#webpage';
   const breadcrumbs = input.breadcrumbs ?? [];
@@ -99,8 +100,8 @@ export function buildEntityJsonLd(input: {
     '@graph': [
       organization(),
       {
-        '@type': 'WebSite', '@id': WEBSITE_ID, url: SITE_URL + '/', name: BRAND,
-        alternateName: ['제이앤디시스템 자동문', 'jndsystem.kr'], inLanguage: 'ko-KR', publisher: { '@id': ORGANIZATION_ID },
+        '@type': 'WebSite', '@id': WEBSITE_ID, url: SITE_URL + '/', name: SEARCH_SITE_NAME,
+        alternateName: [BRAND, '제이앤디시스템 자동문', 'jndsystem.kr'], inLanguage: 'ko-KR', publisher: { '@id': ORGANIZATION_ID },
       },
       {
         '@type': 'WebPage', '@id': pageId, url, name: input.name,

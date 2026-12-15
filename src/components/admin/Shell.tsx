@@ -10,7 +10,7 @@ export default function AdminShell({ user, current, children, newInquiries }: {
   user: User; current: string; children: React.ReactNode; newInquiries?: number;
 }) {
   const inquiryPath = '/admin/inquiries/';
-  const items = can(user, 'manage') ? [...NAV, [inquiryPath, '문의 관리', 'inbox'] as const] : NAV;
+  const items = can(user, 'manage') ? [...NAV, [inquiryPath, '문의 관리', 'inbox'] as const, ['/admin/search/', '검색 제출', 'globe'] as const] : NAV;
   const nav = (cls: string) => items.map(([h, t, i]) => (
     <Link key={h} href={h} className={`${cls}${current === h ? ' on' : ''}`}>
       <Icon name={i} /><span className="t">{t}</span>

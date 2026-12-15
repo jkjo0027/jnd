@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PriorityAreas from './PriorityAreas';
 import LogoMark from './Logo';
 import TelLink from './TelLink';
 import { BRAND, BRAND_EN, INFO, MAIN_PHONE } from '@/lib/site';
@@ -38,6 +39,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      <PriorityAreas compact />
       <section className="footer-channels" aria-label="관련 채널">
         <h2>관련 채널</h2>
         <div className="channel-groups">{(['naver_place', 'naver_blog', 'daangn'] as const).map(channel => {

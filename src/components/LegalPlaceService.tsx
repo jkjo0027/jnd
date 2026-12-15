@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import LocalQuestions, { localFaqEntity } from './LocalQuestions';
 import PublicShell from './PublicShell';
 import Breadcrumb from './Breadcrumb';
 import { type LegalPlace, legalFacilityNotes, legalLead, legalPlaces, legalPlacesInDistrict } from '@/content/legal-places';
@@ -7,6 +8,7 @@ import { isPublicPath } from '@/lib/registry';
 import { abs } from '@/lib/site';
 import { ORGANIZATION_ID } from '@/seo/entity-jsonld';
 import { legalAddressChecks, legalIntake } from '@/content/legal-intake';
+import { priorityRegionName } from '@/lib/priority-regions';
 import RegionalServiceEvidence from './RegionalServiceEvidence';
 
 export function LegalDirectory({ city, base }: { city: string; base: string }) {
@@ -31,7 +33,7 @@ export function LegalDistrictLinks({ base, district }: { base: string; district:
 
 const count = (n: number) => n.toLocaleString('ko-KR');
 
-export default function LegalPlaceService({ city, base, place, phone }: { city: string; base: string; place: LegalPlace; phone: string }) {
+export default function LegalPlaceService({ city, base, place, phone, recent }: { city: string; base: string; place: LegalPlace; phone: string; recent?: React.ReactNode }) {
   const cityLabel = base.split('/')[1];
   const title = [city, place.gu, place.name, '자동문 수리·설치'].filter(Boolean).join(' ');
   const path = base + place.slug + '/';
@@ -45,11 +47,34 @@ export default function LegalPlaceService({ city, base, place, phone }: { city: 
     const words = c.title.split(/\s+/);
     return (words.includes(cityLabel) || words.includes(city)) && words.includes(place.name) && isPublicPath('/cases/' + c.slug + '/');
   });
+  const adjacent = priorityRegionName(path) ? legalPlaces(cityLabel)
+    .filter(other => other.slug !== place.slug && other.admins.some(admin => place.admins.includes(admin))
+      && isPublicPath(base + other.slug + '/')).slice(0, 5) : [];
+  const questions = priorityRegionName(path) ? [
+    {
+      question: `${place.name}의 어느 주소까지 출장 상담을 받나요?`,
+      answer: `${place.admins.join('·')} 관할의 ${place.name} 주소를 기준으로 상담합니다. ${place.roads[0]?.name || '해당 도로명'}과 건물번호, 출입구 위치를 알려주시면 방문 가능 일정을 안내합니다.`,
+    },
+    {
+      question: `${place.name} 건물의 자동문이 반복해서 열리면 무엇을 알려야 하나요?`,
+      answer: `${facilityNotes[0]?.note.title ? facilityNotes[0].note.title + '에 해당하는 출입구라면 ' : ''}공용 출입구인지 점포 전용문인지, 사람이 없어도 열리는지, 특정 시간에 반복되는지와 센서 상태를 알려 주세요.`,
+    },
+    {
+      question: `${place.name}에서 신규 설치를 문의할 때 어떤 사진이 필요한가요?`,
+      answer: `출입구 전체, 상부 프레임과 전원 위치, 문이 열리는 방향을 확인할 수 있는 사진을 준비해 주세요. ${intake?.rows[0]?.value || '기존 유리문을 그대로 쓸 수 있는지는 폭과 고정 구조를 실측해 확인합니다.'}`,
+    },
+  ] : [];
   return <PublicShell pinned={phone}><main className="page-narrow svcd">
     <Breadcrumb items={[{name:'홈',path:'/'},{name:'경기도 출장 지역',path:'/areas/gyeonggi/'},{name:city,path:base},{name:place.name,path}]}
-      schema={{name:title,description:lead,entities:[{'@type':'Service','@id':abs(path)+'#service',url:abs(path),name:title,provider:{'@id':ORGANIZATION_ID},areaServed:{'@type':'AdministrativeArea',name:[city,place.gu,place.name].filter(Boolean).join(' ')}}]}} />
+      schema={{name:title,description:lead,entities:[{'@type':'Service','@id':abs(path)+'#service',url:abs(path),name:title,provider:{'@id':ORGANIZATION_ID},areaServed:{'@type':'AdministrativeArea',name:[city,place.gu,place.name].filter(Boolean).join(' ')}}, ...localFaqEntity(questions)]}} />
     <h1>{title}</h1><p className="lede">{lead}</p>
+    {place.name === '여울동' && cityLabel === '화성' && <p>화성 동탄구의 옛 오산동 주소는 2026년 명칭 변경 이후 여울동으로 표기됩니다.</p>}
+    {recent}
+    <LocalQuestions questions={questions} />
     <RegionalServiceEvidence path={path} existingCases={localCases.map(record => record.slug)} />
+    {adjacent.length > 0 && <nav aria-label="같은 행정동의 인근 지역" className="related">
+      {adjacent.map(other => <Link key={other.slug} href={base + other.slug + '/'}>{other.name} 자동문 수리</Link>)}
+    </nav>}
     <section><h2>{place.name} 주소로 어느 지역에 문의하면 되나요?</h2>
       <p>{place.admins.join('·')} {place.admins.length > 1 ? '여러 행정동에 걸친 주소입니다.' : '관할에 속하는 주소입니다.'} 문의 시 {place.roads[0] ? place.roads[0].name + '처럼 도로명과 건물번호' : '도로명과 건물번호'}를 같이 적어 주세요.</p>
       <ul>{place.admins.map(n => <li key={n}><Link href={base+n+'/'}>{city} {n} 출입구 점검·출장 안내</Link></li>)}</ul>

@@ -67,3 +67,12 @@ node scripts/publish-acceptance.mjs --base http://127.0.0.1:3000
 ## 8. 서버리스·다중 인스턴스 주의
 
 파일 저장소와 `after()` 기반 검사는 **디스크 쓰기가 가능한 단일 Node 서버**(`next start`) 기준이다. 서버리스나 인스턴스가 여러 개인 환경에서는 `src/lib/server/content.ts`·`uploads.ts` 의 읽기/쓰기 함수를 같은 인터페이스로 DB·오브젝트 스토리지 어댑터로 바꿔야 한다(`docs/release-and-rollback.md`).
+
+### 동탄·용인·수원·평택 검색 제출
+
+- `/sitemap-priority-regions.xml`은 공개 대장의 대표 지역 주소와 발행한 지역 시공사례, 공통 안내 URL만 포함한다. 옛 오산동과 양지면 주소는 여울동과 양지읍으로 리디렉션하고 대표 주소를 제출한다.
+- `npm run seo:submit-priority -- --dry-run`은 운영 HTML을 Yeti·Googlebot·Bingbot 사용자 에이전트로 검사한다. 로컬 빌드는 `--dry-run --base=http://127.0.0.1:3000`으로 검사한다. HTTP 200, 자기 주소 canonical, robots, 전화번호 메타와 PNG/JPEG 이미지를 확인한다. `reports/naver-top50-urls.txt`에는 통과한 주소를 우선순위 순서로 남긴다.
+- 운영 QA 후 `npm run seo:submit-priority`로 제출한다. `--only=naver|bing|google`, `--regions=동탄,용인,수원,평택`, `--resume`을 지원한다. 성공한 주소와 수정 시각을 기록해 재개 시 중복 전송을 줄인다. `reports/seo-submission-report.json`에 응답 코드, 보류 주소, 가능한 Google URL 검사 결과가 남는다.
+- 관리자 → 검색 제출에서 일괄 요청하거나 공개 글의 편집 화면에서 해당 글과 관련 주소를 요청한다. 검수 통과한 생산 배포에서만 Netlify 작업이 실행된다. 관리자 발행·재발행·비공개 뒤 동적 사이트맵과 RSS는 새 공개 상태를 보여주고, 변경 알림은 주기적으로 최대 5분 뒤 조회된다.
+- IndexNow 참여 엔진은 요청을 서로 공유한다. 기본 제출에는 네이버 IndexNow를 사용하고, 빙으로 지정하면 빙 IndexNow를 사용한다. `BING_WEBMASTER_API_KEY`가 있으면 사이트맵·RSS와 Bing Webmaster URL도 등록한다.
+- Google Search Console에서 제이앤디 속성의 **설정 → 사용자 및 권한**에 서비스 계정 이메일을 추가한다. 사이트맵 제출 권한을 부여한 뒤 `GOOGLE_SEARCH_CONSOLE_PROPERTY`와 `GOOGLE_SERVICE_ACCOUNT_JSON` 또는 `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY`를 서버 환경에 설정한다. 일반 서비스·시공사례는 Search Console 사이트맵, URL 검사, RSS WebSub를 사용한다.

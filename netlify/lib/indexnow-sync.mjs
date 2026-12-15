@@ -10,16 +10,29 @@ const receiptId = 'bing-direct-20261205';
 
 export function includePublishedPages(snapshot, entries) {
   const pages = { ...snapshot.pages };
+  const affected = new Map();
   for (const page of Object.values(entries)) {
     if (!['published', 'publishing', 'error'].includes(page.status) ||
         !/^\/(?:cases|guides|services|areas)\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\/$/u.test(page.path)) continue;
     const url = site + page.path;
     if (Object.hasOwn(pages, url)) continue;
-    const { type, title, summary, body, seoTitle, seoDesc, hub, related, photos, showMeta, publishedAt } = page;
+    const { type, title, summary, body, seoTitle, seoDesc, hub, related, photos, showMeta, publishedAt, caseArea, caseKind } = page;
     const fields = Object.entries(page.fields ?? {}).sort(([a], [b]) => a.localeCompare(b));
     pages[url] = createHash('sha256').update(JSON.stringify({
-      type, title, summary, body, seoTitle, seoDesc, hub, related, fields, photos, showMeta, publishedAt,
+      type, title, summary, body, seoTitle, seoDesc, hub, related, fields, photos, showMeta, publishedAt, caseArea, caseKind,
     })).digest('hex');
+    const city = [caseArea, title, page.fields?.place].filter(Boolean).join(' ').match(/(?:^|[^가-힣])(평택|동탄|수원|용인)(?:특례시|시|구|자동문|[^가-힣]|$)/u)?.[1];
+    const cityPath = city === '동탄' ? '/화성/동탄/' : city ? '/' + city + '/' : null;
+    const relatedPaths = new Set([hub, caseArea, ...(type === 'case' ? ['/', '/cases/', cityPath] : [])]);
+    for (const path of relatedPaths) {
+      if (!path?.startsWith('/') || !Object.hasOwn(snapshot.pages, site + encodeURI(path))) continue;
+      const target = site + encodeURI(path);
+      const key = url + '|' + pages[url];
+      affected.set(target, [...(affected.get(target) ?? []), key]);
+    }
+  }
+  for (const [url, fingerprints] of affected) {
+    pages[url] = createHash('sha256').update(JSON.stringify([pages[url], fingerprints.sort()])).digest('hex');
   }
   return { ...snapshot, pages };
 }
@@ -119,6 +132,7 @@ export async function syncIndexNow({ snapshot, store, key, publicKey, fetcher = 
 
   let acknowledged = previous.pages;
   let retryAt = 0;
+  const receipts = { ...previous.receipts };
   let nextProbe = previous.nextProbe;
   try {
     const ownership = await verifyRootKey([key, publicKey], request);
@@ -143,17 +157,19 @@ export async function syncIndexNow({ snapshot, store, key, publicKey, fetcher = 
     if (result.status !== 200 && result.status !== 202) {
       const wait = result.headers.get('retry-after');
       if (wait) retryAt = /^\d+$/u.test(wait) ? now() + Number(wait) * 1000 : Date.parse(wait) || 0;
+      if (!retryAt) retryAt = now() + Math.min(60 * 60_000, 60_000 * 2 ** ((previous.failures ?? 0) + 1));
       throw new Error('IndexNow response ' + result.status + '. URL changes are still pending.');
     }
     acknowledged = { ...previous.pages };
     for (const url of urls) {
+      receipts[url] = { http: result.status, at: new Date(now()).toISOString() };
       if (Object.hasOwn(snapshot.pages, url)) acknowledged[url] = snapshot.pages[url];
       else delete acknowledged[url];
     }
     return { status: 'accepted', http: result.status, submitted: urls.length, pending: pending.length - urls.length };
   } finally {
     const completed = await store.setJSON(checkpoint, {
-      ...previous, pages: acknowledged, lockUntil: 0, retryAt, nextProbe,
+      ...previous, pages: acknowledged, lockUntil: 0, retryAt, nextProbe, receipts: Object.fromEntries(Object.entries(receipts).slice(-500)), failures: retryAt ? (previous.failures ?? 0) + 1 : 0,
     }, { onlyIfMatch: lock.etag });
     if (!completed.modified) throw new Error('IndexNow checkpoint changed before the run could save its result.');
   }

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import PriorityAreas from '@/components/PriorityAreas';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PublicShell from '@/components/PublicShell';
@@ -98,6 +99,7 @@ export default async function ProvinceHub({ params }: {
           </details>)}
         </section>}
         <h2 style={{ margin: '0 0 16px', fontSize: 'var(--fs-3)', fontWeight: 800 }}>서비스</h2>
+        {prov === 'gyeonggi' && <PriorityAreas compact />}
         <div className="related">{svcs.map((s) => <Link key={s.id} href={s.path}>{s.h1}<Icon name="arrow-right" size={14}/></Link>)}</div>
         <h2 id="local-areas" style={{ margin: '0 0 8px', fontSize: 'var(--fs-3)', fontWeight: 800 }}>{p.name} 지역별 안내</h2>
         <p style={{ margin: '0 0 24px', fontSize: 'var(--fs-s)', lineHeight: 1.6, color: 'var(--g600)' }}>지역 이름을 누르면 수리·설치 상담을 함께 볼 수 있어요. 설치 링크는 같은 지역 안내의 설치 준비 항목으로 이동하며, 공개된 전문 작업 안내가 있으면 함께 표시합니다.</p>

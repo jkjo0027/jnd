@@ -21,10 +21,10 @@ test('the sitemap index discovers each published URL once with its original last
 
   const xml = await index.text();
   assert.match(xml, /<sitemapindex xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
-  assert.deepEqual(locations(xml), expectedNames.map(name => `${site}/sitemap-${name}.xml`));
+  assert.deepEqual(locations(xml), [...expectedNames, 'priority-regions'].map(name => `${site}/sitemap-${name}.xml`));
   assert.match(await robots.text(), /Sitemap: https:\/\/jndsystem\.kr\/sitemap-index\.xml/);
 
-  const results = await Promise.all(locations(xml).map(async location => {
+  const results = await Promise.all(locations(xml).slice(0, expectedNames.length).map(async location => {
     const response = await read(new URL(location).pathname);
     assert.equal(response.status, 200);
     assert.match(response.headers.get('content-type'), /application\/xml/);
@@ -35,5 +35,14 @@ test('the sitemap index discovers each published URL once with its original last
   const combined = results.flat();
   assert.equal(new Set(combined.map(([url]) => url)).size, combined.length);
   assert.deepEqual(combined.toSorted(), pages(await aggregate.text()).toSorted());
+  const regional = await read('/sitemap-priority-regions.xml');
+  assert.equal(regional.status, 200);
+  const priority = await regional.text();
+  assert.match(priority, /<image:image><image:loc>/u);
+  const urls = pages(priority).map(([url]) => decodeURI(url));
+  for (const path of ['/', '/평택/포승읍/', '/평택/장당동/', '/화성/여울동/', '/화성/동탄구-능동/', '/수원/매산로1가/', '/용인/양지읍/']) {
+    assert.ok(urls.includes(site + path), path);
+  }
+  assert.ok(!urls.includes(site + '/화성/오산동/') && !urls.includes(site + '/용인/양지면/'));
   assert.ok(results[expectedNames.indexOf('areas')].some(([url]) => decodeURI(url) === site + '/용인/'));
 });

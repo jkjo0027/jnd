@@ -18,7 +18,7 @@ function fixture(initial = null, liveUrls = []) {
   let record = initial;
   let version = 0;
   const posts = [];
-  const env = { deployId: first.deployId, http: 200, removalStatus: 308, proof: fixtureKey, unavailable: new Set() };
+  const env = { now: Date.now(), deployId: first.deployId, http: 200, removalStatus: 308, proof: fixtureKey, unavailable: new Set() };
   const store = {
     async getWithMetadata() { return structuredClone(record); },
     async setJSON(_key, data, options) {
@@ -42,7 +42,7 @@ function fixture(initial = null, liveUrls = []) {
     posts.push(body.urlList);
     return new Response(null, { status: env.http });
   };
-  return { env, posts, run: (snapshot, key = fixtureKey) => syncIndexNow({ snapshot, store, key, publicKey: fixtureKey, fetcher }) };
+  return { env, posts, run: (snapshot, key = fixtureKey) => syncIndexNow({ snapshot, store, key, publicKey: fixtureKey, fetcher, now: () => env.now }) };
 }
 
 test('uses the published root proof when the configured key is stale, and sends each change once', async () => {
@@ -112,6 +112,8 @@ test('IndexNow keeps failed POSTs and unverified removals pending across calls',
   Object.assign(f.env, { deployId: second.deployId, http: 503, removalStatus: 200 });
   await assert.rejects(f.run(second), /IndexNow response 503/);
   f.env.http = 202;
+  assert.equal((await f.run(second)).status, 'waiting');
+  f.env.now += 180_000;
   const updated = await f.run(second);
   assert.equal(updated.submitted, 1);
   assert.equal(updated.pending, 1);

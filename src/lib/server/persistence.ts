@@ -12,7 +12,7 @@ const blobFetch: typeof fetch = (input, init) => nodeFetch(input as string, {
   ...init,
   signal: AbortSignal.timeout(10_000),
 } as Parameters<typeof nodeFetch>[1]) as unknown as Promise<Response>;
-const store = () => getStore({ name: 'jnd-cms-v1', consistency: 'strong', fetch: blobFetch });
+const store = (name = 'jnd-cms-v1') => getStore({ name, consistency: 'strong', fetch: blobFetch });
 const root = () => process.env.JND_DATA_DIR || path.join(process.cwd(), 'var', 'cms');
 const file = (key: string) => {
   if (!/^[a-zA-Z0-9_./-]+$/.test(key) || key.includes('..') || key.startsWith('/')) throw new Error('Invalid storage key');
@@ -24,9 +24,9 @@ let localQueue: Promise<unknown> = Promise.resolve();
 
 export class StorageConflict extends Error { readonly status = 409; }
 
-export async function readJSON<T>(key: string, empty: () => T): Promise<{ data: T; etag?: string }> {
+export async function readJSON<T>(key: string, empty: () => T, storeName?: string): Promise<{ data: T; etag?: string }> {
   if (persistentCloud()) {
-    const value = await store().getWithMetadata(key, { type: 'json', consistency: 'strong' });
+    const value = await store(storeName).getWithMetadata(key, { type: 'json', consistency: 'strong' });
     return value ? { data: value.data as T, etag: value.etag } : { data: empty() };
   }
   try { const data = await fs.readFile(/* turbopackIgnore: true */ file(key)); return { data: JSON.parse(data.toString()) as T, etag: digest(data) }; }

@@ -39,10 +39,19 @@ const privateCookies = ['jnd_admin', '__prerender_bypass'];
 // 운영 호스트는 https://jndsystem.kr 하나로 고정한다. (src/lib/site.ts)
 const nextConfig: NextConfig = {
   experimental: { cpus: Math.min(4, availableParallelism()) },
+  outputFileTracingIncludes: {
+    '/case-search-image/*': ['./node_modules/pretendard/dist/public/static/alternative/Pretendard-Black.ttf'],
+  },
   trailingSlash: true,
   poweredByHeader: false,
   reactStrictMode: true,
   images: { unoptimized: true },
+  async rewrites() {
+    return [{
+      source: '/:key([A-Za-z0-9-]{8,128}).txt',
+      destination: '/indexnow/:key.txt',
+    }];
+  },
   async redirects() {
     return [
       {
@@ -50,6 +59,11 @@ const nextConfig: NextConfig = {
         has: [{ type: 'host', value: 'jndsystem-kr.netlify.app' }],
         destination: 'https://jndsystem.kr/:path',
         statusCode: 301,
+      },
+      {
+        source: encodeURI('/화성/오산동/'),
+        destination: encodeURI('/화성/여울동/'),
+        permanent: true,
       },
       ...mergeRedirects,
       ...provinceRedirects,

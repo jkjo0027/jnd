@@ -6,6 +6,7 @@ import DoorTypes from '@/components/home/DoorTypes';
 import HomePhonesProvider from '@/components/home/HomePhonesProvider';
 import { REVIEW_IMAGES } from '@/content/review-images';
 import PhoneBand from '@/components/home/PhoneBand';
+import PriorityAreas from '@/components/PriorityAreas';
 import TechnicalDirectory from '@/components/home/TechnicalDirectory';
 import { Targets, Overview, ServicesGrid, Steps, CasesSection, Reviews, Areas, Clients, FaqTop, AboutBand } from '@/components/home/Sections';
 import { publicCases, publicClients, smsPhone } from '@/lib/gate';
@@ -39,6 +40,7 @@ export default async function Home() {
         <CasesSection cases={cases} />
         <Reviews reviews={REVIEW_IMAGES} />
         <Areas number={sectionNumber(areaNumber)} />
+        <div className="page-narrow"><PriorityAreas /></div>
         <Clients clients={clients} number={sectionNumber(areaNumber + 1)} />
         <FaqTop number={sectionNumber(areaNumber + (clients.length ? 2 : 1))} />
         <AboutBand />

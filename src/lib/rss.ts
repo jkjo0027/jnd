@@ -10,6 +10,8 @@ import { visibleTopics } from '@/content/field-topics';
 import { topicGuidePath } from '@/lib/seo-quality-gate';
 import { branchCasePath, caseEvidenceForPage, publicBranchCases } from '@/content/branch-cases';
 import { parseBody, FIELDS } from '@/lib/content-body';
+import { priorityFeatured, priorityRegionRecords, priorityRegions } from '@/lib/priority-regions';
+import { serpImage } from '@/lib/serp-image';
 import { contentLastmod } from '@/lib/lastmod';
 import { isPublic, publicRecords, recordByPath } from '@/lib/registry';
 import { answerSummary } from '@/lib/search-description';
@@ -192,9 +194,22 @@ function topicFeedItems(now: number): FeedItem[] {
   });
 }
 
+function priorityFeedItems(): FeedItem[] {
+  const paths = new Set<string>(priorityRegions.flatMap(region => [region.hub, ...priorityFeatured(region).slice(0, 2).map(place => place.path)]));
+  return priorityRegionRecords().filter(item => paths.has(item.path)).map(item => {
+    const title = item.primaryIntent.split(/\s+[—·|]\s+/u)[0];
+    const image = serpImage(item.path);
+    const html = `<article><h1>${xml(title)}</h1>${p(item.answerLead || title)}`
+      + (image ? `<img src="${xml(abs(image.square))}" alt="${xml(title + ' ' + MAIN_PHONE)}"/>` : '')
+      + `<p><a href="${xml(abs(item.path))}">출장 지역별 점검·실측 안내</a></p></article>`;
+    return { path: item.path, title, html, published: item.publishedAt || item.updatedAt,
+      updated: contentLastmod(item).toISOString() };
+  });
+}
+
 export function renderRss(pages: AuthoredPage[] = [], now = Date.now()): string {
   const rssItemLimit = 100;
-  const items = [...handbookFeedItems(), ...caseFeedItems(), ...equipmentFeedItems(), ...guideFeedItems(), ...authoredFeedItems(pages), ...topicFeedItems(now)]
+  const items = [...handbookFeedItems(), ...caseFeedItems(), ...equipmentFeedItems(), ...guideFeedItems(), ...authoredFeedItems(pages), ...priorityFeedItems(), ...topicFeedItems(now)]
     .filter(item => !item.published || Date.parse(item.published) <= now)
     .sort((a, b) => date(b.updated).getTime() - date(a.updated).getTime() || a.path.localeCompare(b.path));
   const selected: string[] = [], seen = new Set<string>();
@@ -212,5 +227,5 @@ export function renderRss(pages: AuthoredPage[] = [], now = Date.now()): string 
     seen.add(item.path); bytes += size; selected.push(entry);
   }
   const updated = items[0] ? koreanRssDate(items[0].updated) : undefined;
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>${xml(RSS_TITLE)}</title><link>${SITE_URL}/</link><description>자동문 설치·점검·수리와 출입구 관리에 관한 검수된 안내 및 공개 글의 본문 전체</description><language>ko-KR</language><atom:link href="${abs(RSS_PATH)}" rel="self" type="application/rss+xml"/>${updated ? `<lastBuildDate>${updated}</lastBuildDate>` : ''}${selected.join('\n')}</channel></rss>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>${xml(RSS_TITLE)}</title><link>${SITE_URL}/</link><description>자동문 설치·점검·수리와 출입구 관리에 관한 검수된 안내 및 공개 글의 본문 전체</description><language>ko-KR</language><atom:link href="${abs(RSS_PATH)}" rel="self" type="application/rss+xml"/><atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>${updated ? `<lastBuildDate>${updated}</lastBuildDate>` : ''}${selected.join('\n')}</channel></rss>\n`;
 }

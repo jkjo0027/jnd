@@ -58,7 +58,7 @@ export function pinnedPhone(rid: string) {
   return phones[pinIndex(rid, phones.length)];
 }
 
-export default function RegionPageView({ g, draft = false }: { g: GeneratedPage; draft?: boolean }) {
+export default function RegionPageView({ g, draft = false, recent, priority }: { g: GeneratedPage; draft?: boolean; recent?: React.ReactNode; priority?: React.ReactNode }) {
   const hand = REGION_PAGES.find((r) => r.pageId === g.pageId);
   const city = CITIES.find((c) => c.regionId === g.rid);
   const pinned = pinnedPhone(g.rid);
@@ -214,6 +214,8 @@ export default function RegionPageView({ g, draft = false }: { g: GeneratedPage;
                   <Link href="/contact/#photo">출입구 사진으로 상담하기</Link>
                 </>}
                 {s.id === 'repair-scope' && serviceDecision && <GyeonggiServiceDecision decision={serviceDecision} />}
+                {s.id === 'neighborhoods' && recent}
+                {s.id === 'neighborhoods' && priority}
                 {s.id === 'neighborhoods' && <DistrictDirectory rid={g.rid} path={g.path} />}
                 {s.id === 'neighborhoods' && <LegalDirectory city={g.path.split('/')[1]} base={g.path} />}
                 {s.id === 'neighborhoods' && neighborhoodGroups.map(group => <div key={group} id={group}>

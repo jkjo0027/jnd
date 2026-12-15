@@ -344,3 +344,10 @@ a.hub-cell:hover{background:var(--blue-50);text-decoration:none;color:var(--ink)
 .region-photo { max-width: 320px; }
 .region-photo img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .region-photo strong { display: block; padding: 6px 0 14px; }
+
+.priority-areas { margin-block: 1.5rem; }
+.priority-areas > div { margin-block: 1rem; }
+.priority-areas ul { display: flex; flex-wrap: wrap; gap: .4rem 1rem; padding-inline-start: 1.2rem; }
+.priority-areas .region-photo h3 { font-size: inherit; margin: 0; }
+.priority-areas .region-photo img { aspect-ratio: 1; }
+.site-footer > .priority-areas { padding-inline: var(--page-pad, 1rem); }

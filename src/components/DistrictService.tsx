@@ -55,7 +55,7 @@ export function DistrictFacts({ rid, d }: { rid: string; d: District }) {
     </section>
   </>;
 }
-export default function DistrictService({ rid, d, cityPath, phone }: { rid: string; d: District; cityPath: string; phone: string }) {
+export default function DistrictService({ rid, d, cityPath, phone, recent }: { rid: string; d: District; cityPath: string; phone: string; recent?: React.ReactNode }) {
   const city = districtCity(rid).city;
   const path = cityPath + d.name + '/';
   const title = city + ' ' + d.name + ' 자동문 수리·설치';
@@ -67,6 +67,7 @@ export default function DistrictService({ rid, d, cityPath, phone }: { rid: stri
       '@type':'Service','@id':abs(path)+'#service',name:title,url:abs(path),description:lead,provider:{'@id':ORGANIZATION_ID},areaServed:{'@type':'AdministrativeArea',name:['경기도',city,d.gu,d.name].filter(Boolean).join(' ')},
     }]}} />
     <h1>{title}</h1><p className="lede">{lead}</p>
+    {recent}
     <RegionalServiceEvidence path={path} existingCases={cases.map(record => record.slug)} />
     <DistrictFacts rid={rid} d={d} />
     <LegalDistrictLinks base={cityPath} district={d.name} />

@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import AdminShell from '@/components/admin/Shell';
 import Icon from '@/components/Icon';
+import { abs } from '@/lib/site';
+import { can } from '@/lib/server/auth';
+import { publicationSearchReceipts } from '@/lib/server/search-operations';
 import { requireUser } from '@/lib/server/admin';
 import { listPages, STATUS_LABEL, type Status } from '@/lib/server/content';
 import { TYPE_LABEL } from '@/lib/content-body';
@@ -17,7 +20,10 @@ export default async function ContentList({ searchParams }: {
     const sp = await searchParams;
     const st = sp.st || 'all';
     const q = (sp.q || '').toLowerCase();
-    const all = (await listPages());
+    const [all, search] = await Promise.all([
+        listPages(), can(user, 'manage') ? publicationSearchReceipts() : null,
+    ]);
+    const googleSitemap = search?.feeds.some(receipt => receipt.provider === 'Google Sitemaps API' && receipt.status === 'accepted');
     const rows = all.filter((p) => (st === 'all' || p.status === st) && (!q || p.title.toLowerCase().includes(q) || p.path.includes(q)));
     const cnt = (s: Status) => all.filter((p) => p.status === s).length;
     return (<AdminShell user={user} current="/admin/content/">
@@ -28,10 +34,17 @@ export default async function ContentList({ searchParams }: {
       </div>
       <form className="adm-search" method="get"><Icon name="search"/><input name="q" defaultValue={sp.q || ''} placeholder="제목·주소 검색"/></form>
       <div className="adm-list">
-        {rows.map((p) => (<Link key={p.id} href={`/admin/content/${p.id}/`} className="adm-item">
-            <span className="m"><b>{p.title || '(제목 없음)'}</b><span>{TYPE_LABEL[p.type]} · {p.path || '주소 미정'} · 업데이트 {p.updatedAt.slice(0, 16).replace('T', ' ')} · v{p.version}{p.check && !p.check.ok ? ` · 검사 실패 ${p.check.items.filter((i) => !i.ok).length}건` : ''}</span></span>
+        {rows.map((p) => {
+          const url = abs(p.path);
+          const indexSent = search?.index[url] || search?.priority?.receipts.some(receipt =>
+            receipt.provider === 'Naver IndexNow' && receipt.status === 'accepted' && receipt.targets.includes(url));
+          return (<Link key={p.id} href={`/admin/content/${p.id}/`} className="adm-item">
+            <span className="m"><b>{p.title || '(제목 없음)'}</b><span>{TYPE_LABEL[p.type]} · {p.path || '주소 미정'} · 업데이트 {p.updatedAt.slice(0, 16).replace('T', ' ')} · v{p.version}{p.check && !p.check.ok ? ` · 검사 실패 ${p.check.items.filter((i) => !i.ok).length}건` : ''}</span>
+              {search && ['published', 'error', 'publishing'].includes(p.status) &&
+                <span>네이버 IndexNow {indexSent ? '접수 기록 있음' : '대기 또는 기록 없음'} · Google 사이트맵 {googleSitemap ? '제출 완료' : '제출 기록 없음'}</span>}
+            </span>
             <span className={`badge st-${p.status}`}>{STATUS_LABEL[p.status]}</span>
-          </Link>))}
+          </Link>); })}
         {!rows.length && <p style={{ color: 'var(--g600)', fontSize: 'var(--fs-s)' }}>해당하는 글이 없어요. <Link href="/admin/new/">새 페이지 작성</Link>에서 시작하세요.</p>}
       </div>
     </AdminShell>);

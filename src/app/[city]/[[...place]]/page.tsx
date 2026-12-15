@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { connection } from 'next/server';
 import { notFound } from 'next/navigation';
 import Breadcrumb from '@/components/Breadcrumb';
+import LocalQuestions, { localFaqEntity } from '@/components/LocalQuestions';
 import PublicShell from '@/components/PublicShell';
 import GyeonggiServiceDecision, { neighborhoodServiceDecision } from '@/components/GyeonggiServiceDecision';
 import RegionPageView, { pinnedPhone } from '@/components/RegionPage';
@@ -22,6 +24,9 @@ import DistrictService, { DistrictFacts } from '@/components/DistrictService';
 import LegalPlaceService, { LegalDistrictLinks } from '@/components/LegalPlaceService';
 import { legalLead, legalPlaces } from '@/content/legal-places';
 import { legalIntake } from '@/content/legal-intake';
+import PriorityAreas from '@/components/PriorityAreas';
+import PriorityRegionalCases from '@/components/PriorityRegionalCases';
+import { isPriorityRegionPath, priorityRelatedPlaces } from '@/lib/priority-regions';
 import RegionalServiceEvidence from '@/components/RegionalServiceEvidence';
 
 type Route = { city: string; place?: string[] };
@@ -97,12 +102,14 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
   const result = resolveRoute(await params);
   if (!result) notFound();
   const { region, cityPath, local, district, legal, path } = result;
-  if (legal) return <LegalPlaceService city={region.name} base={cityPath} place={legal} phone={pinnedPhone(region.regionId)} />;
-  if (district && !local) return <DistrictService rid={region.regionId} d={district} cityPath={cityPath} phone={pinnedPhone(region.regionId)} />;
+  if (isPriorityRegionPath(path)) await connection();
+  const recent = isPriorityRegionPath(path) ? <PriorityRegionalCases path={path} /> : null;
+  if (legal) return <LegalPlaceService recent={recent} city={region.name} base={cityPath} place={legal} phone={pinnedPhone(region.regionId)} />;
+  if (district && !local) return <DistrictService recent={recent} rid={region.regionId} d={district} cityPath={cityPath} phone={pinnedPhone(region.regionId)} />;
   if (!local) {
     const page = composeRegionPage(region.regionId, 'repair');
     if (!page) notFound();
-    return <RegionPageView g={page} />;
+    return <RegionPageView g={page} recent={recent} priority={<PriorityAreas hub={path} />} />;
   }
   const pinned = pinnedPhone(region.regionId);
   const guides = local.guides.map(handbookArticle).filter(article => article && isPublicPath(handbookPath(article.slug).split('#')[0]));
@@ -112,8 +119,14 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
   const serviceArea = ['경기도', region.name, ...(region.regionId === 'r48' ? [local.group] : []), local.name].join(' ');
   const title = `${cityName} ${local.name} 자동문 수리·설치`;
   const lead = local.answer;
+  const questions = isPriorityRegionPath(path) ? [
+    { question: `${local.name}의 ${local.site} 수리는 무엇부터 확인하나요?`, answer: local.repair || local.answer },
+    { question: `${local.name}에서 자동문 설치·교체를 상담할 때 무엇을 준비하나요?`, answer: local.install },
+    { question: `${local.name} 방문 시간은 어떻게 확인하나요?`, answer: `${serviceArea}의 도로명과 건물번호, 출입구 유형을 알려 주세요. 현장 위치와 작업 범위를 확인한 뒤 방문 가능 시간을 안내합니다.` },
+  ] : [];
   const consultation = neighborhoodConsultation(region.regionId, local.name);
   const serviceDecision = neighborhoodServiceDecision(region.regionId, local.name);
+  const nearby = priorityRelatedPlaces(path).filter(item => !sameGroupNeighborhoods(region.regionId, local.name).some(near => near.name === item.label));
   const sameGroup = sameGroupNeighborhoods(region.regionId, local.name)
     .map(item => ({ ...item, href: neighborhoodPath(cityPath, item.name) }))
     .filter(item => isPublicPath(item.href));
@@ -125,9 +138,12 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
       ]} schema={{ name: title, description: lead, entities: [{
         '@type': 'Service', '@id': abs(path) + '#service', name: title, description: lead, url: abs(path),
         provider: { '@id': ORGANIZATION_ID }, areaServed: { '@type': ['동탄', '병점', '세교지구'].includes(local.name) ? 'Place' : 'AdministrativeArea', name: serviceArea },
-      }] }} />
+      }, ...localFaqEntity(questions)] }} />
       <h1>{title}</h1>
       <p id="repair" className="lede">{lead}</p>
+      <PriorityAreas hub={path} />
+      {recent}
+      <LocalQuestions questions={questions} />
       <RegionalServiceEvidence path={path} existingCases={local.cases} />
       <dl className="meta"><dt>출장 지역</dt><dd>{serviceArea}</dd>
         <dt>상담 시간</dt><dd>{INFO.hours}</dd><dt>출장비</dt><dd>{INFO.fee}</dd></dl>
@@ -171,6 +187,9 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
       </section>}
       {district && <DistrictFacts rid={region.regionId} d={district} />}
       <LegalDistrictLinks base={cityPath} district={local.name} />
+      {nearby.length > 0 && <nav className="related" aria-label="같은 권역의 출장 지역">
+        {nearby.map(item => <Link key={item.path} href={item.path}>{item.label} 자동문 수리</Link>)}
+      </nav>}
       <p><Link href={`${cityPath}#neighborhoods`}>{cityName} {region.regionId === 'r48' || region.regionId === 'r53' ? '전체 읍·면·동' : '세부 지역별'} 자동문 출장 안내</Link></p>
       {sameGroup.length > 0 && <section>
         <h2>{local.group}의 다른 출장 지역</h2>

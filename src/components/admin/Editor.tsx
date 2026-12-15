@@ -5,7 +5,9 @@ import { FIELDS, TYPE_LABEL, WRITING_GUIDE, bodyText } from '@/lib/content-body'
 import type { AuthoredPage, Validation, Photo, Status } from '@/lib/server/content';
 
 type Snap = { version: number; at: string; by: string; action: string; title: string };
-type Opts = { hubs: { path: string; label: string }[]; regions: { rid: string; province: 'seoul' | 'gyeonggi'; label: string }[]; services: { id: string; label: string }[]; upload: { maxMb: number; allowed: string } };
+import type { priorityLocationOptions } from '@/lib/priority-regions';
+
+type Opts = { hubs: { path: string; label: string }[]; regions: { rid: string; province: 'seoul' | 'gyeonggi'; label: string }[]; services: { id: string; label: string }[]; caseLocations: ReturnType<typeof priorityLocationOptions>; upload: { maxMb: number; allowed: string } };
 const STATUS_LABEL: Record<Status, string> = { draft: '초안', review: '검수 요청', publishing: '발행 중', published: '공개 및 검색 발견 준비', error: '공개 오류', unpublished: '비공개' };
 type UpItem = { key: string; name: string; state: 'uploading' | 'done' | 'error'; error?: string; file?: File };
 
@@ -169,6 +171,15 @@ export default function Editor({ initial, validation: v0, snapshots: s0, canEdit
                 <option value="">자동 분류</option>
                 <option value="install">자동문 설치</option>
                 <option value="repair">자동문 수리</option>
+              </select>
+            </label>}
+            {p.type === 'case' && <label>시공 지역 <small>경기 남부 지역과 세부 동을 지정할 수 있어요.</small>
+              <select value={p.caseArea || ''} disabled={locked} onChange={(e) => set('caseArea', e.target.value || null)}>
+                <option value="">제목과 현장 정보에서 자동 판단</option>
+                {options.caseLocations.map(({ name, hub, places }) => <optgroup key={hub} label={name}>
+                  <option value={hub}>{name} 전체</option>
+                  {places.map(place => <option key={place.path} value={place.path}>{name} {place.label}</option>)}
+                </optgroup>)}
               </select>
             </label>}
             {FIELDS[p.type].map((d) => (
