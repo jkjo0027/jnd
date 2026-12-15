@@ -14,6 +14,7 @@ export const RSS_ALTERNATES = {
 
 /** 법인 대표번호 — 구조화 데이터·푸터·초기 HTML 의 기본 번호. 변경 시 docs/owner-approvals.md 근거 갱신 */
 export const MAIN_PHONE = '1661-3088';
+export const SEARCH_SITE_NAME = `${BRAND} ${MAIN_PHONE}`;
 /** 상담 순환 후보 (운영자 회신 PPTX 04 추가사항). 수신 테스트 확인 전에는 ops.phonesVerified=false → 대표번호만 노출 */
 export const CONSULT_PHONES = ['1661-3088', '1661-5863', '1661-6878'] as const;
 /** 사진 견적 문자 수신 휴대폰 (기존 사이트·시안). 업무용 알림 번호(010-6227-8644)와 분리한다 */

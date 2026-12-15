@@ -3,6 +3,7 @@ import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
 import Breadcrumb from '@/components/Breadcrumb';
 import AreaBrowser from '@/components/AreaBrowser';
+import PriorityAreas from '@/components/PriorityAreas';
 import Icon from '@/components/Icon';
 import { pageMeta } from '@/lib/seo';
 import { CITIES } from '@/content/site-data';
@@ -31,6 +32,7 @@ export default function Areas() {
         <Breadcrumb items={[{ name: '홈', path: '/' }, { name: '출장 지역', path: '/areas/' }]} />
         <h1 style={{ margin: '0 0 16px', fontSize: 'var(--fs-1)', letterSpacing: '-0.03em', fontWeight: 800 }}>출장 지역</h1>
         <p style={{ margin: '0 0 32px', fontSize: 'var(--fs-3)', lineHeight: 1.6, color: 'var(--g600)' }}>평택 본사에서 서울·경기 수도권과 충청권까지 직접 출장해요. 경기도권은 당일·긴급 출장이 가능해요.</p>
+        <PriorityAreas compact />
         <div className="hub-grid">
           <Link href="/areas/gyeonggi/" className="hub-cell">경기 자동문 수리·설치<Icon name="arrow-right" /></Link>
           <Link href="/areas/seoul/" className="hub-cell">서울 자동문 수리·설치<Icon name="arrow-right" /></Link>

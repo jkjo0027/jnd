@@ -15,4 +15,4 @@ export default async function indexNow() {
   console.log('[indexnow]', JSON.stringify({ deploy: snapshot.deployId, ...result }));
 }
 
-export const config = { schedule: '*/15 * * * *' };
+export const config = { schedule: '*/5 * * * *' };

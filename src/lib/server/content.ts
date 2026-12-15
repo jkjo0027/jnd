@@ -1,4 +1,5 @@
 import 'server-only';
+import { isPriorityRegionPath } from '@/lib/priority-regions';
 import { readJSON, updateJSON, StorageConflict } from './persistence';
 import crypto from 'node:crypto';
 import { cache } from 'react';
@@ -17,7 +18,10 @@ import factsJson from '../../../data/registry/fact-ledger.json';
 export type Status = 'draft' | 'review' | 'publishing' | 'published' | 'error' | 'unpublished';
 export type Photo = { id: string; name: string; alt: string; caption: string; w: number; h: number; sizes: number[]; cover?: boolean };
 export type CheckItem = { k: string; ok: boolean; detail: string };
+export type CaseKind = 'repair' | 'install';
 export type AuthoredPage = {
+  caseKind?: CaseKind | null;
+  caseArea?: string | null;
   id: string; type: PageType; path: string; title: string; summary: string; body: string; seoTitle: string; seoDesc: string;
   hub: string; related: string[]; keyword: { id: string; keyword: string; intent: string } | null;
   region: { province: 'seoul' | 'gyeonggi'; rid: string } | null; service: string | null; slug: string | null;
@@ -98,7 +102,7 @@ export async function createPage(type: PageType, by: string, init: Partial<Pick<
   return p;
 }
 
-const EDITABLE = ['title', 'summary', 'body', 'seoTitle', 'seoDesc', 'hub', 'related', 'keyword', 'region', 'service', 'slug', 'fields', 'photos', 'showMeta'] as const;
+const EDITABLE = ['title', 'summary', 'body', 'seoTitle', 'seoDesc', 'hub', 'related', 'keyword', 'region', 'service', 'slug', 'fields', 'photos', 'showMeta', 'caseKind', 'caseArea'] as const;
 const str = (v: unknown, max: number) => (typeof v === 'string' ? v.slice(0, max) : '');
 /** 자동저장: 편집 가능한 필드만 받아 정제·저장. 버전 충돌(ifVersion) 시 거부 */
 export async function savePage(id: string, by: string, patch: Record<string, unknown>, ifVersion?: number): Promise<{ page?: AuthoredPage; error?: string; status?: number }> {
@@ -119,6 +123,8 @@ export async function savePage(id: string, by: string, patch: Record<string, unk
     else if (k === 'related') next.related = Array.isArray(v) ? v.map(String).filter((x) => /^\/[a-z0-9/-]*\/$/.test(x)).slice(0, 12) : next.related;
     else if (k === 'keyword') next.keyword = v && typeof v === 'object' ? { id: str((v as Record<string, unknown>).id, 10), keyword: str((v as Record<string, unknown>).keyword, 80), intent: str((v as Record<string, unknown>).intent, 80) } : null;
     else if (k === 'showMeta') next.showMeta = !!v;
+    else if (k === 'caseArea' && p.type === 'case') next.caseArea = typeof v === 'string' && isPriorityRegionPath(v) ? v : null;
+    else if (k === 'caseKind' && p.type === 'case') next.caseKind = v === 'install' || v === 'repair' ? v : null;
     else if (k === 'fields') { const f: Record<string, string> = {}; for (const d of FIELDS[p.type]) f[d.key] = str((v as Record<string, unknown>)?.[d.key], 4000); next.fields = f; }
     else if (k === 'photos') next.photos = Array.isArray(v) ? v.slice(0, 30).map((x) => { const o = x as Record<string, unknown>; return { id: str(o.id, 24), name: str(o.name, 255), alt: str(o.alt, 200).trim(), caption: str(o.caption, 300).trim(), w: Number(o.w) || 0, h: Number(o.h) || 0, sizes: Array.isArray(o.sizes) ? o.sizes.map(Number).filter(Boolean) : [], cover: !!o.cover }; }).filter((x) => /^[a-z0-9]{12}$/.test(x.id)) : next.photos;
     else if (k === 'slug' && p.type === 'service' && p.lastPublishedVersion === null) next.slug = str(v, 40).toLowerCase().trim() || null;

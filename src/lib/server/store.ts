@@ -8,9 +8,22 @@ import { persistentCloud, readJSON, updateJSON } from './persistence';
  * 문의 백업과 중복 방지: 운영에서는 사이트 전용 Netlify Blobs, 로컬에서는 비공개 파일.
  * 기존 로컬 JSONL은 처음 저장할 때 읽어 이전 기록을 보존한다. 문의 내역은 공개하지 않는다.
  */
+export const INQUIRY_STATUS_LABEL = { new: '신규', checked: '확인', done: '완료' } as const;
+export type InquiryStatus = keyof typeof INQUIRY_STATUS_LABEL;
+export function isInquiryStatus(value: unknown): value is InquiryStatus {
+  return typeof value === 'string' && Object.hasOwn(INQUIRY_STATUS_LABEL, value);
+}
+const koreanDate = new Intl.DateTimeFormat('ko-KR', {
+  dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Seoul',
+});
+export function inquiryDate(value: string): string {
+  const epoch = Date.parse(value);
+  return Number.isFinite(epoch) ? koreanDate.format(epoch) : '등록 시각 미확인';
+}
+
 export type Inquiry = {
   id: string; at: string; name: string; phone: string; area: string; sym: string; bld: string; msg: string; agree: true; source: string; ip: string; ua: string;
-  mode: 'test' | 'live'; notify: { status: 'skipped' | 'sent' | 'failed' | 'retry'; attempts: number; lastError?: string; lastAt?: string }; status: 'new' | 'done'; idem: string;
+  mode: 'test' | 'live'; notify: { status: 'skipped' | 'sent' | 'failed' | 'retry'; attempts: number; lastError?: string; lastAt?: string }; status: InquiryStatus; idem: string;
 };
 const VAR = path.join(process.cwd(), 'var');
 const FILE = path.join(VAR, 'inquiries.jsonl');
@@ -32,6 +45,16 @@ export const newId = () => {
 export async function readAll(): Promise<Inquiry[]> {
   if (memoryStore()) return mem.slice();
   return (await readJSON(INQUIRIES, initialInquiries)).data;
+}
+export async function setInquiryStatus(id: string, status: InquiryStatus, previous: InquiryStatus) {
+  return changeInquiries((all) => {
+    const inquiry = all.find((entry) => entry.id === id);
+    if (!inquiry) return 'missing';
+    if (inquiry.status === status) return 'saved';
+    if (inquiry.status !== previous) return 'conflict';
+    inquiry.status = status;
+    return 'saved';
+  });
 }
 export async function findByIdem(idem: string) { return (await readAll()).find((x) => x.idem === idem) || null; }
 export async function append(x: Inquiry) {

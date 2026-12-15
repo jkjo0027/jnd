@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
 import { BRAND, INFO } from '@/lib/site';
-import { BUILDINGS, BRANDS, CITIES, CLIENTS, FAQ, PHOTO, STEPS, SVCS, type Case } from '@/content/site-data';
+import { BUILDINGS, BRANDS, CITIES, CLIENTS, FAQ, PHOTO, STEPS, SVCS } from '@/content/site-data';
+import type { HomeCase } from '@/lib/server/home-cases';
 import type { ReviewImage } from '@/content/review-images';
 import ReviewCards from './ReviewCards';
 import { cityLink, guLink } from '@/lib/links';
@@ -68,10 +69,10 @@ export function Steps() {
     </section>
   );
 }
-export function CasesSection({ cases }: { cases: Case[] }) {
+export function CasesSection({ cases }: { cases: HomeCase[] }) {
   const cols = [
-    { t: '자동문 설치', icon: 'square-plus', items: cases.filter((c) => c.kind === 'install').slice(0, 7) },
-    { t: '자동문 수리', icon: 'wrench', items: cases.filter((c) => c.kind === 'repair').slice(0, 7) },
+    { t: '자동문 설치', icon: 'square-plus', items: cases.filter((c) => c.kind === 'install').slice(0, 5) },
+    { t: '자동문 수리', icon: 'wrench', items: cases.filter((c) => c.kind === 'repair').slice(0, 3) },
   ].filter((c) => c.items.length > 0);
   if (!cols.length) return null;
   return (
@@ -86,8 +87,8 @@ export function CasesSection({ cases }: { cases: Case[] }) {
             <div key={col.t} className="case-col">
               <div className="head"><h3><Icon name={col.icon} />{col.t}</h3><span className="n">{col.items.length}건</span></div>
               {col.items.map((c) => (
-                <Link key={c.id} href={`/cases/${c.id}/`} className="case-row">
-                  <span className="th"><img src={c.img} alt={`${c.place} ${c.title}`} loading="lazy" width={800} height={600} className="img-cover" /></span>
+                <Link key={c.path} href={c.path} className="case-row">
+                  <span className="th"><img src={c.img} alt={c.alt} loading="lazy" width={800} height={600} className="img-cover" /></span>
                   <span className="tx"><span className="k" style={{ display: 'block' }}>{c.place}</span><h4>{c.title}</h4><span className="s" style={{ display: 'block' }}>{c.sym}</span></span>
                 </Link>
               ))}

@@ -48,7 +48,8 @@
 
 - `ADMIN_USERS="id:email:scrypt-hash:role,…"` — `admin`(승인·공개·비공개 포함 전체), `editor`(작성·사진·검수 요청), `viewer`(열람). 해시는 `node scripts/admin-hash.mjs '<비밀번호>'`. 세션 비밀키 `ADMIN_SESSION_SECRET`.
 - 관리자·미리보기·관리 API 는 인증 없이는 로그인으로 보내거나 401 이며 `X-Robots-Tag: noindex`. 초안은 공개 주소로 절대 나가지 않는다.
-- 문의 내역 화면은 두지 않는다(2026-11-05 운영자 결정). 문의 폼 접수는 알림 채널(`CONTACT_NOTIFY_WEBHOOK` / `CONTACT_NOTIFY_EMAIL`)로 전달하고 `var/inquiries.jsonl` 은 접수 ID·중복 방지·복구용 백업 기록이다.
+- `admin` 계정은 관리자 → 문의 관리에서 최신 접수 내역을 확인하고 상태를 신규·확인·완료로 변경한다. 운영 접수는 제이앤디 전용 Netlify Blobs에 저장된다. 운영에서 `CONTACT_MODE=live`, `CONTACT_NOTIFY_PROVIDER=netlify-forms`를 사용하면 Netlify Forms의 `jnd-inquiry` 제출 알림이 전달된다. 수신 주소 `post8642@naver.com`은 해당 폼의 Submission notifications에서 확인한다.
+- 시공사례 공개본은 메인 최근 시공사례에 최초 발행일 기준 최신순으로 표시된다. 편집 화면의 메인 시공사례 분류에서 설치·수리를 선택할 수 있다. 이전 사례는 제목을 기준으로 자동 분류된다.
 
 ## 7. 운영 수용 테스트(재현)
 
@@ -66,3 +67,12 @@ node scripts/publish-acceptance.mjs --base http://127.0.0.1:3000
 ## 8. 서버리스·다중 인스턴스 주의
 
 파일 저장소와 `after()` 기반 검사는 **디스크 쓰기가 가능한 단일 Node 서버**(`next start`) 기준이다. 서버리스나 인스턴스가 여러 개인 환경에서는 `src/lib/server/content.ts`·`uploads.ts` 의 읽기/쓰기 함수를 같은 인터페이스로 DB·오브젝트 스토리지 어댑터로 바꿔야 한다(`docs/release-and-rollback.md`).
+
+### 동탄·용인·수원·평택 검색 제출
+
+- `/sitemap-priority-regions.xml`은 공개 대장의 대표 지역 주소와 발행한 지역 시공사례, 공통 안내 URL만 포함한다. 옛 오산동과 양지면 주소는 여울동과 양지읍으로 리디렉션하고 대표 주소를 제출한다.
+- `npm run seo:submit-priority -- --dry-run`은 운영 HTML을 Yeti·Googlebot·Bingbot 사용자 에이전트로 검사한다. 로컬 빌드는 `--dry-run --base=http://127.0.0.1:3000`으로 검사한다. HTTP 200, 자기 주소 canonical, robots, 전화번호 메타와 PNG/JPEG 이미지를 확인한다. `reports/naver-top50-urls.txt`에는 통과한 주소를 우선순위 순서로 남긴다.
+- 운영 QA 후 `npm run seo:submit-priority`로 제출한다. `--only=naver|bing|google`, `--regions=동탄,용인,수원,평택`, `--resume`을 지원한다. 성공한 주소와 수정 시각을 기록해 재개 시 중복 전송을 줄인다. `reports/seo-submission-report.json`에 응답 코드, 보류 주소, 가능한 Google URL 검사 결과가 남는다.
+- 관리자 → 검색 제출에서 일괄 요청하거나 공개 글의 편집 화면에서 해당 글과 관련 주소를 요청한다. 검수 통과한 생산 배포에서만 Netlify 작업이 실행된다. 관리자 발행·재발행·비공개 뒤 동적 사이트맵과 RSS는 새 공개 상태를 보여주고, 변경 알림은 주기적으로 최대 5분 뒤 조회된다.
+- IndexNow 참여 엔진은 요청을 서로 공유한다. 기본 제출에는 네이버 IndexNow를 사용하고, 빙으로 지정하면 빙 IndexNow를 사용한다. `BING_WEBMASTER_API_KEY`가 있으면 사이트맵·RSS와 Bing Webmaster URL도 등록한다.
+- Google Search Console에서 제이앤디 속성의 **설정 → 사용자 및 권한**에 서비스 계정 이메일을 추가한다. 사이트맵 제출 권한을 부여한 뒤 `GOOGLE_SEARCH_CONSOLE_PROPERTY`와 `GOOGLE_SERVICE_ACCOUNT_JSON` 또는 `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY`를 서버 환경에 설정한다. 일반 서비스·시공사례는 Search Console 사이트맵, URL 검사, RSS WebSub를 사용한다.

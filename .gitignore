@@ -19,3 +19,9 @@ next-env.d.ts
 
 # Local Netlify folder
 .netlify
+
+/public/images/serp-crops/
+/reports/seo-submission-report.json
+/reports/naver-top50-urls.txt
+/reports/seo-submission-state.json
+/reports/.seo-submission.lock
