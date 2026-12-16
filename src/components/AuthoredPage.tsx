@@ -1,5 +1,8 @@
 import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
+import { CaseCardRow } from '@/components/CaseCards';
+import { caseDirectory, selectRegionalCases } from '@/lib/server/case-directory';
+import { authoredCaseLocation } from '@/lib/case-regions';
 import Breadcrumb from '@/components/Breadcrumb';
 import PublicationLine from '@/components/PublicationLine';
 import Icon from '@/components/Icon';
@@ -50,6 +53,11 @@ export default async function AuthoredPageView({ p, draft = false }: {
         path: string;
         label: string;
     }[];
+    const casePlace = p.type === 'case' && !draft ? authoredCaseLocation(p) : null;
+    const nearbyCases = casePlace?.areaHref
+      ? selectRegionalCases(await caseDirectory(), { path: casePlace.placePath || casePlace.areaHref })
+        .filter(item => item.href !== p.path && !p.related.includes(item.href)).slice(0, 3)
+      : [];
     const crumbs = [{ name: '홈', path: '/' }, ...(p.hub.startsWith('/areas/') ? [{ name: '출장 지역', path: '/areas/' }] : []), { name: HUB_NAME[p.hub] || p.hub, path: p.hub }, { name: p.title, path: p.path }];
     const ld: SchemaNode[] = [];
     const article = p.type === 'case' || p.type === 'guide';
@@ -107,6 +115,14 @@ export default async function AuthoredPageView({ p, draft = false }: {
             {svc && <><dt>서비스</dt><dd>{svc.h1}</dd></>}
             {p.keyword && <><dt>관련 검색</dt><dd>{p.keyword.keyword}</dd></>}
           </dl>)}
+        {casePlace?.areaHref && <section aria-label="지역별 시공사례">
+          <h2>{casePlace.area} 시공사례</h2>
+          {nearbyCases.length > 0 && <div className="case-list-sm">{nearbyCases.map(item => <CaseCardRow key={item.href} item={item} />)}</div>}
+          <div className="related">
+            <Link href={`/cases/#case-area-${casePlace.area}`}>{casePlace.area} 시공사례 목록<Icon name="arrow-right" size={14}/></Link>
+            <Link href={casePlace.placePath || casePlace.areaHref}>{casePlace.area} 출장 안내<Icon name="arrow-right" size={14}/></Link>
+          </div>
+        </section>}
         {related.length > 0 && (<><h2>관련 안내</h2><div className="related">{related.map((r) => <Link key={r.path} href={r.path}>{r.label.replace(/\s\(.*\)$/, '')}<Icon name="arrow-right" size={14}/></Link>)}</div></>)}
         <div className="cta-box">
           <p className="q">{p.type === 'case' ? '같은 증상으로 고민 중이세요?' : '증상을 말씀해 주시면 원인을 먼저 짚어드려요.'}</p>

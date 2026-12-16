@@ -1,5 +1,8 @@
 import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
+import { CaseCardRow } from './CaseCards';
+import { caseDirectory, selectRegionalCases } from '@/lib/server/case-directory';
+import { newestCaseFirst, registeredCase } from '@/lib/case-order';
 import RegionPhotoCard from './RegionPhotoCard';
 import Breadcrumb from '@/components/Breadcrumb';
 import Icon from '@/components/Icon';
@@ -58,7 +61,7 @@ export function pinnedPhone(rid: string) {
   return phones[pinIndex(rid, phones.length)];
 }
 
-export default function RegionPageView({ g, draft = false, recent, priority }: { g: GeneratedPage; draft?: boolean; recent?: React.ReactNode; priority?: React.ReactNode }) {
+export default async function RegionPageView({ g, draft = false, priority }: { g: GeneratedPage; draft?: boolean; priority?: React.ReactNode }) {
   const hand = REGION_PAGES.find((r) => r.pageId === g.pageId);
   const city = CITIES.find((c) => c.regionId === g.rid);
   const pinned = pinnedPhone(g.rid);
@@ -96,7 +99,8 @@ export default function RegionPageView({ g, draft = false, recent, priority }: {
     referenceIds.push(...installArticles.flatMap(a => a.fieldCase ? [a.fieldCase.id] : []), 'c1', 'c2', 'c3');
   }
   const comparison = referenceIds.map(id => pool.find(c => c.id === id && c.regionId !== g.rid)).find(Boolean);
-  const referenceCases = comparison ? [...exact, comparison] : exact;
+  const referenceCases = (comparison ? [...exact, comparison] : exact)
+    .sort((a, b) => newestCaseFirst(registeredCase(`/cases/${a.id}/`), registeredCase(`/cases/${b.id}/`)));
   const fieldwork = g.province === 'gyeonggi' && g.service === 'repair' ? gyeonggiFieldwork[g.rid] : undefined;
   const serviceDecision = fieldwork ? cityServiceDecision(g.rid) : undefined;
   const nearbyCities = fieldwork ? nearbyGyeonggiCities(g.rid).filter(neighbor => isPublicPath(neighbor.path)) : [];
@@ -105,6 +109,7 @@ export default function RegionPageView({ g, draft = false, recent, priority }: {
     : undefined;
   const nearbyDistrictPage = nearbyDistrict ? composeRegionPage(nearbyDistrict, 'repair') : null;
   const cityCases = fieldwork ? gyeonggiCasesFor(g.rid) : [];
+  const regionalCases = draft ? [] : selectRegionalCases(await caseDirectory(), { rid: g.rid, service: g.service });
   const featuredWork = (fieldwork ? featuredCityWork[g.rid] ?? [] : []).map(id => {
     const photoCase = exact.find(c => c.id === id);
     if (photoCase) return {
@@ -117,12 +122,17 @@ export default function RegionPageView({ g, draft = false, recent, priority }: {
       href: branchCase.href, kind: branchCase.kind, image: undefined,
       title: branchCase.title, finding: branchCase.summary, work: branchCase.work, result: branchCase.result,
     };
-  }).filter(c => c !== undefined);
+  }).filter(c => c !== undefined).sort((a, b) =>
+    newestCaseFirst(registeredCase(a.href, cityCases.find(c => c.href === a.href)?.posted),
+      registeredCase(b.href, cityCases.find(c => c.href === b.href)?.posted)));
   const neighborhoods = fieldwork ? neighborhoodsFor(g.rid).filter(r => isPublicPath(neighborhoodPath(g.path, r.name))) : [];
   const localHeading = g.rid === 'r48' || g.rid === 'r53' ? '읍·면·동별 출장' : '세부 지역별 출장';
   const neighborhoodGroups = [...new Set(neighborhoods.map(r => r.group))];
   const localEvidence = exact.length > 0;
-  const records = g.service === 'repair' || g.service === 'install' ? areaRecords(g.rid) : [];
+  const records = g.service === 'repair' || g.service === 'install'
+    ? [...areaRecords(g.rid)].sort((a, b) =>
+        newestCaseFirst(registeredCase(areaCasePath(a.slug)), registeredCase(areaCasePath(b.slug))))
+    : [];
   const localWork = [...records.map(r => `${r.site} ${r.facts.find(f => f[0] === '문 방식')?.[1] ?? ''} 자동문 설치`.replace('  ', ' ')), ...(records.length ? exact.map(c => `${c.place} ${c.title}`) : [])];
   const lead = fieldwork?.summary ?? (localWork.length ? `${g.region.name}에서 진행한 작업 기록이 있어요: ${localWork.join(', ')}. 비슷한 증상이나 출입구 조건이라면 이 기록과 비교해 상담할 수 있어요.` : g.lead);
   const localSections: GenSection[] = [
@@ -132,12 +142,12 @@ export default function RegionPageView({ g, draft = false, recent, priority }: {
   ];
   const highlight: GenSection[] = featuredWork.length ? [{ id: 'featured-work', n: '', h2: `${g.region.short} 자동문 현장 사례` }] : [];
   const sections = [...highlight, ...g.sections.slice(0, 3), ...localSections, ...(installation ? [{ id: 'install', n: fieldwork ? '03-3' : '03-1', h2: `${g.region.short} 자동문 설치 준비` }] : []), ...g.sections.slice(3)].flatMap(s => s.id === 's-case' ? [
-      ...(cityCases.length ? [{ id: 'local-cases', n: '09', h2: `${g.region.name}에서 진행한 실제 작업` }] : []),
+      ...(regionalCases.length ? [{ id: 'local-cases', n: '09', h2: `${g.region.name}에서 진행한 실제 작업` }] : []),
       ...(records.length ? [{ id: 's-record', n: '09', h2: `${g.region.name} 작업 기록` }] : []),
-      { ...s, n: cityCases.length || records.length ? '09-1' : s.n },
+      { ...s, n: regionalCases.length || records.length ? '09-1' : s.n },
     ] : [s]).filter(s => (s.id !== 's-faq' || questions.length) && (s.id !== 's-case' || referenceCases.length))
     .map(s => s.id === 's-case' ? { ...s, h2: localEvidence ? '이 지역 작업 사진과 비교 사례' : '작업 범위를 비교할 다른 지역 사례' } : s);
-  const caseAnchor = featuredWork.length ? 'featured-work' : cityCases.length ? 'local-cases' : records.length ? 's-record' : 's-case';
+  const caseAnchor = regionalCases.length ? 'local-cases' : featuredWork.length ? 'featured-work' : records.length ? 's-record' : 's-case';
   const serviceLd: SchemaNode = { '@type': 'Service', name: g.h1, serviceType: g.label, areaServed: { '@type': 'AdministrativeArea', name: `${provName} ${g.region.name}` }, provider: { '@id': ORGANIZATION_ID }, url: abs(g.path), availableChannel: { '@type': 'ServiceChannel', serviceUrl: abs('/contact/'), servicePhone: { '@type': 'ContactPoint', telephone: '+82-' + pinned, availableLanguage: ['ko'] } } };
   return (
     <PublicShell pinned={pinned}>
@@ -162,7 +172,7 @@ export default function RegionPageView({ g, draft = false, recent, priority }: {
                 {fieldwork && <nav className="acts" aria-label="수리·설치 바로가기">
                   <a className="btn ghost" href="#field-checks">수리 접수</a>
                   <a className="btn ghost" href="#install">설치 견적 준비</a>
-                  {(cityCases.length > 0 || records.length > 0 || localEvidence) && <a className="btn ghost" href={`#${caseAnchor}`}>이 지역 작업 사례</a>}
+                  {(regionalCases.length > 0 || featuredWork.length > 0 || records.length > 0 || localEvidence) && <a className="btn ghost" href={`#${caseAnchor}`}>이 지역 작업 사례</a>}
                   {neighborhoods.length > 0 && <a className="btn ghost" href="#neighborhoods">{localHeading}</a>}
                 </nav>}
               </div>
@@ -214,7 +224,6 @@ export default function RegionPageView({ g, draft = false, recent, priority }: {
                   <Link href="/contact/#photo">출입구 사진으로 상담하기</Link>
                 </>}
                 {s.id === 'repair-scope' && serviceDecision && <GyeonggiServiceDecision decision={serviceDecision} />}
-                {s.id === 'neighborhoods' && recent}
                 {s.id === 'neighborhoods' && priority}
                 {s.id === 'neighborhoods' && <DistrictDirectory rid={g.rid} path={g.path} />}
                 {s.id === 'neighborhoods' && <LegalDirectory city={g.path.split('/')[1]} base={g.path} />}
@@ -223,7 +232,7 @@ export default function RegionPageView({ g, draft = false, recent, priority }: {
                   <div className="region-photos">{neighborhoods.filter(r => r.group === group).map(r => <RegionPhotoCard key={r.name} path={neighborhoodPath(g.path, r.name)} title={r.name} detail={r.topic} />)}</div>
                 </div>)}
                 {s.id === 'local-cases' && <>
-                  <div className="region-photos">{cityCases.map(c => <RegionPhotoCard key={c.slug} path={c.href} title={c.title} detail={c.work} />)}</div>
+                  <div className="case-list-sm">{regionalCases.map(item => <CaseCardRow key={item.href} item={item} />)}</div>
                 </>}
                 {s.id === 'install' && installation && <>
                   <p className="b">{useDistrictChecklist ? installation.lead : installNote?.note ?? installation.lead}</p>

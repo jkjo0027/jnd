@@ -11,6 +11,7 @@ const receiptId = 'bing-direct-20261205';
 export function includePublishedPages(snapshot, entries) {
   const pages = { ...snapshot.pages };
   const affected = new Map();
+  const authoredCases = [];
   for (const page of Object.values(entries)) {
     if (!['published', 'publishing', 'error'].includes(page.status) ||
         !/^\/(?:cases|guides|services|areas)\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\/$/u.test(page.path)) continue;
@@ -21,6 +22,7 @@ export function includePublishedPages(snapshot, entries) {
     pages[url] = createHash('sha256').update(JSON.stringify({
       type, title, summary, body, seoTitle, seoDesc, hub, related, fields, photos, showMeta, publishedAt, caseArea, caseKind,
     })).digest('hex');
+    if (type === 'case') authoredCases.push({ url, at: page.createdAt || publishedAt || '' });
     const city = [caseArea, title, page.fields?.place].filter(Boolean).join(' ').match(/(?:^|[^가-힣])(평택|동탄|수원|용인)(?:특례시|시|구|자동문|[^가-힣]|$)/u)?.[1];
     const cityPath = city === '동탄' ? '/화성/동탄/' : city ? '/' + city + '/' : null;
     const relatedPaths = new Set([hub, caseArea, ...(type === 'case' ? ['/', '/cases/', cityPath] : [])]);
@@ -34,7 +36,11 @@ export function includePublishedPages(snapshot, entries) {
   for (const [url, fingerprints] of affected) {
     pages[url] = createHash('sha256').update(JSON.stringify([pages[url], fingerprints.sort()])).digest('hex');
   }
-  return { ...snapshot, pages };
+  const priority = snapshot.priority && [...new Set([
+    ...authoredCases.sort((a, b) => b.at.localeCompare(a.at) || b.url.localeCompare(a.url)).map(row => row.url),
+    ...snapshot.priority,
+  ])];
+  return { ...snapshot, pages, priority };
 }
 
 function validPages(pages) {
@@ -124,7 +130,9 @@ export async function syncIndexNow({ snapshot, store, key, publicKey, fetcher = 
   // Announce new and retired URLs before existing pages that only changed their images.
   const added = changed.filter(url => !Object.hasOwn(previous.pages, url));
   const updated = changed.filter(url => Object.hasOwn(previous.pages, url));
-  const pending = [...removed, ...added, ...updated];
+  const ranks = new Map((snapshot.priority ?? []).map((url, rank) => [url, rank]));
+  const comparePriority = (a, b) => (ranks.get(a) ?? ranks.size) - (ranks.get(b) ?? ranks.size);
+  const pending = [...removed, ...added, ...updated].sort(comparePriority);
   if (!pending.length) return { status: 'unchanged', submitted: 0 };
 
   const lock = await store.setJSON(checkpoint, { ...previous, lockUntil: now() + 120000 }, { onlyIfMatch: saved.etag });
@@ -139,7 +147,7 @@ export async function syncIndexNow({ snapshot, store, key, publicKey, fetcher = 
     const start = nextProbe?.deployId === snapshot.deployId ? Math.max(0, pending.indexOf(nextProbe.url)) : 0;
     const end = start + batchSize;
     const batch = pending.slice(start, end);
-    const urls = await liveCandidates(batch, snapshot.pages, request);
+    const urls = (await liveCandidates(batch, snapshot.pages, request)).sort(comparePriority);
     // If any live checks fail, give the following group a turn on the next run.
     nextProbe = urls.length < batch.length && end < pending.length
       ? { deployId: snapshot.deployId, url: pending[end] }

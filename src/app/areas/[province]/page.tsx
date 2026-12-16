@@ -11,6 +11,8 @@ import { pageMeta } from '@/lib/seo';
 import { isPublicPath, aliasesOf } from '@/lib/registry';
 import { regionPath } from '@/lib/links';
 import { SERVICES } from '@/content/services';
+import { CaseCardRow } from '@/components/CaseCards';
+import { caseDirectory } from '@/lib/server/case-directory';
 import AuthoredList from '@/components/AuthoredList';
 import { livePages } from '@/lib/server/content';
 import { publicCases } from '@/lib/gate';
@@ -52,6 +54,7 @@ export default async function ProvinceHub({ params }: {
         notFound();
     const regions = REGIONS.filter((r) => r.province === prov);
     const cases = publicCases().filter((c) => c.province === prov);
+    const regionalCases = (await caseDirectory()).filter(item => item.province === prov);
     const svcs = SERVICES.filter((s) => isPublicPath(s.path));
     const cityDirectories = prov === 'gyeonggi' ? regions.flatMap(region => {
         const cityPath = gyeonggiCityPath(region.rid);
@@ -124,15 +127,11 @@ export default async function ProvinceHub({ params }: {
               </article>);
         })}
         </div>
-        <AuthoredList pages={(await livePages()).filter((x) => (x.type === 'region' || x.type === 'case') && x.hub === p.path)} heading={`${p.name} 추가 안내`}/>
-        {cases.length > 0 && (<>
+        <AuthoredList pages={(await livePages()).filter((x) => x.type === 'region' && x.hub === p.path)} heading={`${p.name} 추가 안내`}/>
+        {regionalCases.length > 0 && (<>
             <h2 style={{ margin: '0 0 16px', fontSize: 'var(--fs-3)', fontWeight: 800 }}>{p.name} 시공사례</h2>
             <div className="case-list-sm" style={{ maxWidth: 760 }}>
-              {cases.map((c) => (<Link key={c.id} href={`/cases/${c.id}/`} className="case-sm">
-                  <span className="th"><img src={c.img} alt={`${c.place} ${c.title}`} loading="lazy" width={800} height={600} className="img-cover"/></span>
-                  <span className="tx"><span className="k" style={{ display: 'block' }}>{c.place} · {c.svcT}</span><span className="t" style={{ display: 'block' }}>{c.title}</span></span>
-                  <Icon name="chevron-right" className="ch"/>
-                </Link>))}
+              {regionalCases.map(item => <CaseCardRow key={item.href} item={item} />)}
             </div>
           </>)}
         <div className="cta-box" style={{ maxWidth: 760 }}>

@@ -27,6 +27,7 @@ import { documentedCaseLocations } from '@/content/regional-service-evidence';
 import { regionLink } from '@/lib/links';
 import AuthoredPageView from '@/components/AuthoredPage';
 import { liveByPath } from '@/lib/server/content';
+import { newestCaseFirst, registeredCase } from '@/lib/case-order';
 const caseNotes: Record<string, { description: string; guide: string }> = {
     c1: { description: '용인 양지읍 빌라에서 문이 간헐적으로 열리지 않았습니다. 구동장치를 점검한 뒤 무선터치 스위치만 교체하고 반복 작동을 확인했습니다.', guide: 'switch-replacement-record' },
     c2: { description: '서울 시흥동 빌라에서 닫히던 문이 반복해서 열렸습니다. 안전빔 계통을 점검하고 센서 렌즈를 교체해 문이 끝까지 닫히는지 확인했습니다.', guide: 'sensor-identification' },
@@ -90,7 +91,9 @@ export default async function CaseDetail({ params }: {
     const guide = caseNotes[id] && handbookArticle(caseNotes[id].guide);
     const svcCard = SVCS.find((v) => v.id === c.svc);
     const svcPage = SERVICES.find((s) => s.id === c.svc && isPublicPath(s.path));
-    const others = publicCases().filter((x) => x.id !== c.id && x.kind === c.kind).slice(0, 3);
+    const others = publicCases().filter(x => x.id !== c.id && x.kind === c.kind)
+        .sort((a, b) => newestCaseFirst(registeredCase(`/cases/${a.id}/`), registeredCase(`/cases/${b.id}/`)))
+        .slice(0, 3);
     const rl = regionLink(c.province, c.regionId);
     const neighborhoods = c.regionId ? caseNeighborhoods(c.regionId, rl.href, c.id) : [];
     const path = `/cases/${c.id}/`;

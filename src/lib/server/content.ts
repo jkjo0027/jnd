@@ -1,5 +1,6 @@
 import 'server-only';
-import { isPriorityRegionPath } from '@/lib/priority-regions';
+import { isCaseLocation } from '@/lib/case-regions';
+import { SITE_URL } from '@/lib/site';
 import { readJSON, updateJSON, StorageConflict } from './persistence';
 import crypto from 'node:crypto';
 import { cache } from 'react';
@@ -123,7 +124,7 @@ export async function savePage(id: string, by: string, patch: Record<string, unk
     else if (k === 'related') next.related = Array.isArray(v) ? v.map(String).filter((x) => /^\/[a-z0-9/-]*\/$/.test(x)).slice(0, 12) : next.related;
     else if (k === 'keyword') next.keyword = v && typeof v === 'object' ? { id: str((v as Record<string, unknown>).id, 10), keyword: str((v as Record<string, unknown>).keyword, 80), intent: str((v as Record<string, unknown>).intent, 80) } : null;
     else if (k === 'showMeta') next.showMeta = !!v;
-    else if (k === 'caseArea' && p.type === 'case') next.caseArea = typeof v === 'string' && isPriorityRegionPath(v) ? v : null;
+    else if (k === 'caseArea' && p.type === 'case') next.caseArea = typeof v === 'string' && isCaseLocation(v) ? v : null;
     else if (k === 'caseKind' && p.type === 'case') next.caseKind = v === 'install' || v === 'repair' ? v : null;
     else if (k === 'fields') { const f: Record<string, string> = {}; for (const d of FIELDS[p.type]) f[d.key] = str((v as Record<string, unknown>)?.[d.key], 4000); next.fields = f; }
     else if (k === 'photos') next.photos = Array.isArray(v) ? v.slice(0, 30).map((x) => { const o = x as Record<string, unknown>; return { id: str(o.id, 24), name: str(o.name, 255), alt: str(o.alt, 200).trim(), caption: str(o.caption, 300).trim(), w: Number(o.w) || 0, h: Number(o.h) || 0, sizes: Array.isArray(o.sizes) ? o.sizes.map(Number).filter(Boolean) : [], cover: !!o.cover }; }).filter((x) => /^[a-z0-9]{12}$/.test(x.id)) : next.photos;
@@ -239,7 +240,6 @@ export async function deleteDraft(id: string): Promise<{ ok: boolean; freedPhoto
 /* ── 공개 후 자가 검사(5분 수용 기준의 자동 판정) ── */
 export async function postPublishCheck(origin: string, p: AuthoredPage): Promise<{ ok: boolean; items: CheckItem[] }> {
   const items: CheckItem[] = [];
-  const publicOrigin = (process.env.NEXT_PUBLIC_SITE_URL || origin).replace(/\/$/, '');
   // 재검증 직후 첫 응답은 캐시의 이전 상태(stale)일 수 있어 조건을 만족할 때까지 짧게 재시도한다(최대 ~6초)
   const get1 = async (u: string) => { try { const r = await fetch(origin + u, { redirect: 'manual', cache: 'no-store', headers: { 'user-agent': 'jnd-publish-check/1' } }); return { status: r.status, body: r.status === 200 ? await r.text() : '' }; } catch (e) { return { status: 0, body: String(e) }; } };
   const get = async (u: string, want: (r: { status: number; body: string }) => boolean = (r) => r.status === 200) => { let r = await get1(u); for (let i = 0; i < 8 && !want(r); i++) { await new Promise((res) => setTimeout(res, 750)); r = await get1(u); } return r; };
@@ -247,23 +247,22 @@ export async function postPublishCheck(origin: string, p: AuthoredPage): Promise
   items.push({ k: '새 주소 200 응답', ok: page.status === 200, detail: `HTTP ${page.status}` });
   const title = (page.body.match(/<title[^>]*>([^<]*)<\/title>/i) || [])[1] || '';
   items.push({ k: '초기 HTML 제목', ok: !!title && title.includes((p.seoTitle || p.title).slice(0, 20)), detail: title.slice(0, 80) });
-  items.push({ k: 'self-canonical', ok: page.body.includes(`rel="canonical" href="${publicOrigin}${p.path}"`), detail: p.path });
+  items.push({ k: 'self-canonical', ok: page.body.includes(`rel="canonical" href="${SITE_URL}${p.path}"`), detail: p.path });
   const main = (page.body.match(/<main[\s\S]*?<\/main>/i) || [''])[0];
   items.push({ k: '초기 HTML 본문', ok: main.includes(p.title) && main.replace(/<[^>]+>/g, '').length > 300, detail: `${main.replace(/<[^>]+>/g, '').length}자` });
   for (const ph of p.photos.slice(0, 5)) { const w = ph.sizes[ph.sizes.length - 1]; const r = await get(`/uploads/${ph.id}-${w}.webp`); items.push({ k: `사진 공개 응답 (${ph.name})`, ok: r.status === 200, detail: `HTTP ${r.status}` }); }
   const hub = await get(p.hub, (r) => r.status === 200 && r.body.includes(`href="${p.path}"`));
   items.push({ k: '상위 허브 HTML 링크', ok: hub.status === 200 && hub.body.includes(`href="${p.path}"`), detail: p.hub });
-  const sm = await get('/sitemap.xml', (r) => r.status === 200 && r.body.includes(`<loc>${publicOrigin}${p.path}</loc>`));
-  items.push({ k: '사이트맵 포함', ok: sm.status === 200 && sm.body.includes(`<loc>${publicOrigin}${p.path}</loc>`), detail: '/sitemap.xml' });
+  const sm = await get('/sitemap.xml', (r) => r.status === 200 && r.body.includes(`<loc>${SITE_URL}${p.path}</loc>`));
+  items.push({ k: '사이트맵 포함', ok: sm.status === 200 && sm.body.includes(`<loc>${SITE_URL}${p.path}</loc>`), detail: '/sitemap.xml' });
   return { ok: items.every((i) => i.ok), items };
 }
 export async function postUnpublishCheck(origin: string, p: AuthoredPage): Promise<{ ok: boolean; items: CheckItem[] }> {
   const items: CheckItem[] = [];
-  const publicOrigin = (process.env.NEXT_PUBLIC_SITE_URL || origin).replace(/\/$/, '');
   const get1 = async (u: string) => { try { const r = await fetch(origin + u, { redirect: 'manual', cache: 'no-store' }); return { status: r.status, body: r.status === 200 ? await r.text() : '' }; } catch { return { status: 0, body: '' }; } };
   const get = async (u: string, want: (r: { status: number; body: string }) => boolean) => { let r = await get1(u); for (let i = 0; i < 8 && !want(r); i++) { await new Promise((res) => setTimeout(res, 750)); r = await get1(u); } return r; };
   const page = await get(p.path, (r) => r.status === 404); items.push({ k: '주소 404', ok: page.status === 404, detail: `HTTP ${page.status}` });
-  const sm = await get('/sitemap.xml', (r) => r.status === 200 && !r.body.includes(`<loc>${publicOrigin}${p.path}</loc>`)); items.push({ k: '사이트맵 제외', ok: !sm.body.includes(`<loc>${publicOrigin}${p.path}</loc>`), detail: '/sitemap.xml' });
+  const sm = await get('/sitemap.xml', (r) => r.status === 200 && !r.body.includes(`<loc>${SITE_URL}${p.path}</loc>`)); items.push({ k: '사이트맵 제외', ok: !sm.body.includes(`<loc>${SITE_URL}${p.path}</loc>`), detail: '/sitemap.xml' });
   const hub = await get(p.hub, (r) => r.status === 200 && !r.body.includes(`href="${p.path}"`)); items.push({ k: '허브 링크 제거', ok: !hub.body.includes(`href="${p.path}"`), detail: p.hub });
   return { ok: items.every((i) => i.ok), items };
 }
