@@ -3,24 +3,14 @@ import Link from 'next/link';
 import { useState } from 'react';
 import Icon from '@/components/Icon';
 
-export type CaseListEntry = {
-  href: string;
-  title: string;
-  summary: string;
-  result?: string;
-  kind: 'repair' | 'install';
-  topic?: string;
-  area: string;
-  areaHref?: string;
-  photo?: string;
-};
+import { CaseCardRow, RecentCaseCards } from './CaseCards';
+import type { CaseEntry } from '@/lib/server/case-directory';
 
-const workNames = { repair: '수리', install: '설치·교체' } as const;
 const priority = ['용인', '평택', '화성', '수원'];
 const areaAnchor = (area: string) => `case-area-${area.replaceAll(' ', '-')}`;
 
 /** All published records are in the first HTML response. Filters narrow the existing list. */
-export default function CaseList({ cases }: { cases: CaseListEntry[] }) {
+export default function CaseList({ cases }: { cases: CaseEntry[] }) {
   const [region, setRegion] = useState('');
   const [work, setWork] = useState('');
   const areas = [...new Set(cases.map(item => item.area))];
@@ -53,6 +43,7 @@ export default function CaseList({ cases }: { cases: CaseListEntry[] }) {
       {!region && !work && list.length > 0 && <nav className="related" aria-label="지역별 시공사례 바로가기">
         {orderedAreas.map(area => <a key={area} href={`#${areaAnchor(area)}`}>{area}</a>)}
       </nav>}
+      <RecentCaseCards cases={list.slice(0, 3)} />
       {orderedAreas.map(area => {
         const local = list.filter(item => item.area === area);
         if (!local.length) return null;
@@ -61,16 +52,7 @@ export default function CaseList({ cases }: { cases: CaseListEntry[] }) {
           <h2 id={`${id}-heading`}>{area} 자동문 시공사례</h2>
           {local[0].areaHref && <p><Link href={local[0].areaHref}>{area} 자동문 수리·설치 출장 안내</Link></p>}
           <div className="case-list-sm">
-            {local.map(item => <Link key={item.href} href={item.href} className="case-sm">
-              {item.photo && <span className="th"><img src={item.photo} alt={item.title} loading="lazy" width={800} height={600} className="img-cover" /></span>}
-              <span className="tx">
-                <span className="k" style={{ display: 'block' }}>{workNames[item.kind]}</span>
-                <strong className="t">{item.title}</strong>
-                <span style={{ display: 'block', marginTop: 4 }}>{item.summary}</span>
-                {item.result && <span style={{ display: 'block', marginTop: 4 }}>결과 · {item.result}</span>}
-              </span>
-              <Icon name="chevron-right" className="ch" />
-            </Link>)}
+            {local.map(item => <CaseCardRow key={item.href} item={item} />)}
           </div>
         </section>;
       })}

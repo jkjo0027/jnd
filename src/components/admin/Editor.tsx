@@ -5,9 +5,9 @@ import { FIELDS, TYPE_LABEL, WRITING_GUIDE, bodyText } from '@/lib/content-body'
 import type { AuthoredPage, Validation, Photo, Status } from '@/lib/server/content';
 
 type Snap = { version: number; at: string; by: string; action: string; title: string };
-import type { priorityLocationOptions } from '@/lib/priority-regions';
+import type { caseLocationOptions } from '@/lib/case-regions';
 
-type Opts = { hubs: { path: string; label: string }[]; regions: { rid: string; province: 'seoul' | 'gyeonggi'; label: string }[]; services: { id: string; label: string }[]; caseLocations: ReturnType<typeof priorityLocationOptions>; upload: { maxMb: number; allowed: string } };
+type Opts = { hubs: { path: string; label: string }[]; regions: { rid: string; province: 'seoul' | 'gyeonggi'; label: string }[]; services: { id: string; label: string }[]; caseLocations: ReturnType<typeof caseLocationOptions>; upload: { maxMb: number; allowed: string } };
 const STATUS_LABEL: Record<Status, string> = { draft: '초안', review: '검수 요청', publishing: '발행 중', published: '공개 및 검색 발견 준비', error: '공개 오류', unpublished: '비공개' };
 type UpItem = { key: string; name: string; state: 'uploading' | 'done' | 'error'; error?: string; file?: File };
 
@@ -173,7 +173,7 @@ export default function Editor({ initial, validation: v0, snapshots: s0, canEdit
                 <option value="repair">자동문 수리</option>
               </select>
             </label>}
-            {p.type === 'case' && <label>시공 지역 <small>경기 남부 지역과 세부 동을 지정할 수 있어요.</small>
+            {p.type === 'case' && <label>시공 지역 <small>시·군과 상세 지역을 지정하면 해당 시공사례 목록에 표시돼요.</small>
               <select value={p.caseArea || ''} disabled={locked} onChange={(e) => set('caseArea', e.target.value || null)}>
                 <option value="">제목과 현장 정보에서 자동 판단</option>
                 {options.caseLocations.map(({ name, hub, places }) => <optgroup key={hub} label={name}>

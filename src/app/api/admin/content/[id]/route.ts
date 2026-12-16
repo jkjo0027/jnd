@@ -1,8 +1,9 @@
 import { NextResponse, type NextRequest, after } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { currentUser, can } from '@/lib/server/auth';
+import { authoredCaseLocation } from '@/lib/case-regions';
 import { audit } from '@/lib/server/store';
-import { getPage, liveByPath, savePage, validatePage, setStatus, postPublishCheck, postUnpublishCheck, listSnapshots, restoreSnapshot, deleteDraft, findSimilar, snapshot } from '@/lib/server/content';
+import { getPage, liveByPath, savePage, validatePage, setStatus, postPublishCheck, postUnpublishCheck, listSnapshots, restoreSnapshot, deleteDraft, findSimilar, snapshot, type AuthoredPage } from '@/lib/server/content';
 import { StorageConflict } from '@/lib/server/persistence';
 import { removeUploads } from '@/lib/server/uploads';
 export const runtime = 'nodejs';
@@ -14,6 +15,20 @@ const revalidateFor = (paths: string[]) => { for (const p of new Set(paths)) {
     }
     catch { }
 } };
+function invalidatePublication(page: AuthoredPage, previous?: AuthoredPage | null) {
+    const paths = [page.path, page.hub, '/sitemap.xml', '/rss.xml', '/cases/', '/guides/', '/services/', '/areas/seoul/', '/areas/gyeonggi/'];
+    if (page.type === 'case') {
+        paths.push('/', '/cases/', '/sitemap-cases.xml', '/sitemap-priority-regions.xml');
+        for (const entry of [page, previous]) {
+            if (!entry) continue;
+            const { areaHref, placePath, parentPaths } = authoredCaseLocation(entry);
+            for (const path of [entry.hub, areaHref, placePath, ...(parentPaths ?? [])]) {
+                if (path) paths.push(path.split('#')[0]);
+            }
+        }
+    }
+    revalidateFor(paths.filter(Boolean));
+}
 async function GETImpl(_req: NextRequest, ctx: {
     params: Promise<{
         id: string;
@@ -83,9 +98,10 @@ async function POSTImpl(req: NextRequest, ctx: {
             return NextResponse.json({ error: '이미 발행 중이에요.' }, { status: 409 });
         inflight.add(id);
         try {
+            const previous = p.type === 'case' && p.lastPublishedVersion !== null ? await liveByPath(p.path) : null;
             const now = new Date().toISOString();
             const pub = (await setStatus(id, u!.id, 'publishing', { publishedAt: p.publishedAt || now, reviewedBy: u!.id, reviewedAt: now, lastPublishedVersion: p.version + 1, check: null }, 'publish', p.version))!;
-            revalidateFor([...(pub.type === 'case' ? ['/'] : []), pub.path, pub.hub, '/sitemap.xml', '/cases/', '/guides/', '/services/', '/areas/seoul/', '/areas/gyeonggi/']);
+            invalidatePublication(pub, previous);
             (await audit({ who: u!.id, action: 'content.publish', target: id, detail: pub.path }));
             // 캐시 재검증은 이 응답이 끝난 뒤 반영된다 → 검색 발견 준비 검사는 응답 후 실행하고 결과를 저장(화면은 상태를 폴링)
             after(async () => {
@@ -120,8 +136,9 @@ async function POSTImpl(req: NextRequest, ctx: {
     if (action === 'unpublish') {
         if (!can(u, 'manage'))
             return NextResponse.json({ error: '비공개 전환은 승인 권한이 필요해요.' }, { status: 403 });
+        const previous = p.type === 'case' ? await liveByPath(p.path) : null;
         const n = (await setStatus(id, u!.id, 'unpublished', {}, 'unpublish', p.version))!;
-        revalidateFor([...(n.type === 'case' ? ['/'] : []), n.path, n.hub, '/sitemap.xml', '/cases/', '/guides/', '/services/', '/areas/seoul/', '/areas/gyeonggi/']);
+        invalidatePublication(n, previous);
         (await audit({ who: u!.id, action: 'content.unpublish', target: id, detail: n.path }));
         after(async () => { const check = await postUnpublishCheck(origin, n); (await setStatus(id, u!.id, 'unpublished', { check: { at: new Date().toISOString(), ...check } }, 'unpublish-check', n.version).catch((e) => { if (!(e instanceof StorageConflict)) throw e; })); });
         return NextResponse.json({ page: n, pending: true });

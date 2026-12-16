@@ -3,7 +3,8 @@ import LocalQuestions, { localFaqEntity } from './LocalQuestions';
 import PublicShell from './PublicShell';
 import Breadcrumb from './Breadcrumb';
 import { type LegalPlace, legalFacilityNotes, legalLead, legalPlaces, legalPlacesInDistrict } from '@/content/legal-places';
-import cases from '@/content/branch-cases.json';
+import { CaseCardRow } from './CaseCards';
+import { caseDirectory, selectRegionalCases } from '@/lib/server/case-directory';
 import { isPublicPath } from '@/lib/registry';
 import { abs } from '@/lib/site';
 import { ORGANIZATION_ID } from '@/seo/entity-jsonld';
@@ -33,7 +34,7 @@ export function LegalDistrictLinks({ base, district }: { base: string; district:
 
 const count = (n: number) => n.toLocaleString('ko-KR');
 
-export default function LegalPlaceService({ city, base, place, phone, recent }: { city: string; base: string; place: LegalPlace; phone: string; recent?: React.ReactNode }) {
+export default async function LegalPlaceService({ city, base, place, phone }: { city: string; base: string; place: LegalPlace; phone: string }) {
   const cityLabel = base.split('/')[1];
   const title = [city, place.gu, place.name, '자동문 수리·설치'].filter(Boolean).join(' ');
   const path = base + place.slug + '/';
@@ -43,10 +44,7 @@ export default function LegalPlaceService({ city, base, place, phone, recent }: 
   const addressChecks = intake || place.admins.length > 1 ? legalAddressChecks(place) : [];
   const sharedRoad = !addressChecks.length && place.roads.find(road => road.shared);
   const shared = sharedRoad ? sharedRoad.shared : undefined;
-  const localCases = cases.filter(c => {
-    const words = c.title.split(/\s+/);
-    return (words.includes(cityLabel) || words.includes(city)) && words.includes(place.name) && isPublicPath('/cases/' + c.slug + '/');
-  });
+  const localCases = selectRegionalCases(await caseDirectory(), { path });
   const adjacent = priorityRegionName(path) ? legalPlaces(cityLabel)
     .filter(other => other.slug !== place.slug && other.admins.some(admin => place.admins.includes(admin))
       && isPublicPath(base + other.slug + '/')).slice(0, 5) : [];
@@ -69,9 +67,8 @@ export default function LegalPlaceService({ city, base, place, phone, recent }: 
       schema={{name:title,description:lead,entities:[{'@type':'Service','@id':abs(path)+'#service',url:abs(path),name:title,provider:{'@id':ORGANIZATION_ID},areaServed:{'@type':'AdministrativeArea',name:[city,place.gu,place.name].filter(Boolean).join(' ')}}, ...localFaqEntity(questions)]}} />
     <h1>{title}</h1><p className="lede">{lead}</p>
     {place.name === '여울동' && cityLabel === '화성' && <p>화성 동탄구의 옛 오산동 주소는 2026년 명칭 변경 이후 여울동으로 표기됩니다.</p>}
-    {recent}
     <LocalQuestions questions={questions} />
-    <RegionalServiceEvidence path={path} existingCases={localCases.map(record => record.slug)} />
+    <RegionalServiceEvidence path={path} existingCases={localCases.map(record => record.id)} />
     {adjacent.length > 0 && <nav aria-label="같은 행정동의 인근 지역" className="related">
       {adjacent.map(other => <Link key={other.slug} href={base + other.slug + '/'}>{other.name} 자동문 수리</Link>)}
     </nav>}
@@ -89,7 +86,9 @@ export default function LegalPlaceService({ city, base, place, phone, recent }: 
     {intake && <section><h2>{place.name} 주소에서 출장·설치를 문의하려면 무엇을 준비하나요?</h2>
       <dl>{intake.rows.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
     </section>}
-    {localCases.length > 0 && <section><h2>{place.name}에서 실제로 어떤 수리를 했나요?</h2>{localCases.map(c => <p key={c.slug}><Link href={'/cases/'+c.slug+'/'}>{c.title}</Link> · {c.result}</p>)}</section>}
+    {localCases.length > 0 && <section><h2>{place.name}에서 진행한 작업</h2>
+      <div className="case-list-sm">{localCases.map(item => <CaseCardRow key={item.href} item={item} />)}</div>
+    </section>}
     <section><h2>{place.name} 출입구 상담에서는 무엇을 확인하나요?</h2>
       {facilityNotes.slice(0, addressChecks.length ? 1 : 2).map(({ kind, note }) => {
         const road = place.roads.find(item => item.kind.includes(kind));

@@ -10,6 +10,7 @@ const markerFile = 'public/jnd-indexnow-deploy.txt';
 const reportFile = 'var/indexnow-build-audit.json';
 const deployId = process.env.DEPLOY_ID ?? '';
 let pages = null;
+let priority = [];
 
 function launch(args) {
   const child = spawn(process.execPath, args, {
@@ -54,7 +55,14 @@ if (process.env.CONTEXT === 'production' && /^[a-f\d]{24}$/u.test(deployId)) {
       if (report.summary.errors !== 0 || report.fingerprintVersion !== FINGERPRINT_VERSION || !report.pages.length) {
         throw new Error('The compiled site audit is incomplete.');
       }
-      pages = Object.fromEntries(report.pages.map(page => [page.canonical, page.hash]));
+      const checked = Object.fromEntries(report.pages.map(page => [page.canonical, page.hash]));
+      const prioritySitemap = await fetch(base + '/sitemap-priority-regions.xml', { signal: AbortSignal.timeout(5000) });
+      if (!prioritySitemap.ok) throw new Error('Could not read the priority region sitemap.');
+      const xml = await prioritySitemap.text();
+      priority = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(match => match[1])
+        .filter(url => Object.hasOwn(checked, url));
+      if (!priority.length) throw new Error('No audited priority URLs were found.');
+      pages = checked;
     } finally {
       server.child.kill();
       await server.done;
@@ -64,6 +72,6 @@ if (process.env.CONTEXT === 'production' && /^[a-f\d]{24}$/u.test(deployId)) {
   }
 }
 
-await writeFile(snapshotFile, JSON.stringify({ deployId, fingerprintVersion: FINGERPRINT_VERSION, pages }) + '\n');
+await writeFile(snapshotFile, JSON.stringify({ deployId, fingerprintVersion: FINGERPRINT_VERSION, pages, priority }) + '\n');
 await writeFile(markerFile, (pages ? deployId : 'inactive') + '\n');
 console.log('[indexnow] Compiled canonical URL snapshot:', pages ? Object.keys(pages).length : 'inactive');

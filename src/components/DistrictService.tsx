@@ -4,8 +4,8 @@ import Breadcrumb from './Breadcrumb';
 import { LegalDistrictLinks } from './LegalPlaceService';
 import PublicShell from './PublicShell';
 import { gyeonggiCityPath } from '@/content/gyeonggi-paths';
-import fieldCases from '@/content/branch-cases.json';
-import { isPublicPath } from '@/lib/registry';
+import { CaseCardRow } from './CaseCards';
+import { caseDirectory, selectRegionalCases } from '@/lib/server/case-directory';
 import { districtCity, districtLead, districtsFor, facilityNotes, type District } from '@/content/district-service';
 import { abs, INFO } from '@/lib/site';
 import { ORGANIZATION_ID } from '@/seo/entity-jsonld';
@@ -55,23 +55,23 @@ export function DistrictFacts({ rid, d }: { rid: string; d: District }) {
     </section>
   </>;
 }
-export default function DistrictService({ rid, d, cityPath, phone, recent }: { rid: string; d: District; cityPath: string; phone: string; recent?: React.ReactNode }) {
+export default async function DistrictService({ rid, d, cityPath, phone }: { rid: string; d: District; cityPath: string; phone: string }) {
   const city = districtCity(rid).city;
   const path = cityPath + d.name + '/';
   const title = city + ' ' + d.name + ' 자동문 수리·설치';
   const lead = districtLead(d, city);
-  const cityLabel = cityPath.split('/')[1];
-  const cases = fieldCases.filter(c => c.title.split(' ').includes(cityLabel) && c.title.split(' ').includes(d.name) && isPublicPath('/cases/' + c.slug + '/'));
+  const cases = selectRegionalCases(await caseDirectory(), { path });
   return <PublicShell pinned={phone}><main className="page-narrow svcd">
     <Breadcrumb items={[{name:'홈',path:'/'},{name:'경기도 출장 지역',path:'/areas/gyeonggi/'},{name:city,path:cityPath},{name:d.name,path}]} schema={{name:title, description:lead, entities:[{
       '@type':'Service','@id':abs(path)+'#service',name:title,url:abs(path),description:lead,provider:{'@id':ORGANIZATION_ID},areaServed:{'@type':'AdministrativeArea',name:['경기도',city,d.gu,d.name].filter(Boolean).join(' ')},
     }]}} />
     <h1>{title}</h1><p className="lede">{lead}</p>
-    {recent}
-    <RegionalServiceEvidence path={path} existingCases={cases.map(record => record.slug)} />
+    <RegionalServiceEvidence path={path} existingCases={cases.map(record => record.id)} />
     <DistrictFacts rid={rid} d={d} />
     <LegalDistrictLinks base={cityPath} district={d.name} />
-    {cases.length > 0 && <section><h2>{d.name}에서 진행한 작업</h2>{cases.map(c => <article key={c.slug}><h3><Link href={'/cases/' + c.slug + '/'}>{c.title}</Link></h3><p>{c.work}</p><p>{c.result}</p></article>)}</section>}
+    {cases.length > 0 && <section><h2>{d.name}에서 진행한 작업</h2>
+      <div className="case-list-sm">{cases.map(item => <CaseCardRow key={item.href} item={item} />)}</div>
+    </section>}
     <h2>{d.name} 현장 상담은 어떻게 신청하나요?</h2>
     <p>수리 문의에는 문 전체 사진과 멈추는 위치를, 신규 설치 문의에는 문이 열려 들어갈 벽면과 바닥 단차가 보이는 사진을 함께 보내 주세요. 상담 시간은 {INFO.hours}입니다.</p>
     <div className="cta-box"><a className="btn btn-primary" href={'tel:'+phone}>전화 상담 {phone}</a><Link className="btn btn-g100" href="/contact/#photo">사진으로 상담</Link></div>

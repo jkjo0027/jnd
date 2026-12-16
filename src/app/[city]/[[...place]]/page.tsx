@@ -11,7 +11,7 @@ import { composeRegionPage } from '@/content/gen/compose';
 import { gyeonggiFieldwork, gyeonggiSearchTopic } from '@/content/gyeonggi-fieldwork';
 import { gyeonggiCityBySlug, gyeonggiCityPath } from '@/content/gyeonggi-paths';
 import { handbookArticle, handbookPath } from '@/content/handbook';
-import { neighborhoodCases, neighborhoodConsultation, neighborhoodPath, neighborhoodsFor, sameGroupNeighborhoods } from '@/content/local-neighborhoods';
+import { neighborhoodConsultation, neighborhoodPath, neighborhoodsFor, sameGroupNeighborhoods } from '@/content/local-neighborhoods';
 import { publicCases } from '@/lib/gate';
 import { isPublicPath } from '@/lib/registry';
 import { pageMeta } from '@/lib/seo';
@@ -25,7 +25,8 @@ import LegalPlaceService, { LegalDistrictLinks } from '@/components/LegalPlaceSe
 import { legalLead, legalPlaces } from '@/content/legal-places';
 import { legalIntake } from '@/content/legal-intake';
 import PriorityAreas from '@/components/PriorityAreas';
-import PriorityRegionalCases from '@/components/PriorityRegionalCases';
+import { CaseCardRow } from '@/components/CaseCards';
+import { caseDirectory, selectRegionalCases } from '@/lib/server/case-directory';
 import { isPriorityRegionPath, priorityRelatedPlaces } from '@/lib/priority-regions';
 import RegionalServiceEvidence from '@/components/RegionalServiceEvidence';
 
@@ -102,19 +103,20 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
   const result = resolveRoute(await params);
   if (!result) notFound();
   const { region, cityPath, local, district, legal, path } = result;
-  if (isPriorityRegionPath(path)) await connection();
-  const recent = isPriorityRegionPath(path) ? <PriorityRegionalCases path={path} /> : null;
-  if (legal) return <LegalPlaceService recent={recent} city={region.name} base={cityPath} place={legal} phone={pinnedPhone(region.regionId)} />;
-  if (district && !local) return <DistrictService recent={recent} rid={region.regionId} d={district} cityPath={cityPath} phone={pinnedPhone(region.regionId)} />;
+  await connection();
+  if (legal) return <LegalPlaceService city={region.name} base={cityPath} place={legal} phone={pinnedPhone(region.regionId)} />;
+  if (district && !local) return <DistrictService rid={region.regionId} d={district} cityPath={cityPath} phone={pinnedPhone(region.regionId)} />;
   if (!local) {
     const page = composeRegionPage(region.regionId, 'repair');
     if (!page) notFound();
-    return <RegionPageView g={page} recent={recent} priority={<PriorityAreas hub={path} />} />;
+    return <RegionPageView g={page} priority={<PriorityAreas hub={path} />} />;
   }
   const pinned = pinnedPhone(region.regionId);
   const guides = local.guides.map(handbookArticle).filter(article => article && isPublicPath(handbookPath(article.slug).split('#')[0]));
-  const cases = [...neighborhoodCases(local.cases), ...publicCases().filter(c => local.cases.includes(c.id))
-    .map(c => ({ href: `/cases/${c.id}/`, title: `${c.place} ${c.title}`, work: c.act, result: c.res }))];
+  const directory = await caseDirectory();
+  const cases = selectRegionalCases(directory, { path, ids: local.cases });
+  const nearbyCases = !cases.length && isPriorityRegionPath(path)
+    ? selectRegionalCases(directory, { rid: region.regionId }).slice(0, 3) : [];
   const cityName = region.label;
   const serviceArea = ['경기도', region.name, ...(region.regionId === 'r48' ? [local.group] : []), local.name].join(' ');
   const title = `${cityName} ${local.name} 자동문 수리·설치`;
@@ -142,7 +144,6 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
       <h1>{title}</h1>
       <p id="repair" className="lede">{lead}</p>
       <PriorityAreas hub={path} />
-      {recent}
       <LocalQuestions questions={questions} />
       <RegionalServiceEvidence path={path} existingCases={local.cases} />
       <dl className="meta"><dt>출장 지역</dt><dd>{serviceArea}</dd>
@@ -152,13 +153,11 @@ export default async function KoreanRegionRoute({ params }: { params: Promise<Ro
         {cases.length > 0 && <a href="#local-cases">공개 작업 사례</a>}
       </nav>
       {cases.length > 0 && <section id="local-cases"><h2>{local.name} 공개 작업 사례</h2>
-        <div className="case-list-sm">{cases.map(c => <Link key={c.href} className="case-sm" href={c.href}>
-          <span className="tx">
-            <strong>{c.title}</strong>
-            <span style={{ display: 'block', marginTop: 6 }}>{c.work}</span>
-            <span style={{ display: 'block', marginTop: 6 }}><strong>작업 뒤 확인</strong> · {c.result}</span>
-          </span>
-        </Link>)}</div>
+        <div className="case-list-sm">{cases.map(item => <CaseCardRow key={item.href} item={item} />)}</div>
+      </section>}
+      {nearbyCases.length > 0 && <section aria-label={`${cityName} 권역의 참고 사례`}>
+        <h2>{cityName} 권역의 참고 사례</h2>
+        <div className="case-list-sm">{nearbyCases.map(item => <CaseCardRow key={item.href} item={item} />)}</div>
       </section>}
       {serviceDecision && <section id="repair-scope">
         <h2>{serviceDecision.question}</h2>
