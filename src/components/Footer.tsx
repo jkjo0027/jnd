@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import PriorityAreas from './PriorityAreas';
 import LogoMark from './Logo';
 import TelLink from './TelLink';
 import { BRAND, BRAND_EN, INFO, MAIN_PHONE } from '@/lib/site';
@@ -25,6 +24,7 @@ export default function Footer() {
         <div>
           <p className="footer-h">안내</p>
           <Link href="/about/" className="footer-link">업체 소개</Link>
+          <Link href="/areas/" className="footer-link">출장 지역</Link>
           <Link href="/cases/" className="footer-link">시공사례</Link>
           <Link href="/guides/" className="footer-link">증상 가이드</Link>
           <Link href="/handbook/" className="footer-link">설치·관리 실무 안내</Link>
@@ -39,7 +39,6 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <PriorityAreas compact />
       <section className="footer-channels" aria-label="관련 채널">
         <h2>관련 채널</h2>
         <div className="channel-groups">{(['naver_place', 'naver_blog', 'daangn'] as const).map(channel => {

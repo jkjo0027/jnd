@@ -22,7 +22,7 @@ export default async function Services() {
         <p><Link href="/services/b2b/">인테리어·시설관리·프랜차이즈 B2B 협업 규격서</Link></p>
         <div className="svc-list">
           {SVCS.map((v) => {
-            const detail = v.route.startsWith('/services/') && !v.route.includes('#') && isPublicPath(v.route) ? v.route : null;
+            const detail = v.route.startsWith('/services/') && isPublicPath(v.route.split('#')[0]) ? v.route : null;
             const body = (<>
                 <span className="ic"><Icon name={v.icon}/></span>
                 <span className="tx">
