@@ -5,7 +5,7 @@ import RegionPhotoCard from './RegionPhotoCard';
 export default function PriorityAreas({ compact = false, hub }: { compact?: boolean; hub?: string }) {
   const regions = hub ? priorityRegions.filter(region => region.hub === hub) : priorityRegions;
   if (!regions.length) return null;
-  return <section className="priority-areas" aria-label="경기 남부 주요 출장 지역">
+  return <section className={compact ? "priority-areas priority-areas--compact" : "priority-areas"} aria-label="경기 남부 주요 출장 지역">
     {!hub && <h2>평택·동탄·수원·용인 자동문 출장</h2>}
     {regions.map(region => <div key={region.name}>
       {hub

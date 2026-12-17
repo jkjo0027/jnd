@@ -14,6 +14,7 @@ const lm = fs.existsSync(LM) ? JSON.parse(fs.readFileSync(LM, 'utf8')) : {};
 const changedAt = new Date().toISOString();
 const args = process.argv.slice(2); const opt = {}; for (let i = 0; i < args.length; i++) if (args[i].startsWith('--')) opt[args[i].slice(2)] = args[++i];
 const BASE = opt.base ? opt.base.replace(/\/$/, '') : null;
+const paths = opt.paths ? new Set(opt.paths.split(',')) : null;
 const src = { services: R('src/content/services.ts'), regions: R('src/content/regions.ts'), guides: R('src/content/guides.ts') + R('src/content/guides-more.ts') + R('src/content/guide-details-a.ts') + R('src/content/guide-details-b.ts') + R('src/content/guide-extra.ts'), data: R('src/content/site-data.ts') };
 const GEN = ['compose.ts', 'blocks-common.ts', 'blocks-repair.ts', 'blocks-install.ts', 'blocks-sensor.ts', 'blocks-motor.ts', 'blocks-glass.ts', 'regions-seoul.ts', 'regions-gyeonggi.ts'].map((f) => R('src/content/gen/' + f)).join('');
 const regionalNotes = R('src/content/gen/visit-notes.ts') + R('src/content/region-consultation.json');
@@ -69,7 +70,7 @@ const sourceFor = (r) => {
   if (r.type === 'region-service') return block(src.regions, 'pageId', r.pageId) + GEN + regionalNotes + r.pageId + tpl('src/components/RegionPage.tsx');
   if (r.type === 'guide') return block(src.guides, 'id', r.pageId.toLowerCase()) + GEN + tpl('src/components/GuidePage.tsx');
   if (r.type === 'case') return block(src.data, 'id', r.pageId.replace('CASE-', '')) + tpl('src/app/cases/[id]/page.tsx');
-  if (r.type === 'hub') return tpl(`src/app${r.path}page.tsx`) + (r.path === '/areas/' ? src.data : '');
+  if (r.type === 'hub') return tpl(`src/app${r.path}page.tsx`) + (r.path === '/areas/' ? src.data + tpl('src/components/AreaBrowser.tsx') + tpl('src/components/PriorityAreas.tsx') : r.path === '/services/' ? src.data : '');
   return tpl(`src/app${r.path}page.tsx`) + src.data;
 };
 let changed = 0;
@@ -77,6 +78,7 @@ const hashes = { ...prev };
 // --base 사용 시 실제 본문과 제목·설명·대표 URL을 함께 해시한다. 검색 메타만 변경돼도 재알림할 수 있다.
 for (const r of ledger) {
   if (opt['only-type'] && r.type !== opt['only-type']) continue;
+  if (paths && !paths.has(r.path)) continue;
   // A rendered audit cannot establish a modification date for an unpublished page.
   if (BASE && (r.contentStatus !== 'PUBLISHED' || !r.indexEligibility)) continue;
   let material = sourceFor(r);

@@ -88,7 +88,21 @@ export default async function ServiceDetail({ params }: {
         <h1>{s.h1}</h1>
         <section aria-label="핵심 요약"><p className="lede">{s.lead}</p></section>
         <PublicationLine {...publicationDates(recordByPath(s.path))} />
-        {s.id === 'install' && <p id="machine" className="sr-only">자동문 기계(오퍼레이터·레일·행거) 설치·교체</p>}
+        {s.id === 'install' && <section id="machine" className="service-specialty">
+          <h2>자동문 기계 설치·교체</h2>
+          <p>오퍼레이터와 레일·행거롤러, 벨트·풀리의 상태를 점검해 교체 범위를 안내합니다. 기존 문짝과 문틀을 유지할 수 있는지, 전원과 컨트롤러의 호환 여부를 확인한 뒤 견적을 안내해 드려요.</p>
+          <div className="related"><Link href="/cases/ansan-apartment-taeyang-operator/">구동기 교체 사례</Link><Link href="/handbook/motor-quote/">구동부 견적 안내</Link><Link href="/contact/#inquiry">설치·교체 상담</Link></div>
+        </section>}
+        {s.id === 'repair' && <section id="battery" className="service-specialty">
+          <h2>비상배터리 설치·소방 설비 연동</h2>
+          <p>정전 시 필요한 개방 방식과 기존 자동문의 전원·제어 장치, 소방 설비와의 연동 조건을 현장에서 확인합니다. 비상배터리 설치 또는 노후 배터리 교체가 필요한지 확인하고, 작업 범위와 시험 방법을 안내해 드려요.</p>
+          <div className="related"><Link href="/cases/ansan-hanjin-backup-addition/">소방배터리 추가 설치 사례</Link><Link href="/handbook/backup-power/">비상전원 상담 준비</Link><Link href="/contact/#inquiry">비상배터리 상담</Link></div>
+        </section>}
+        {s.id === 'switch' && <section id="accessible" className="service-specialty">
+          <h2>장애인 스위치 설치·교체</h2>
+          <p>휠체어와 보행보조기 이용자가 쉽게 접근할 수 있는 위치, 버튼의 방식과 기존 자동문 제어 장치의 호환 여부를 확인합니다. 설치 위치와 배선 범위, 기존 스위치 교체 여부를 안내해 드려요.</p>
+          <div className="related"><Link href="/cases/yongin-accessible-entrance-switch/">장애인 출입 버튼 교체 사례</Link><Link href="/handbook/accessible-button-request/">스위치 설치 상담 준비</Link><Link href="/contact/#inquiry">스위치 설치 상담</Link></div>
+        </section>}
         {s.extra && s.extra.map((t, i) => <p key={i} className="lede" style={{ fontSize: 'var(--fs-b)', color: 'var(--g700)', marginBottom: 16 }}>{t}</p>)}
         <h2>작업 범위</h2>
         <ul className="checks">{s.scope.map((it) => <li key={it}><Icon name="check"/>{it}</li>)}</ul>

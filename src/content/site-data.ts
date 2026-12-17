@@ -71,9 +71,9 @@ export const SVCS: Svc[] = [
   { id: 'motor', img: '/photos/photo-13.jpg', t: '컨트롤러, 모터', f: '컨트롤러, 모터 수리', icon: 'cpu', d: '문 전체를 제어하는 컨트롤러와 구동 모터의 이상을 진단하고 교체해요.', items: ['오작동 진단', '설정 초기화', '컨트롤러·모터 교체'], route: '/services/motor/' },
   { id: 'keypad', img: '/photos/photo-14.jpg', t: '번호키·출입통제', icon: 'keyboard', d: '번호키 입력 불량, 출입통제 장치 연동 문제를 해결해요.', items: ['번호키 교체', '비밀번호 재설정', '출입통제 연동'], route: '/services/keypad/' },
   { id: 'install', img: '/photos/photo-15.jpg', t: '설치·교체', icon: 'wrench', d: '노후 자동문 교체와 신규 설치, 롤러·벨트 등 구동부 정비까지.', items: ['자동문 신규 설치', '노후 장비 교체', '롤러·벨트 정비'], route: '/services/install/' },
-  { id: 'battery', img: null, t: '비상배터리 설치\n소방배터리 연동', f: '비상배터리·소방 연동', icon: 'battery-charging', d: '정전 때도 문이 열리도록 비상배터리를 설치하고 소방 설비와 연동해요.', items: ['비상배터리 설치', '소방배터리 연동', '정전 시 자동 개방 설정'], route: '/services/#battery' },
+  { id: 'battery', img: null, t: '비상배터리 설치\n소방배터리 연동', f: '비상배터리·소방 연동', icon: 'battery-charging', d: '정전 때도 문이 열리도록 비상배터리를 설치하고 소방 설비와 연동해요.', items: ['비상배터리 설치', '소방배터리 연동', '정전 시 자동 개방 설정'], route: '/services/repair/#battery' },
   { id: 'machine', img: null, t: '자동문 기계 설치·교체', f: '자동문 기계 설치·교체', icon: 'settings', d: '오퍼레이터·레일·행거 등 자동문 구동 기계를 새로 설치하거나 교체해요.', items: ['오퍼레이터 설치·교체', '레일·행거롤러 교체', '벨트·풀리 교체'], route: '/services/install/#machine' },
-  { id: 'accessible', img: null, t: '장애인 스위치 설치·교체', f: '장애인 스위치 설치·교체', icon: 'accessibility', d: '누르기 쉬운 대형 장애인 스위치를 설치하고 기존 자동문과 연동해요.', items: ['장애인 스위치 설치', '노후 스위치 교체', '자동문 연동 설정'], route: '/services/#accessible' },
+  { id: 'accessible', img: null, t: '장애인 스위치 설치·교체', f: '장애인 스위치 설치·교체', icon: 'accessibility', d: '누르기 쉬운 대형 장애인 스위치를 설치하고 기존 자동문과 연동해요.', items: ['장애인 스위치 설치', '노후 스위치 교체', '자동문 연동 설정'], route: '/services/switch/#accessible' },
 ];
 
 export type Case = {

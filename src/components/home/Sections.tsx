@@ -72,7 +72,7 @@ export function Steps() {
 export function CasesSection({ cases }: { cases: HomeCase[] }) {
   const cols = [
     { t: '자동문 설치', icon: 'square-plus', items: cases.filter((c) => c.kind === 'install').slice(0, 5) },
-    { t: '자동문 수리', icon: 'wrench', items: cases.filter((c) => c.kind === 'repair').slice(0, 3) },
+    { t: '자동문 수리', icon: 'wrench', items: cases.filter((c) => c.kind === 'repair').slice(0, 4) },
   ].filter((c) => c.items.length > 0);
   if (!cols.length) return null;
   return (

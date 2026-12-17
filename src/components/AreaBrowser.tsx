@@ -1,78 +1,59 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect } from 'react';
 import Icon from '@/components/Icon';
-import { CITIES, type City } from '@/content/site-data';
 
-const short = (c: string) => c.replace(/(특별시|광역시|시)$/, '');
-type Place = { name: string; group: string; href: string };
-type AreaLinks = { city: string; gus: Record<string, string>; places: Place[] };
+type Place = { name: string; href?: string };
+type Group = { name: string; places: Place[] };
+export type AreaEntry = {
+  name: string;
+  province: string;
+  tag: string;
+  anchor: string;
+  href?: string;
+  groups: Group[];
+};
 
-function PlaceLinks({ places }: { places: Place[] }) {
-  return <div className="dong-grid">{places.map(place =>
-    <Link key={place.href} className="dong" href={place.href}>{place.name}</Link>
-  )}</div>;
-}
+export default function AreaBrowser({ areas }: { areas: AreaEntry[] }) {
+  useEffect(() => {
+    const openLinkedArea = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const entry = document.getElementById(id);
+      if (entry instanceof HTMLDetailsElement && entry.classList.contains('area-entry')) entry.open = true;
+    };
+    openLinkedArea();
+    window.addEventListener('hashchange', openLinkedArea);
+    return () => window.removeEventListener('hashchange', openLinkedArea);
+  }, []);
 
-export default function AreaBrowser({ hrefs }: { hrefs: Record<string, AreaLinks> }) {
-  const [bc, setBc] = useState<string | null>(null);
-  const [bg, setBg] = useState<string | null>(null);
-  const city: City | undefined = bc ? CITIES.find((c) => c.c === bc) : undefined;
-  const single = !!city && city.gus.length === 1;
-  const lvl = !city ? 0 : single || bg ? 2 : 1;
-  const gu = city ? (single ? city.gus[0] : city.gus.find((g) => g.g === bg)) : undefined;
-  const places = city && gu ? hrefs[city.c]?.places.filter(place => single || place.group === gu.g) ?? [] : [];
-  const title = lvl === 0 ? '어느 지역인가요?' : lvl === 1 ? `${city!.c}의 어느 구인가요?` : `${single ? city!.c : short(city!.c) + ' ' + bg} 출장 범위`;
-  const link = city ? (gu && !single ? hrefs[city.c]?.gus[gu.g] : hrefs[city.c]?.city) || '/areas/' : '/areas/';
-  return (
-    <div className="browse">
-      <div className="crumbs-btn" aria-label="탐색 경로">
-        <button type="button" onClick={() => { setBc(null); setBg(null); }}>전체 지역</button>
-        {city && <button type="button" onClick={() => setBg(null)}>{city.c}</button>}
-        {city && bg && <button type="button">{bg}</button>}
-      </div>
-      <h2 style={{ margin: '0 0 24px', fontSize: 'var(--fs-2)', fontWeight: 800 }}>{title}</h2>
-      {lvl === 0 && (
-        <div className="groups">
-          {(['경기', '서울', '인천', '충청'] as const).map((p) => (
-            <div key={p}>
-              <p className="p">{p}</p>
-              <div className="list">
-                {CITIES.filter((c) => c.p === p).map((c) => (
-                  <button type="button" key={c.c} className="row" onClick={() => { setBc(c.c); setBg(null); }}>
-                    <span className="t">{c.c}</span><span className="tag2">{c.tag}</span><Icon name="chevron-right" className="ch" />
-                  </button>
-                ))}
-              </div>
-              {CITIES.filter(c => c.p === p && hrefs[c.c]?.places.length > 0).map(c =>
-                <details key={c.c}>
-                  <summary>{c.c} 읍·면·동별 출장 안내</summary>
-                  <PlaceLinks places={hrefs[c.c].places} />
-                </details>
-              )}
+  return <section className="browse" aria-labelledby="area-browser-title">
+    <h2 id="area-browser-title">어느 지역인가요?</h2>
+    <div className="groups">
+      {['경기', '서울', '인천', '충청'].map(province => <div key={province}>
+        <p className="p">{province}</p>
+        <div className="list">
+          {areas.filter(area => area.province === province).map(area => <details key={area.anchor} id={area.anchor} className="area-entry" onToggle={event => {
+            if (event.currentTarget.open) event.currentTarget.scrollIntoView({ block: 'start', behavior: 'instant' });
+          }}>
+            <summary className="row">
+              <span className="t">{area.name}</span><span className="tag2">{area.tag}</span><Icon name="chevron-down" className="ch" />
+            </summary>
+            <div className="area-entry-content">
+              {area.href && <Link href={area.href} className="btn btn-outline area-detail-link">{area.name} 출장 안내<Icon name="arrow-right" /></Link>}
+              {area.groups.map(group => <div className="area-place-group" key={group.name}>
+                <h3>{group.name}</h3>
+                <div className="dong-grid">{group.places.map(place => place.href
+                  ? <Link prefetch={false} className="dong" key={place.href} href={place.href}>{place.name}</Link>
+                  : <span className="dong" key={place.name}>{place.name}</span>)}</div>
+              </div>)}
+              {!area.href && <div className="area-contact">
+                <p>{area.name}의 현장 위치와 증상에 따라 방문 가능 일정과 작업 범위를 안내해 드려요.</p>
+                <Link href="/services/repair/">수리 안내</Link> · <Link href="/services/install/">설치 안내</Link> · <Link href="/contact/#inquiry">문의 남기기</Link>
+              </div>}
             </div>
-          ))}
+          </details>)}
         </div>
-      )}
-      {lvl === 1 && city && (
-        <div className="gus">
-          {city.gus.map((g) => (
-            <button type="button" key={g.g} className="gu-row" onClick={() => setBg(g.g)}>
-              <span style={{ flex: 1 }}><span className="t">{g.g}</span><span className="s">{g.d.slice(0, 3).join(' · ')} 외</span></span>
-              <Icon name="chevron-right" className="ch" />
-            </button>
-          ))}
-        </div>
-      )}
-      {lvl === 2 && city && gu && (
-        <div>
-          <Link href={link} className="btn btn-primary all">{single ? city.c : short(city.c) + ' ' + gu.g} 안내 보기<Icon name="arrow-right" /></Link>
-          {places.length > 0 ? <PlaceLinks places={places} /> : <>
-            <div className="dong-grid">{gu.d.map(d => <span key={d} className="dong">{d}</span>)}</div>
-            <p className="hint">이 권역의 출장 범위와 문의 방법은 위 지역 안내에서 확인하세요.</p>
-          </>}
-        </div>
-      )}
+      </div>)}
     </div>
-  );
+  </section>;
 }
