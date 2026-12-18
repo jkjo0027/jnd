@@ -379,3 +379,24 @@ a.hub-cell:hover{background:var(--blue-50);text-decoration:none;color:var(--ink)
 .svcd .service-specialty h2{margin:0 0 12px}
 .service-specialty p{line-height:1.7;margin:0 0 12px}
 @media(max-width:540px){.priority-areas--compact{grid-template-columns:1fr}.browse .area-entry-content{padding-inline:8px}.service-specialty{padding:16px}}
+
+/* 상담 중심 출장 지역 상세 */
+.region-consultation h1{font-size:var(--fs-1);line-height:1.3}
+.region-consultation .lede{margin-bottom:28px}
+.region-consultation section{margin:0 0 30px}
+.local-questions dl{margin:0;display:grid;gap:12px}
+.local-questions dl>div{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-m);background:#fff}
+.local-questions dt{font-weight:700;font-size:var(--fs-b);line-height:1.55;margin:0 0 8px;color:var(--ink)}
+.local-questions dd{margin:0;font-weight:400;font-size:var(--fs-b);line-height:1.7;color:var(--g700)}
+.region-link-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr));gap:8px}
+.region-link-grid a{display:flex;justify-content:center;align-items:center;text-align:center;min-height:44px;padding:9px 12px;color:var(--ink);font-weight:600;font-size:var(--fs-s);background:#fff;border:1px solid var(--line);border-radius:var(--r-m);overflow-wrap:anywhere}
+.region-link-grid a:hover{background:var(--g50);color:var(--blue-t)}
+.region-directory{margin:8px 0;border:1px solid var(--line);border-radius:var(--r-m);background:var(--g50);padding:12px}
+.region-directory summary{font-weight:700;cursor:pointer;padding:4px}
+.region-directory .region-link-grid{margin-top:10px}
+.region-directory-links{margin-top:12px}
+.region-empty{color:var(--g600);font-size:var(--fs-s)}
+.region-case-link{margin:12px 0 0;font-size:var(--fs-s)}
+.region-consultation .region-cta{margin:20px 0 0}
+.browse .area-place-group h3 a{color:var(--ink)}
+.browse .dong-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,112px),1fr))}

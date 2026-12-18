@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
+import RegionalConsultation, { consultationQuestions } from './RegionalConsultation';
 import { CaseCardRow } from './CaseCards';
 import { caseDirectory, selectRegionalCases } from '@/lib/server/case-directory';
 import { newestCaseFirst, registeredCase } from '@/lib/case-order';
@@ -13,8 +14,8 @@ import { CITIES, type Case } from '@/content/site-data';
 import { REGION_PAGES } from '@/content/regions';
 import { SERVICE_IDS, SERVICE_BLOCKS, composeRegionPage, type GeneratedPage, type GenSection } from '@/content/gen/compose';
 import { SERVICES } from '@/content/services';
-import { pinIndex, isPublicPath, ops, isPreview } from '@/lib/registry';
-import { regionPath } from '@/lib/links';
+import { pinIndex, isPublicPath, ops, isPreview, publicRecords, baseRegions } from '@/lib/registry';
+import { regionPath, regionLink, placeLink } from '@/lib/links';
 import { publicCases } from '@/lib/gate';
 import { faqJsonLd, ORGANIZATION_ID, type SchemaNode } from '@/seo/entity-jsonld';
 import { abs } from '@/lib/site';
@@ -25,6 +26,8 @@ import { areaCasePath, areaRecords } from '@/content/area-records';
 import { gyeonggiCasesFor, gyeonggiFieldwork } from '@/content/gyeonggi-fieldwork';
 import { nearbyGyeonggiCities } from '@/content/gyeonggi-paths';
 import { LegalDirectory } from './LegalPlaceService';
+import { legalPlaces } from '@/content/legal-places';
+import { districtsFor } from '@/content/district-service';
 import { DistrictDirectory } from './DistrictService';
 import { neighborhoodPath, neighborhoodsFor } from '@/content/local-neighborhoods';
 import { borderingSeoulDistricts, seoulRepairIntake, seoulSpecialty } from '@/content/seoul-intake';
@@ -61,7 +64,59 @@ export function pinnedPhone(rid: string) {
   return phones[pinIndex(rid, phones.length)];
 }
 
+async function PublicRegionConsultation({ g }: { g: GeneratedPage }) {
+  const name = g.region.name;
+  const province = g.province === 'seoul' ? '서울' : '경기도';
+  const hub = regionLink(g.province, g.rid).href;
+  const hand = REGION_PAGES.find(page => page.pageId === g.pageId);
+  const editorial = g.province === 'gyeonggi' && g.service === 'repair'
+    ? cityConsultation[g.rid as keyof typeof cityConsultation] : undefined;
+  const existingQuestions = editorial?.faq ?? hand?.faq ?? g.sections.find(section => section.faq?.length)?.faq ?? [];
+  const first = existingQuestions[0];
+  const questions = consultationQuestions(name, first ? { question: first.q, answer: first.a } : undefined,
+    `${name} ${g.region.zones.slice(0, 3).join('·')} 등에서 출장 상담을 받습니다. 방문 가능 시간은 현장 주소와 작업 내용을 확인한 뒤 안내해 드려요.`);
+  if (existingQuestions[1]) questions[2] = { question: existingQuestions[1].q, answer: existingQuestions[1].a };
+  const lead = `${province} ${name} ${g.label} 출장 상담을 안내합니다. 현장 주소와 자동문 증상을 알려주시면 작업 범위와 방문 가능 일정을 확인해 드려요.`;
+  const neighbors = baseRegions.filter(region => region.province === g.province && region.regionId !== g.rid)
+    .slice(0, 6).map(region => ({ name: region.name, href: regionLink(region.province, region.regionId).href }));
+  const places = new Map<string, { name: string; href: string; group: string }>();
+  if (g.province === 'gyeonggi') {
+    const slug = hub.split('/')[1];
+    const legal = legalPlaces(slug);
+    const districts = districtsFor(g.rid);
+    const neighborhoods = neighborhoodsFor(g.rid);
+    for (const record of publicRecords().filter(record => record.path.startsWith(hub) && record.path.split('/').length === 4)) {
+      const local = record.path.split('/')[2];
+      const place = legal.find(item => item.slug === local);
+      const district = districts.find(item => item.name === local);
+      const neighborhood = neighborhoods.find(item => item.name === local);
+      const group = place?.gu || district?.gu || neighborhood?.group || '읍·면·동';
+      places.set(record.path, { name: place?.name || local, href: record.path, group });
+    }
+    const listedCity = CITIES.find(city => city.regionId === g.rid);
+    if (listedCity) for (const group of listedCity.gus) for (const place of group.d) {
+      const href = placeLink(listedCity, group.g, place).href;
+      if (!places.has(href)) places.set(href, { name: place, href, group: group.g === '전체' ? '읍·면·동' : group.g });
+    }
+  } else {
+    const seoul = CITIES.find(city => city.p === '서울')!;
+    for (const place of seoul.gus.find(group => group.g === name)?.d ?? []) {
+      const href = placeLink(seoul, name, place).href;
+      places.set(href, { name: place, href, group: name + ' 주요 지역' });
+    }
+  }
+  const directory = [...new Set([...places.values()].map(place => place.group))].map(group => ({
+    name: group, links: [...places.values()].filter(place => place.group === group),
+  }));
+  return <RegionalConsultation path={g.path} name={name} title={g.h1} lead={lead} serviceArea={`${province} ${name}`}
+    phone={pinnedPhone(g.rid)} crumbs={[{name:'홈',path:'/'},{name:'출장 지역',path:'/areas/'},{name:province,path:`/areas/${g.province}/`},{name,path:g.path}]}
+    questions={questions} casePath={hub} service={g.service} referencePath={g.province === 'seoul' ? '/areas/seoul/' : undefined}
+    referenceName={province} related={neighbors} directory={directory}
+    parent={{name:`${province} 전체 출장 지역`,href:`/areas/${g.province}/`}} />;
+}
+
 export default async function RegionPageView({ g, draft = false, priority }: { g: GeneratedPage; draft?: boolean; priority?: React.ReactNode }) {
+  if (!draft) return <PublicRegionConsultation g={g} />;
   const hand = REGION_PAGES.find((r) => r.pageId === g.pageId);
   const city = CITIES.find((c) => c.regionId === g.rid);
   const pinned = pinnedPhone(g.rid);

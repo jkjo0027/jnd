@@ -13,7 +13,7 @@ export function localFaqEntity(questions: LocalQuestion[]): SchemaNode[] {
 
 export default function LocalQuestions({ questions }: { questions: LocalQuestion[] }) {
   if (!questions.length) return null;
-  return <section aria-label="지역 출장 자주 묻는 질문">
+  return <section className="local-questions" aria-label="지역 출장 자주 묻는 질문">
     <h2>지역 출장 자주 묻는 질문</h2>
     <dl>{questions.map(({ question, answer }) => <div key={question}><dt>{question}</dt><dd>{answer}</dd></div>)}</dl>
   </section>;

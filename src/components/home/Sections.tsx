@@ -5,7 +5,7 @@ import { BUILDINGS, BRANDS, CITIES, CLIENTS, FAQ, PHOTO, STEPS, SVCS } from '@/c
 import type { HomeCase } from '@/lib/server/home-cases';
 import type { ReviewImage } from '@/content/review-images';
 import ReviewCards from './ReviewCards';
-import { cityLink, guLink } from '@/lib/links';
+import { cityLink, guLink, placeLink } from '@/lib/links';
 import { isPublicPath } from '@/lib/registry';
 
 export function Targets() {
@@ -128,7 +128,7 @@ export function Areas({ number = '06' }: { number?: string }) {
                   return (
                     <div key={g.g} className="gu">
                       {gl.href !== cl.href ? <Link href={gl.href} className="gu-h">{label}</Link> : <span className="gu-h">{label}</span>}
-                      <div className="dongs">{g.d.slice(0, 6).map((d) => <span key={d}>{d}</span>)}</div>
+                      <div className="dongs">{g.d.slice(0, 6).map((d) => <Link key={d} prefetch={false} href={placeLink(c, g.g, d).href}>{d}</Link>)}</div>
                     </div>
                   );
                 })}

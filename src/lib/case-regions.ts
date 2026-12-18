@@ -1,8 +1,9 @@
 import { legalPlaces } from '@/content/legal-places';
 import { priorityRegionName } from '@/lib/priority-regions';
-import { CITIES } from '@/content/site-data';
+import { CITIES, SEOUL_GU_RID } from '@/content/site-data';
+import { coverageAreas } from './coverage-areas';
 import { baseRegions, publicRecords } from '@/lib/registry';
-import { cityLink, regionLink } from '@/lib/links';
+import { cityLink, cityAnchor, regionLink } from '@/lib/links';
 
 const areaName = (name: string) => name.replace(/(?:특별자치시|광역시|특별시|시|군)$/u, '');
 
@@ -10,7 +11,7 @@ type CaseLocation = {
   area: string; areaHref?: string; placePath?: string;
   parentPaths?: string[]; regionId?: string; province?: 'seoul' | 'gyeonggi';
 };
-const seoul = { area: '서울', areaHref: '/areas/seoul/', province: 'seoul' } as const;
+const seoul: CaseLocation = { area: '서울', areaHref: '/areas/seoul/', province: 'seoul' };
 const koreanCities = baseRegions.filter(r => r.province === 'gyeonggi').map(r => ({
   area: r.label, areaHref: regionLink('gyeonggi', r.regionId).href,
   regionId: r.regionId, province: 'gyeonggi' as const,
@@ -49,6 +50,21 @@ for (const district of baseRegions.filter(r => r.province === 'seoul')) {
   areaOptions.set('서울', list);
 }
 
+for (const city of CITIES.filter(city => !city.regionId && city.p !== '서울')) {
+  const location = byArea.get(areaName(city.c));
+  if (location) byPath.set('/areas/#' + cityAnchor(city.c), location);
+}
+for (const entry of coverageAreas) {
+  const city = entry.city.p === '서울' ? seoul : byArea.get(areaName(entry.city.c));
+  if (!city || entry.path === city.areaHref) continue;
+  const rid = entry.city.p === '서울' && entry.group ? SEOUL_GU_RID[entry.group] : city.regionId;
+  const parents = entry.groupPath && entry.groupPath !== entry.cityPath ? [entry.groupPath] : [];
+  byPath.set(entry.path, { ...city, regionId: rid, placePath: entry.path, parentPaths: parents });
+  const list = areaOptions.get(city.area) ?? [];
+  if (!list.some(item => item.path === entry.path)) list.push({ path: entry.path, label: entry.name });
+  areaOptions.set(city.area, list);
+}
+
 export const isCaseLocation = (path: string) => byPath.has(path);
 export function caseLocationOptions() {
   return cities.map(city => ({
@@ -82,11 +98,14 @@ export function authoredCaseLocation(page: {
   const recorded = page.region ? caseRegionLocation(page.region.rid) : undefined;
   const city = linked ?? named ?? (recorded?.areaHref ? recorded : undefined) ?? (district ? seoul : undefined);
   if (!city) return { area: '지역 미공개' };
-  if (city.area === '서울' && district) return caseRegionLocation(district.regionId);
-  const locality = (areaOptions.get(city.area) ?? []).find(({ label }) => {
+  const districtId = city.area === '서울' ? district?.regionId ?? recorded?.regionId : undefined;
+  const locality = [...(areaOptions.get(city.area) ?? [])]
+    .sort((a, b) => b.path.split('/').length - a.path.split('/').length || b.label.length - a.label.length)
+    .find(({ label, path }) => {
+    if (districtId && byPath.get(path)?.regionId !== districtId) return false;
     const name = label.replace(/^동탄구-/u, '');
     const prior = name === '여울동' ? '|오산동' : name === '양지읍' ? '|양지면' : '';
     return new RegExp(`(?:^|[^가-힣])(?:${name}${prior})(?=[^가-힣]|자동문|$)`, 'u').test(words);
   });
-  return locality ? byPath.get(locality.path)! : city;
+  return locality ? byPath.get(locality.path)! : districtId ? caseRegionLocation(districtId) : city;
 }

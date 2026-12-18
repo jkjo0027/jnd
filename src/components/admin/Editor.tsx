@@ -176,6 +176,8 @@ export default function Editor({ initial, validation: v0, snapshots: s0, canEdit
             {p.type === 'case' && <label>시공 지역 <small>시·군과 상세 지역을 지정하면 해당 시공사례 목록에 표시돼요.</small>
               <select value={p.caseArea || ''} disabled={locked} onChange={(e) => set('caseArea', e.target.value || null)}>
                 <option value="">제목과 현장 정보에서 자동 판단</option>
+                {p.caseArea && !options.caseLocations.some(group => group.hub === p.caseArea || group.places.some(place => place.path === p.caseArea)) &&
+                  <option value={p.caseArea}>기존 등록 지역</option>}
                 {options.caseLocations.map(({ name, hub, places }) => <optgroup key={hub} label={name}>
                   <option value={hub}>{name} 전체</option>
                   {places.map(place => <option key={place.path} value={place.path}>{name} {place.label}</option>)}
