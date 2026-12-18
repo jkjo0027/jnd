@@ -166,3 +166,13 @@ html{scroll-padding-top:var(--nav-offset,96px)}
 @media(max-width:599px){.site-header .bar{height:72px;gap:8px;padding-inline:16px}.logo .t b{font-size:20px}.logo .t small{font-size:10px}.logo svg{width:40px;height:40px}.header-mob{gap:0}.header-mob .sp{display:none}.footer-brand .t b{font-size:24px}}
 html{overflow-anchor:none}
 
+
+/* Related-channel columns share one heading and consistent list rows. */
+.footer-channels h2{text-align:center;margin-bottom:20px}
+.channel-groups{align-items:start;gap:24px}
+.channel-groups>div{min-width:0}
+.channel-groups h3{min-height:24px;line-height:1.5;padding-bottom:10px;border-bottom:1px solid #39404a}
+.channel-groups ul{gap:0}
+.channel-groups a{display:block;min-height:36px;padding:8px 0}
+@media(min-width:768px){.channel-groups{gap:32px}}
+@media(max-width:767px){.footer-channels h2{text-align:left}}

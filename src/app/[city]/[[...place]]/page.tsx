@@ -1,203 +1,116 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { connection } from 'next/server';
 import { notFound } from 'next/navigation';
-import Breadcrumb from '@/components/Breadcrumb';
-import LocalQuestions, { localFaqEntity } from '@/components/LocalQuestions';
-import PublicShell from '@/components/PublicShell';
-import GyeonggiServiceDecision, { neighborhoodServiceDecision } from '@/components/GyeonggiServiceDecision';
+import RegionalConsultation, { consultationQuestions } from '@/components/RegionalConsultation';
 import RegionPageView, { pinnedPhone } from '@/components/RegionPage';
 import { composeRegionPage } from '@/content/gen/compose';
 import { gyeonggiFieldwork, gyeonggiSearchTopic } from '@/content/gyeonggi-fieldwork';
 import { gyeonggiCityBySlug, gyeonggiCityPath } from '@/content/gyeonggi-paths';
-import { handbookArticle, handbookPath } from '@/content/handbook';
-import { neighborhoodConsultation, neighborhoodPath, neighborhoodsFor, sameGroupNeighborhoods } from '@/content/local-neighborhoods';
+import { neighborhoodPath, neighborhoodsFor, sameGroupNeighborhoods } from '@/content/local-neighborhoods';
 import { publicCases } from '@/lib/gate';
-import { isPublicPath } from '@/lib/registry';
+import { isPublicPath, publicRecords } from '@/lib/registry';
 import { pageMeta } from '@/lib/seo';
-import { abs, INFO } from '@/lib/site';
-import { ORGANIZATION_ID } from '@/seo/entity-jsonld';
-
-import { districtLead, districtsFor } from '@/content/district-service';
-import DistrictService, { DistrictFacts } from '@/components/DistrictService';
-
-import LegalPlaceService, { LegalDistrictLinks } from '@/components/LegalPlaceService';
-import { legalLead, legalPlaces } from '@/content/legal-places';
-import { legalIntake } from '@/content/legal-intake';
-import PriorityAreas from '@/components/PriorityAreas';
-import { CaseCardRow } from '@/components/CaseCards';
-import { caseDirectory, selectRegionalCases } from '@/lib/server/case-directory';
-import { isPriorityRegionPath, priorityRelatedPlaces } from '@/lib/priority-regions';
-import RegionalServiceEvidence from '@/components/RegionalServiceEvidence';
+import { districtsFor, facilityNotes } from '@/content/district-service';
+import { legalPlaces, legalFacilityNotes } from '@/content/legal-places';
+import { regionalServiceEvidence } from '@/content/regional-service-evidence';
 
 type Route = { city: string; place?: string[] };
-
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return [...gyeonggiCityBySlug.entries()].flatMap(([city, region]) => [
     { city, place: [] },
-    ...legalPlaces(city).map(p => ({ city, place: [p.slug] })),
-    ...Array.from(new Set([...neighborhoodsFor(region.regionId), ...districtsFor(region.regionId)].map(p => p.name)), name => ({ city, place: [name] })),
+    ...Array.from(new Set([...legalPlaces(city).map(p => p.slug), ...neighborhoodsFor(region.regionId).map(p => p.name), ...districtsFor(region.regionId).map(p => p.name)]), name => ({ city, place: [name] })),
   ].filter(route => resolveRoute(route)));
 }
+
 function resolveRoute({ city, place = [] }: Route) {
   const region = gyeonggiCityBySlug.get(decodeURIComponent(city));
   if (!region || place.length > 1) return null;
   const cityPath = gyeonggiCityPath(region.regionId)!;
-  const local = place.length ? neighborhoodsFor(region.regionId).find(r => r.name === decodeURIComponent(place[0])) : undefined;
-  const district = place.length ? districtsFor(region.regionId).find(d => d.name === decodeURIComponent(place[0])) : undefined;
-  const legal = place.length ? legalPlaces(region.label).find(p => p.slug === decodeURIComponent(place[0])) : undefined;
-  if (place.length && !local && !district && !legal) return null;
-  const name = local?.name ?? district?.name ?? legal?.slug;
-  const path = name ? neighborhoodPath(cityPath, name) : cityPath;
-  return isPublicPath(path) ? { region, cityPath, local, district, legal, path } : null;
+  const slug = place[0] && decodeURIComponent(place[0]);
+  const local = neighborhoodsFor(region.regionId).find(r => r.name === slug);
+  const district = districtsFor(region.regionId).find(d => d.name === slug);
+  const legal = legalPlaces(region.label).find(p => p.slug === slug);
+  if (slug && !local && !district && !legal) return null;
+  const path = slug ? neighborhoodPath(cityPath, slug) : cityPath;
+  return isPublicPath(path) ? { region, cityPath, local, district, legal, path, slug } : null;
+}
+
+function localityInfo(result: NonNullable<ReturnType<typeof resolveRoute>>) {
+  const { region, local, district, legal, path } = result;
+  const name = legal?.name ?? local?.name ?? district?.name ?? region.name;
+  const gu = legal?.gu || district?.gu || (local?.group.endsWith('구') ? local.group : '');
+  const label = [region.name, gu !== name ? gu : '', name].filter(Boolean).join(' ');
+  const evidence = regionalServiceEvidence(path);
+  const notes = legal ? legalFacilityNotes(legal) : district ? facilityNotes(district) : [];
+  const note = notes[0]?.note;
+  const repair = evidence
+    ? { question: evidence.question, answer: evidence.answer }
+    : local ? { question: `${name} ${local.site}의 자동문 수리를 어떻게 상담하나요?`, answer: local.repair || local.answer }
+      : note ? { question: `${name} ${note.title} 자동문 수리는 무엇을 확인하나요?`, answer: note.repair } : undefined;
+  const roads = (legal?.roads ?? district?.roads ?? []).slice(0, 2).map(road => road.name).join('·');
+  const lead = `${label} 자동문 수리·설치 출장 안내입니다. ${local?.site || note?.title ? `${local?.site || note?.title} 등 출입구의 고장과 교체를 상담합니다.` : '현장 위치와 출입구 상황에 맞춰 방문 일정을 안내합니다.'}`;
+  const areaAddress = legal?.admins.length ? `${legal.admins.join('·')} 관할의 ${name}`
+    : district?.legal.length ? `${name}의 ${district.legal.slice(0, 3).join('·')} 일대` : label;
+  const address = `${areaAddress}에서 출장 상담을 받습니다. ${roads ? `${roads} 일대처럼 도로명과 해당 출입구 위치를` : '현장 주소와 사용 중인 자동문 증상을'} 알려 주세요. 방문 가능 일정을 확인해 드려요.`;
+  const questions = consultationQuestions(name, repair, address);
+  const second = notes[1]?.note;
+  if (local) {
+    // Keep the reference page's FAQ without its separate preparation and technical sections.
+    questions[1] = { question: `${name}의 ${local.site} 수리는 무엇부터 확인하나요?`, answer: local.repair || local.answer };
+    questions[2] = { question: `${name}에서 설치·교체를 상담할 때 무엇을 알려야 하나요?`, answer: local.install };
+  } else if (second) {
+    questions[2] = { question: `${name} ${second.title} 자동문에서 증상이 생기면 어떻게 접수하나요?`, answer: second.repair };
+  } else if (note) {
+    questions[2] = { question: `${name} ${note.title} 상담 시 어떤 현장 사진이 필요한가요?`, answer: note.install };
+  }
+  return { name, label, title: `${label} 자동문 수리·설치`, lead, questions };
 }
 
 export async function generateMetadata({ params }: { params: Promise<Route> }): Promise<Metadata> {
   const result = resolveRoute(await params);
   if (!result) return {};
-  const { region, local, district, legal, path } = result;
-  if (legal) return pageMeta({
-    title: [region.label, legal.gu, legal.name, '자동문 수리·설치'].filter(Boolean).join(' '),
-    description: legalLead(region.name, legal),
-    descriptionContext: [
-      `${legal.admins.join('·')} 관할과 ${legal.roads.slice(0, 2).map(road => road.name).join('·') || legal.name} 주소별 출입구 접수 안내입니다.`,
-      legalIntake(legal, region.label)?.rows[0].value,
-      `${legal.name} 건물의 공용 출입구와 점포 전용문을 구분해 접수하세요.`,
-    ],
-    path,
-  });
-  if (district && !local) return pageMeta({
-    title: `${region.label} ${district.name} 자동문 수리·설치 | ${district.roads[0]?.name ?? region.name} 출입구 상담`,
-    description: districtLead(district, region.name),
-    descriptionContext: [`주요 도로는 ${district.roads.slice(0,2).map(r => r.name).join('·')}입니다.`, '도로별 법정동과 건물 본번을 안내합니다.'], path,
-  });
-  const matchingPhoto = publicCases().find(c => c.regionId === region.regionId && (!local || local.cases.includes(c.id)));
+  const { region, local, path, slug } = result;
+  const matchingPhoto = publicCases().find(c => c.regionId === region.regionId && (!slug || local?.cases.includes(c.id)));
   const image = matchingPhoto ? { src: matchingPhoto.img, alt: `${matchingPhoto.place} ${matchingPhoto.title}` } : undefined;
-  if (local) {
-    const area = region.regionId === 'r48' ? `${local.group} ${local.name}` : local.name;
-    return pageMeta({
-      title: `${region.label} ${local.name} 자동문 수리·설치 · ${local.topic} | 제이앤디시스템`,
-      description: `${region.label} ${area} 자동문 수리·설치 안내. ${local.answer}`,
-      descriptionContext: [local.install, ...local.guides.flatMap(slug => {
-        const article = handbookArticle(slug);
-        return article ? [article.decision] : [];
-      })],
-      path, image,
-    });
+  if (slug) {
+    const info = localityInfo(result);
+    return pageMeta({ title: info.title, description: info.lead, descriptionContext: info.questions.map(q => q.answer), path, image });
   }
   const page = composeRegionPage(region.regionId, 'repair');
   if (!page) return {};
   const topic = gyeonggiSearchTopic[region.regionId];
-  const field = gyeonggiFieldwork[region.regionId]?.check;
   return pageMeta({
     title: topic ? `${region.label} 자동문 수리·설치 · ${topic} | 제이앤디시스템` : page.title,
     description: gyeonggiFieldwork[region.regionId]?.summary ?? page.description,
-    descriptionContext: [page.lead, ...(field ? [field.repair, field.install] : []), page.region.access],
-    path, image,
+    descriptionContext: [page.lead, page.region.access], path, image,
   });
 }
 
 export default async function KoreanRegionRoute({ params }: { params: Promise<Route> }) {
   const result = resolveRoute(await params);
   if (!result) notFound();
-  const { region, cityPath, local, district, legal, path } = result;
+  const { region, cityPath, local, district, legal, path, slug } = result;
   await connection();
-  if (legal) return <LegalPlaceService city={region.name} base={cityPath} place={legal} phone={pinnedPhone(region.regionId)} />;
-  if (district && !local) return <DistrictService rid={region.regionId} d={district} cityPath={cityPath} phone={pinnedPhone(region.regionId)} />;
-  if (!local) {
+  if (!slug) {
     const page = composeRegionPage(region.regionId, 'repair');
     if (!page) notFound();
-    return <RegionPageView g={page} priority={<PriorityAreas hub={path} />} />;
+    return <RegionPageView g={page} />;
   }
-  const pinned = pinnedPhone(region.regionId);
-  const guides = local.guides.map(handbookArticle).filter(article => article && isPublicPath(handbookPath(article.slug).split('#')[0]));
-  const directory = await caseDirectory();
-  const cases = selectRegionalCases(directory, { path, ids: local.cases });
-  const nearbyCases = !cases.length && isPriorityRegionPath(path)
-    ? selectRegionalCases(directory, { rid: region.regionId }).slice(0, 3) : [];
-  const cityName = region.label;
-  const serviceArea = ['경기도', region.name, ...(region.regionId === 'r48' ? [local.group] : []), local.name].join(' ');
-  const title = `${cityName} ${local.name} 자동문 수리·설치`;
-  const lead = local.answer;
-  const questions = isPriorityRegionPath(path) ? [
-    { question: `${local.name}의 ${local.site} 수리는 무엇부터 확인하나요?`, answer: local.repair || local.answer },
-    { question: `${local.name}에서 자동문 설치·교체를 상담할 때 무엇을 준비하나요?`, answer: local.install },
-    { question: `${local.name} 방문 시간은 어떻게 확인하나요?`, answer: `${serviceArea}의 도로명과 건물번호, 출입구 유형을 알려 주세요. 현장 위치와 작업 범위를 확인한 뒤 방문 가능 시간을 안내합니다.` },
-  ] : [];
-  const consultation = neighborhoodConsultation(region.regionId, local.name);
-  const serviceDecision = neighborhoodServiceDecision(region.regionId, local.name);
-  const nearby = priorityRelatedPlaces(path).filter(item => !sameGroupNeighborhoods(region.regionId, local.name).some(near => near.name === item.label));
-  const sameGroup = sameGroupNeighborhoods(region.regionId, local.name)
-    .map(item => ({ ...item, href: neighborhoodPath(cityPath, item.name) }))
-    .filter(item => isPublicPath(item.href));
-  return <PublicShell pinned={pinned}>
-    <main className="page-narrow svcd">
-      <Breadcrumb items={[
-        { name: '홈', path: '/' }, { name: '경기도 출장 지역', path: '/areas/gyeonggi/' },
-        { name: cityName, path: cityPath }, { name: local.name, path },
-      ]} schema={{ name: title, description: lead, entities: [{
-        '@type': 'Service', '@id': abs(path) + '#service', name: title, description: lead, url: abs(path),
-        provider: { '@id': ORGANIZATION_ID }, areaServed: { '@type': ['동탄', '병점', '세교지구'].includes(local.name) ? 'Place' : 'AdministrativeArea', name: serviceArea },
-      }, ...localFaqEntity(questions)] }} />
-      <h1>{title}</h1>
-      <p id="repair" className="lede">{lead}</p>
-      <PriorityAreas hub={path} />
-      <LocalQuestions questions={questions} />
-      <RegionalServiceEvidence path={path} existingCases={local.cases} />
-      <dl className="meta"><dt>출장 지역</dt><dd>{serviceArea}</dd>
-        <dt>상담 시간</dt><dd>{INFO.hours}</dd><dt>출장비</dt><dd>{INFO.fee}</dd></dl>
-      <nav className="related" aria-label="수리·설치 바로가기">
-        <a href="#repair">고장 접수</a>{serviceDecision && <a href="#repair-scope">점검·교체 판단</a>}<a href="#install">설치·교체 실측</a>
-        {cases.length > 0 && <a href="#local-cases">공개 작업 사례</a>}
-      </nav>
-      {cases.length > 0 && <section id="local-cases"><h2>{local.name} 공개 작업 사례</h2>
-        <div className="case-list-sm">{cases.map(item => <CaseCardRow key={item.href} item={item} />)}</div>
-      </section>}
-      {nearbyCases.length > 0 && <section aria-label={`${cityName} 권역의 참고 사례`}>
-        <h2>{cityName} 권역의 참고 사례</h2>
-        <div className="case-list-sm">{nearbyCases.map(item => <CaseCardRow key={item.href} item={item} />)}</div>
-      </section>}
-      {serviceDecision && <section id="repair-scope">
-        <h2>{serviceDecision.question}</h2>
-        <p>{local.repair}</p>
-        <GyeonggiServiceDecision decision={serviceDecision} />
-      </section>}
-      <h2 id="install">{local.site}에서 설치할 때 무엇을 확인하나요?</h2>
-      <p className="a">{local.install}</p>
-      {local.intakeQuestion && <section>
-        <h2>{local.intakeQuestion.question}</h2>
-        <p>{local.intakeQuestion.answer}</p>
-      </section>}
-      {guides.length > 0 && <section><h2>{local.site}에서 점검 내용을 어떻게 남기나요?</h2>
-        {consultation && <article>
-          <h3>{consultation[0]}</h3>
-          <p>{consultation[1]}</p>
-          <p>{consultation[2]}</p>
-        </article>}
-        {guides.map(article => article && <article key={article.slug}>
-          <h3><Link href={handbookPath(article.slug)}>{article.title}</Link></h3>
-          {!consultation && <>
-            <p>{article.answer}</p>
-            <ul>{article.checks.map(check => <li key={check}>{check}</li>)}</ul>
-          </>}
-        </article>)}
-      </section>}
-      {district && <DistrictFacts rid={region.regionId} d={district} />}
-      <LegalDistrictLinks base={cityPath} district={local.name} />
-      {nearby.length > 0 && <nav className="related" aria-label="같은 권역의 출장 지역">
-        {nearby.map(item => <Link key={item.path} href={item.path}>{item.label} 자동문 수리</Link>)}
-      </nav>}
-      <p><Link href={`${cityPath}#neighborhoods`}>{cityName} {region.regionId === 'r48' || region.regionId === 'r53' ? '전체 읍·면·동' : '세부 지역별'} 자동문 출장 안내</Link></p>
-      {sameGroup.length > 0 && <section>
-        <h2>{local.group}의 다른 출장 지역</h2>
-        <ul>{sameGroup.map(item => <li key={item.href}><Link href={item.href}>{item.name} 수리·설치 안내</Link> · {item.site}</li>)}</ul>
-      </section>}
-      <div className="cta-box"><p className="q">{local.name} 출장 상담</p>
-        <a className="btn btn-primary" href={`tel:${pinned}`}>전화 상담 {pinned}</a>
-        <Link className="btn btn-g100" href="/contact/#photo">사진으로 상담</Link>
-      </div>
-    </main>
-  </PublicShell>;
+  const info = localityInfo(result);
+  const candidates = [
+    ...sameGroupNeighborhoods(region.regionId, local?.name || '').map(p => ({ name: p.name, href: neighborhoodPath(cityPath, p.name) })),
+    ...legalPlaces(region.label).filter(p => p.slug !== slug && (
+      legal ? p.admins.some(admin => legal.admins.includes(admin)) : p.admins.includes(district?.name || slug)
+    )).map(p => ({ name: p.name, href: neighborhoodPath(cityPath, p.slug) })),
+    ...publicRecords().filter(p => p.path.startsWith(cityPath) && p.path.split('/').length === 4)
+      .map(p => ({ name: p.path.split('/')[2], href: p.path })),
+  ];
+  const related = [...new Map(candidates.filter(p => p.href !== path && isPublicPath(p.href)).map(p => [p.href, p])).values()].slice(0, 6);
+  return <RegionalConsultation path={path} name={info.name} title={info.title} lead={info.lead}
+    serviceArea={`경기도 ${info.label}`} phone={pinnedPhone(region.regionId)}
+    crumbs={[{ name: '홈', path: '/' }, { name: '경기도 출장 지역', path: '/areas/gyeonggi/' }, { name: region.label, path: cityPath }, { name: info.name, path }]}
+    questions={info.questions} ids={local?.cases} referencePath={cityPath} referenceName={region.label}
+    related={related} parent={{ name: `${region.label} 전체 읍·면·동`, href: cityPath + '#neighborhoods' }} />;
 }

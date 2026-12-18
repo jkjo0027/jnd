@@ -42,7 +42,11 @@ const equipmentNotes = JSON.parse(R('src/content/part-editorial.json'));
 const pairs = JSON.parse(R('src/content/part-comparison-pairs.json'));
 const legalPlaces = new Map(Object.values(JSON.parse(R('src/content/gyeonggi-legal.json')))
   .flatMap(places => places.map(place => ['GG-legal-' + place.code, place])));
-const legalTemplates = ['src/components/LegalPlaceService.tsx', 'src/content/legal-places.ts', 'src/content/district-service.ts']
+const regionalTemplates = ['src/components/RegionalConsultation.tsx', 'src/components/LocalQuestions.tsx', 'src/app/[city]/[[...place]]/page.tsx'].map(tpl).join('');
+const regionIds = new Map(JSON.parse(R('data/registry/area-aliases.json')).baseRegions.filter(r => r.province === 'gyeonggi').map(r => [r.label, r.regionId]));
+const neighborhoods = JSON.parse(R('src/content/local-neighborhoods.json'));
+const districts = JSON.parse(R('src/content/gyeonggi-districts.json'));
+const legalTemplates = ['src/components/LegalPlaceService.tsx', 'src/components/RegionalConsultation.tsx', 'src/components/LocalQuestions.tsx', 'src/app/[city]/[[...place]]/page.tsx', 'src/content/legal-places.ts', 'src/content/district-service.ts']
   .map(file => tpl(file).replaceAll('\r\n', '\n'));
 const sourceFor = (r) => {
   const legal = legalPlaces.get(r.pageId);
@@ -66,11 +70,19 @@ const sourceFor = (r) => {
   }
   if (r.path === '/handbook/') return JSON.stringify({ handbook, handbookGroups }) + tpl('src/app/handbook/page.tsx');
   if (r.type === 'core' && r.pageId === 'C-home') return src.data + tpl('src/app/page.tsx') + tpl('src/components/home/Sections.tsx');
+  if (r.path === '/areas/seoul/' || r.path === '/areas/gyeonggi/') return r.path + tpl('src/app/areas/[province]/page.tsx') + tpl('src/lib/area-directory.ts');
   if (r.type === 'core' || r.type === 'part') return block(src.services, 'pageId', r.pageId) + tpl('src/app/services/[id]/page.tsx');
-  if (r.type === 'region-service') return block(src.regions, 'pageId', r.pageId) + GEN + regionalNotes + r.pageId + tpl('src/components/RegionPage.tsx');
+  if (r.type === 'region-service') return block(src.regions, 'pageId', r.pageId) + GEN + regionalNotes + r.pageId + tpl('src/components/RegionPage.tsx') + regionalTemplates;
+  if (r.type === 'local-area') {
+    const [, city, locality] = r.path.split('/');
+    const rid = regionIds.get(city);
+    const neighborhood = neighborhoods[rid]?.find(p => p.name === locality);
+    const district = districts[rid]?.places.find(p => p.name === locality);
+    return JSON.stringify([r.path, neighborhood, district]) + regionalTemplates;
+  }
   if (r.type === 'guide') return block(src.guides, 'id', r.pageId.toLowerCase()) + GEN + tpl('src/components/GuidePage.tsx');
   if (r.type === 'case') return block(src.data, 'id', r.pageId.replace('CASE-', '')) + tpl('src/app/cases/[id]/page.tsx');
-  if (r.type === 'hub') return tpl(`src/app${r.path}page.tsx`) + (r.path === '/areas/' ? src.data + tpl('src/components/AreaBrowser.tsx') + tpl('src/components/PriorityAreas.tsx') : r.path === '/services/' ? src.data : '');
+  if (r.type === 'hub') return tpl(`src/app${r.path}page.tsx`) + (r.path === '/areas/' ? src.data + tpl('src/components/AreaBrowser.tsx') + tpl('src/components/PriorityAreas.tsx') + tpl('src/lib/area-directory.ts') : r.path === '/services/' ? src.data : '');
   return tpl(`src/app${r.path}page.tsx`) + src.data;
 };
 let changed = 0;
