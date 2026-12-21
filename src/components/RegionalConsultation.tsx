@@ -49,7 +49,7 @@ export default async function RegionalConsultation({ path, name, title, lead, se
         {cases.length || references.length ? <div className="case-list-sm">
           {(cases.length ? cases : references).map(item => <CaseCardRow key={item.href} item={item} />)}
         </div> : <p className="region-empty">현재 이 지역의 공개 시공사례가 없습니다.</p>}
-        <p className="region-case-link"><Link href="/cases/">전체 시공사례 보기</Link></p>
+        <p className="region-case-link"><Link href="/cases/">전체 시공사례 보기</Link>{cases.some(item => item.kind === 'repair') && <> · <Link href="/services/repair/">자동문 수리 안내</Link></>}{cases.some(item => item.kind === 'install') && <> · <Link href="/services/install/">자동문 설치 안내</Link></>}</p>
       </section>
       <section id="neighborhoods" aria-label="다른 출장 지역">
         <h2>다른 출장 지역</h2>

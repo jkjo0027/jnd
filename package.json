@@ -29,7 +29,7 @@
     "mobile:check": "node scripts/mobile-check.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "search:dashboard": "node scripts/search-dashboard.mjs",
-    "qa": "npm run registry:validate && npm run typecheck && npm run lint && npm test && npm run seo:audit && npm run content:dupcheck && npm run content:audit && npm run mobile:check"
+    "qa": "npm run registry:validate && npm run typecheck && npm run lint && npm test && npm run seo:audit && npm run content:dupcheck && npm run content:audit -- --write-ledger false && npm run mobile:check"
   },
   "dependencies": {
     "@netlify/blobs": "11.1.7",

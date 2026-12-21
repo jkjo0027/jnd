@@ -5,12 +5,13 @@
 // 사용: ADMIN_ID=owner ADMIN_PW=... EDITOR_ID=staff EDITOR_PW=... node scripts/publish-acceptance.mjs --base http://127.0.0.1:3000
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const sharp = require('sharp');
 const args = process.argv.slice(2); const opt = {}; for (let i = 0; i < args.length; i++) if (args[i].startsWith('--')) opt[args[i].slice(2)] = args[++i];
 const BASE = (opt.base || 'http://127.0.0.1:3000').replace(/\/$/, '');
-const ROOT = path.resolve(path.dirname(import.meta.url.replace('file://', '')), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ADMIN = { id: process.env.ADMIN_ID || 'owner', pw: process.env.ADMIN_PW || 'test-pass-1234' };
 const EDITOR = { id: process.env.EDITOR_ID || 'staff', pw: process.env.EDITOR_PW || 'test-pass-1234' };
 const results = []; const t0 = Date.now();

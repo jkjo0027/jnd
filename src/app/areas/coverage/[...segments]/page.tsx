@@ -6,6 +6,8 @@ import { coverageAreaByPath } from '@/lib/coverage-areas';
 import { cityLink, guLink, placeLink } from '@/lib/links';
 import { MAIN_PHONE } from '@/lib/site';
 import { pageMeta } from '@/lib/seo';
+import { priorityLocalities } from '@/lib/priority-localities';
+import { isPublicPath } from '@/lib/registry';
 import { SEOUL_GU_RID } from '@/content/site-data';
 
 type Params = { segments: string[] };
@@ -20,6 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const area = resolve((await params).segments);
   if (!area) return {};
   const { title, lead } = info(area);
+  if (isPublicPath(area.path)) return pageMeta({ title, description: lead, path: area.path });
   // These consultation routes are available to visitors while only approved registry pages are indexed.
   return { ...pageMeta({ title, description: lead, path: area.path, noindex: true }), robots: { index: false, follow: true } };
 }
@@ -32,16 +35,17 @@ export default async function CoveragePage({ params }: { params: Promise<Params>
   if (path !== cityPath) crumbs.push({name:city.c,path:cityPath});
   if (place && groupPath && groupPath !== cityPath && groupPath !== path) crumbs.push({name:group!,path:groupPath});
   crumbs.push({name,path});
-  const related = city.gus.flatMap(g => {
+  const official = !place && group ? Object.entries(priorityLocalities(city.c.replace(/시$/u, ''))).filter(([, value]) => value.gu === group).map(([name]) => ({ name, href: placeLink(city, group, name).href })) : [];
+  const related = [...new Map([...official, ...city.gus.flatMap(g => {
     if (group && g.g !== group) return [];
     const gu = g.g === '전체' ? [] : [{name:g.g,href:guLink(city,g.g).href}];
     return [...gu, ...g.d.map(name => ({name,href:placeLink(city,g.g,name).href}))];
-  }).filter(link => link.href !== path);
+  })].filter(link => link.href !== path).map(link => [link.href, link])).values()];
   const parent = place || group ? { name: city.c + ' 전체 출장 지역', href: cityLink(city).href } : undefined;
   const phone = city.regionId ? pinnedPhone(city.regionId) : city.p === '서울' && group && SEOUL_GU_RID[group]
     ? pinnedPhone(SEOUL_GU_RID[group]) : MAIN_PHONE;
   return <RegionalConsultation path={path} name={name} title={title} lead={lead} serviceArea={title.replace(' 자동문 수리·설치','')}
-    phone={phone} crumbs={crumbs} questions={consultationQuestions(name)}
+    phone={phone} crumbs={crumbs} questions={consultationQuestions(name, undefined, official.length ? `${name} 관할 ${official.filter(link => isPublicPath(link.href)).slice(0, 5).map(link => link.name).join('·')} 등을 포함한 지역의 출장 상담을 받습니다. 아래 지역별 안내에서 위치와 관련 작업 사례를 확인해 주세요.` : undefined)}
     referencePath={cityPath} referenceName={city.c}
     related={related} parent={parent} />;
 }

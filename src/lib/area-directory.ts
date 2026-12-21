@@ -43,6 +43,10 @@ function gyeonggiEntries(): AreaEntry[] {
         if (!places.has(href)) places.set(href, { name, href, group: group.g === '전체' ? '읍·면·동' : group.g });
       }
     }
+    for (const group of city?.gus ?? []) {
+      const href = guLink(city!, group.g).href;
+      if (group.g.endsWith('구') && isPublicPath(href) && !places.has(href)) places.set(href, { name: group.g, href, group: group.g });
+    }
     const groups = [...new Set([...places.values()].map(place => place.group))].map(name => ({
       name, places: [...places.values()].filter(place => place.group === name),
     }));

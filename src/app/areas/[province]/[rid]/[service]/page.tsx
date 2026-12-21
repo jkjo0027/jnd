@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: {
             ? '용산 자동문 모터 교체 | 구동부 진단과 출장 상담' : g.title, description: g.description,
             descriptionContext: [g.lead, g.region.access, ...g.sections.flatMap(s => s.paras ?? [])], path: g.path }) : {};
     const a = (await liveByPath(`/areas/${province}/${rid}/${service}/`));
-    return a ? pageMeta({ title: a.seoTitle || `${a.title} | 제이앤디시스템`, description: a.seoDesc || a.summary, path: a.path }) : {};
+    return a ? pageMeta({ title: a.seoTitle || a.title, description: a.seoDesc || a.summary, path: a.path, authored: true, explicitDescription: !!a.seoDesc }) : {};
 }
 export default async function RegionRoute({ params }: {
     params: Promise<{

@@ -1,0 +1,1463 @@
+{
+  "source": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000052&nttId=130674",
+  "asOf": "2026-10-26",
+  "cities": {
+    "평택": {
+      "가재동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "송탄동"
+        ]
+      },
+      "고덕1동": {
+        "gu": "",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "고덕2동": {
+        "gu": "",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "고덕동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "고덕1동",
+          "고덕2동"
+        ]
+      },
+      "고덕면": {
+        "gu": "",
+        "admin": true,
+        "legal": true,
+        "admins": []
+      },
+      "군문동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "원평동"
+        ]
+      },
+      "도일동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "송탄동"
+        ]
+      },
+      "독곡동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "송북동"
+        ]
+      },
+      "동삭동": {
+        "gu": "",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "동삭동",
+          "세교동"
+        ]
+      },
+      "모곡동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "송탄동"
+        ]
+      },
+      "비전1동": {
+        "gu": "",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "비전2동": {
+        "gu": "",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "비전동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "동삭동",
+          "비전1동",
+          "비전2동",
+          "통복동"
+        ]
+      },
+      "서정동": {
+        "gu": "",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "서정동",
+          "중앙동"
+        ]
+      },
+      "서탄면": {
+        "gu": "",
+        "admin": true,
+        "legal": true,
+        "admins": []
+      },
+      "세교동": {
+        "gu": "",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "동삭동",
+          "세교동"
+        ]
+      },
+      "소사동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "비전2동"
+        ]
+      },
+      "송북동": {
+        "gu": "",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "송탄동": {
+        "gu": "",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "신대동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "세교동",
+          "원평동"
+        ]
+      },
+      "신장1동": {
+        "gu": "",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "신장2동": {
+        "gu": "",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "신장동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "송북동",
+          "신장1동",
+          "신장2동",
+          "지산동"
+        ]
+      },
+      "신평동": {
+        "gu": "",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "안중읍": {
+        "gu": "",
+        "admin": true,
+        "legal": true,
+        "admins": []
+      },
+      "오성면": {
+        "gu": "",
+        "admin": true,
+        "legal": true,
+        "admins": []
+      },
+      "용이동": {
+        "gu": "",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "비전2동",
+          "용이동"
+        ]
+      },
+      "원평동": {
+        "gu": "",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "월곡동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "비전1동"
+        ]
+      },
+      "유천동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "신평동"
+        ]
+      },
+      "이충동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "중앙동"
+        ]
+      },
+      "장당동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "중앙동"
+        ]
+      },
+      "장안동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "송탄동"
+        ]
+      },
+      "죽백동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "비전1동"
+        ]
+      },
+      "중앙동": {
+        "gu": "",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "지산동": {
+        "gu": "",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "송북동",
+          "지산동"
+        ]
+      },
+      "지제동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "세교동"
+        ]
+      },
+      "진위면": {
+        "gu": "",
+        "admin": true,
+        "legal": true,
+        "admins": []
+      },
+      "청룡동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "비전1동"
+        ]
+      },
+      "청북읍": {
+        "gu": "",
+        "admin": true,
+        "legal": true,
+        "admins": []
+      },
+      "칠괴동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "송탄동"
+        ]
+      },
+      "칠원동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "동삭동",
+          "송탄동"
+        ]
+      },
+      "통복동": {
+        "gu": "",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "원평동",
+          "통복동"
+        ]
+      },
+      "팽성읍": {
+        "gu": "",
+        "admin": true,
+        "legal": true,
+        "admins": []
+      },
+      "평택동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "신평동",
+          "원평동"
+        ]
+      },
+      "포승읍": {
+        "gu": "",
+        "admin": true,
+        "legal": true,
+        "admins": []
+      },
+      "합정동": {
+        "gu": "",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "신평동"
+        ]
+      },
+      "현덕면": {
+        "gu": "",
+        "admin": true,
+        "legal": true,
+        "admins": []
+      }
+    },
+    "용인": {
+      "고기동": {
+        "gu": "수지구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "동천동"
+        ]
+      },
+      "고림동": {
+        "gu": "처인구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "유림2동"
+        ]
+      },
+      "고매동": {
+        "gu": "기흥구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "기흥동"
+        ]
+      },
+      "공세동": {
+        "gu": "기흥구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "기흥동"
+        ]
+      },
+      "구갈동": {
+        "gu": "기흥구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "구갈동"
+        ]
+      },
+      "구성동": {
+        "gu": "기흥구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "기흥동": {
+        "gu": "기흥구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "김량장동": {
+        "gu": "처인구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "중앙동"
+        ]
+      },
+      "남동": {
+        "gu": "처인구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "중앙동"
+        ]
+      },
+      "남사읍": {
+        "gu": "처인구",
+        "admin": true,
+        "legal": true,
+        "admins": []
+      },
+      "농서동": {
+        "gu": "기흥구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "서농동"
+        ]
+      },
+      "동백1동": {
+        "gu": "기흥구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "동백2동": {
+        "gu": "기흥구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "동백3동": {
+        "gu": "기흥구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "동백동": {
+        "gu": "기흥구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "동백1동",
+          "동백3동"
+        ]
+      },
+      "동부동": {
+        "gu": "처인구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "동천동": {
+        "gu": "수지구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "동천동"
+        ]
+      },
+      "마북동": {
+        "gu": "기흥구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "마북동"
+        ]
+      },
+      "마평동": {
+        "gu": "처인구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "동부동"
+        ]
+      },
+      "모현읍": {
+        "gu": "처인구",
+        "admin": true,
+        "legal": true,
+        "admins": []
+      },
+      "백암면": {
+        "gu": "처인구",
+        "admin": true,
+        "legal": true,
+        "admins": []
+      },
+      "보라동": {
+        "gu": "기흥구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "보라동"
+        ]
+      },
+      "보정동": {
+        "gu": "기흥구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "보정동"
+        ]
+      },
+      "삼가동": {
+        "gu": "처인구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "삼가동"
+        ]
+      },
+      "상갈동": {
+        "gu": "기흥구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "상갈동"
+        ]
+      },
+      "상하동": {
+        "gu": "기흥구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "상하동"
+        ]
+      },
+      "상현1동": {
+        "gu": "수지구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "상현2동": {
+        "gu": "수지구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "상현3동": {
+        "gu": "수지구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "상현동": {
+        "gu": "수지구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "상현1동",
+          "상현2동",
+          "상현3동"
+        ]
+      },
+      "서농동": {
+        "gu": "기흥구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "서천동": {
+        "gu": "기흥구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "서농동"
+        ]
+      },
+      "성복동": {
+        "gu": "수지구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "성복동"
+        ]
+      },
+      "신갈동": {
+        "gu": "기흥구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "신갈동"
+        ]
+      },
+      "신봉동": {
+        "gu": "수지구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "신봉동"
+        ]
+      },
+      "양지읍": {
+        "gu": "처인구",
+        "admin": true,
+        "legal": true,
+        "admins": []
+      },
+      "언남동": {
+        "gu": "기흥구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "구성동"
+        ]
+      },
+      "역북동": {
+        "gu": "처인구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "역북동"
+        ]
+      },
+      "영덕1동": {
+        "gu": "기흥구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "영덕2동": {
+        "gu": "기흥구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "영덕동": {
+        "gu": "기흥구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "영덕1동",
+          "영덕2동"
+        ]
+      },
+      "운학동": {
+        "gu": "처인구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "동부동"
+        ]
+      },
+      "원삼면": {
+        "gu": "처인구",
+        "admin": true,
+        "legal": true,
+        "admins": []
+      },
+      "유림1동": {
+        "gu": "처인구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "유림2동": {
+        "gu": "처인구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "유방동": {
+        "gu": "처인구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "유림1동",
+          "유림2동"
+        ]
+      },
+      "이동읍": {
+        "gu": "처인구",
+        "admin": true,
+        "legal": true,
+        "admins": []
+      },
+      "죽전1동": {
+        "gu": "수지구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "죽전2동": {
+        "gu": "수지구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "죽전3동": {
+        "gu": "수지구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "죽전동": {
+        "gu": "수지구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "죽전1동",
+          "죽전2동",
+          "죽전3동"
+        ]
+      },
+      "중동": {
+        "gu": "기흥구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "동백2동",
+          "동백3동"
+        ]
+      },
+      "중앙동": {
+        "gu": "처인구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "지곡동": {
+        "gu": "기흥구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "보라동"
+        ]
+      },
+      "청덕동": {
+        "gu": "기흥구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "구성동"
+        ]
+      },
+      "포곡읍": {
+        "gu": "처인구",
+        "admin": true,
+        "legal": true,
+        "admins": []
+      },
+      "풍덕천1동": {
+        "gu": "수지구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "풍덕천2동": {
+        "gu": "수지구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "풍덕천동": {
+        "gu": "수지구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "풍덕천1동",
+          "풍덕천2동"
+        ]
+      },
+      "하갈동": {
+        "gu": "기흥구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "영덕2동"
+        ]
+      },
+      "해곡동": {
+        "gu": "처인구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "동부동"
+        ]
+      },
+      "호동": {
+        "gu": "처인구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "동부동"
+        ]
+      }
+    },
+    "수원": {
+      "고등동": {
+        "gu": "팔달구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "고등동"
+        ]
+      },
+      "고색동": {
+        "gu": "권선구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "평동"
+        ]
+      },
+      "곡반정동": {
+        "gu": "권선구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "곡선동"
+        ]
+      },
+      "곡선동": {
+        "gu": "권선구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "광교1동": {
+        "gu": "영통구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "광교2동": {
+        "gu": "영통구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "교동": {
+        "gu": "팔달구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "매교동"
+        ]
+      },
+      "구운동": {
+        "gu": "권선구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "구운동"
+        ]
+      },
+      "구천동": {
+        "gu": "팔달구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "행궁동"
+        ]
+      },
+      "권선1동": {
+        "gu": "권선구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "권선2동": {
+        "gu": "권선구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "권선동": {
+        "gu": "권선구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "곡선동",
+          "권선1동",
+          "권선2동"
+        ]
+      },
+      "금곡동": {
+        "gu": "권선구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "금곡동"
+        ]
+      },
+      "남수동": {
+        "gu": "팔달구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "행궁동"
+        ]
+      },
+      "남창동": {
+        "gu": "팔달구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "행궁동"
+        ]
+      },
+      "당수동": {
+        "gu": "권선구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "입북동"
+        ]
+      },
+      "대황교동": {
+        "gu": "권선구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "곡선동"
+        ]
+      },
+      "망포1동": {
+        "gu": "영통구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "망포2동": {
+        "gu": "영통구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "망포동": {
+        "gu": "영통구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "망포1동",
+          "망포2동",
+          "영통2동"
+        ]
+      },
+      "매교동": {
+        "gu": "팔달구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "매교동"
+        ]
+      },
+      "매산동": {
+        "gu": "팔달구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "매산로1가": {
+        "gu": "팔달구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "매산동"
+        ]
+      },
+      "매산로2가": {
+        "gu": "팔달구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "매산동"
+        ]
+      },
+      "매산로3가": {
+        "gu": "팔달구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "매산동"
+        ]
+      },
+      "매탄1동": {
+        "gu": "영통구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "매탄2동": {
+        "gu": "영통구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "매탄3동": {
+        "gu": "영통구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "매탄4동": {
+        "gu": "영통구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "매탄동": {
+        "gu": "영통구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "매탄1동",
+          "매탄2동",
+          "매탄3동",
+          "매탄4동"
+        ]
+      },
+      "매향동": {
+        "gu": "팔달구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "행궁동"
+        ]
+      },
+      "북수동": {
+        "gu": "팔달구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "행궁동"
+        ]
+      },
+      "상광교동": {
+        "gu": "장안구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "연무동"
+        ]
+      },
+      "서둔동": {
+        "gu": "권선구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "서둔동"
+        ]
+      },
+      "세류1동": {
+        "gu": "권선구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "세류2동": {
+        "gu": "권선구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "세류3동": {
+        "gu": "권선구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "세류동": {
+        "gu": "권선구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "세류1동",
+          "세류2동",
+          "세류3동"
+        ]
+      },
+      "송죽동": {
+        "gu": "장안구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "송죽동"
+        ]
+      },
+      "신동": {
+        "gu": "영통구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "영통2동"
+        ]
+      },
+      "신풍동": {
+        "gu": "팔달구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "행궁동"
+        ]
+      },
+      "연무동": {
+        "gu": "장안구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "연무동"
+        ]
+      },
+      "영동": {
+        "gu": "팔달구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "행궁동"
+        ]
+      },
+      "영통1동": {
+        "gu": "영통구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "영통2동": {
+        "gu": "영통구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "영통3동": {
+        "gu": "영통구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "영통동": {
+        "gu": "영통구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "영통1동",
+          "영통2동",
+          "영통3동"
+        ]
+      },
+      "영화동": {
+        "gu": "장안구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "영화동"
+        ]
+      },
+      "오목천동": {
+        "gu": "권선구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "평동"
+        ]
+      },
+      "우만1동": {
+        "gu": "팔달구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "우만2동": {
+        "gu": "팔달구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "우만동": {
+        "gu": "팔달구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "우만1동",
+          "우만2동"
+        ]
+      },
+      "원천동": {
+        "gu": "영통구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "원천동"
+        ]
+      },
+      "율전동": {
+        "gu": "장안구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "율천동"
+        ]
+      },
+      "율천동": {
+        "gu": "장안구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "이목동": {
+        "gu": "장안구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "파장동"
+        ]
+      },
+      "이의동": {
+        "gu": "영통구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "광교1동"
+        ]
+      },
+      "인계동": {
+        "gu": "팔달구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "인계동"
+        ]
+      },
+      "입북동": {
+        "gu": "권선구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "입북동"
+        ]
+      },
+      "장안동": {
+        "gu": "팔달구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "행궁동"
+        ]
+      },
+      "장지동": {
+        "gu": "권선구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "세류2동"
+        ]
+      },
+      "정자1동": {
+        "gu": "장안구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "정자2동": {
+        "gu": "장안구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "정자3동": {
+        "gu": "장안구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "정자동": {
+        "gu": "장안구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "정자1동",
+          "정자2동",
+          "정자3동"
+        ]
+      },
+      "조원1동": {
+        "gu": "장안구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "조원2동": {
+        "gu": "장안구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "조원동": {
+        "gu": "장안구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "조원1동",
+          "조원2동"
+        ]
+      },
+      "중동": {
+        "gu": "팔달구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "행궁동"
+        ]
+      },
+      "지동": {
+        "gu": "팔달구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "지동"
+        ]
+      },
+      "천천동": {
+        "gu": "장안구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "율천동",
+          "정자3동"
+        ]
+      },
+      "탑동": {
+        "gu": "권선구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "서둔동"
+        ]
+      },
+      "파장동": {
+        "gu": "장안구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "파장동"
+        ]
+      },
+      "팔달로1가": {
+        "gu": "팔달구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "행궁동"
+        ]
+      },
+      "팔달로2가": {
+        "gu": "팔달구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "행궁동"
+        ]
+      },
+      "팔달로3가": {
+        "gu": "팔달구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "행궁동"
+        ]
+      },
+      "평동": {
+        "gu": "권선구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "평동"
+        ]
+      },
+      "평리동": {
+        "gu": "권선구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "평동"
+        ]
+      },
+      "하광교동": {
+        "gu": "장안구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "연무동"
+        ]
+      },
+      "하동": {
+        "gu": "영통구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "광교2동"
+        ]
+      },
+      "행궁동": {
+        "gu": "팔달구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "호매실동": {
+        "gu": "권선구",
+        "admin": true,
+        "legal": true,
+        "admins": [
+          "평동",
+          "호매실동"
+        ]
+      },
+      "화서1동": {
+        "gu": "팔달구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "화서2동": {
+        "gu": "팔달구",
+        "admin": true,
+        "legal": false,
+        "admins": []
+      },
+      "화서동": {
+        "gu": "팔달구",
+        "admin": false,
+        "legal": true,
+        "admins": [
+          "화서1동",
+          "화서2동"
+        ]
+      }
+    }
+  }
+}

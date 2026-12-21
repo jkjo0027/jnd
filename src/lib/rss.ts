@@ -9,7 +9,7 @@ import { guideEditorial } from '@/content/guide-editorial';
 import { visibleTopics } from '@/content/field-topics';
 import { topicGuidePath } from '@/lib/seo-quality-gate';
 import { branchCasePath, caseEvidenceForPage, publicBranchCases } from '@/content/branch-cases';
-import { parseBody, FIELDS } from '@/lib/content-body';
+import { parseBody, publicCaseText, publicCaseResult, FIELDS } from '@/lib/content-body';
 import { priorityFeatured, priorityRegionRecords, priorityRegions } from '@/lib/priority-regions';
 import { serpImage } from '@/lib/serp-image';
 import { contentLastmod } from '@/lib/lastmod';
@@ -167,15 +167,15 @@ export function authoredFeedItems(pages: AuthoredPage[]): FeedItem[] {
   const existing = new Set(publicRecords().map(r => r.path));
   return pages.filter(page => ['published', 'publishing', 'error'].includes(page.status)
     && /^\/(?:cases|guides|services|areas)\/[a-z0-9/-]+\/$/.test(page.path) && !existing.has(page.path)).map(page => {
-    const fields = FIELDS[page.type].filter(f => page.fields[f.key]);
-    const blocks = parseBody(page.body).map(b => b.t === 'h2' ? heading(b.text) : b.t === 'ul' ? list(b.items) : p(b.text)).join('');
+    const fields = FIELDS[page.type].map(f => ({ ...f, value: page.type === 'case' ? (f.key === 'res' ? publicCaseResult(page.fields[f.key] || '') : publicCaseText(page.fields[f.key] || '')) : page.fields[f.key] })).filter(f => f.value);
+    const blocks = parseBody(page.type === 'case' ? publicCaseText(page.body) : page.body).map(b => b.t === 'h2' ? heading(b.text) : b.t === 'ul' ? list(b.items) : p(b.text)).join('');
     const photos = page.photos.map(photo => {
       const width = Math.max(...photo.sizes);
       if (!/^[a-z0-9]{12}$/.test(photo.id) || !Number.isFinite(width) || width <= 0) return '';
-      return `<figure><img src="${abs(`/uploads/${photo.id}-${width}.webp`)}" alt="${xml(photo.alt)}"/>${photo.caption ? `<figcaption>${xml(photo.caption)}</figcaption>` : ''}</figure>`;
+      return `<figure><img src="${abs(`/uploads/${photo.id}-${width}.webp`)}" alt="${xml(photo.alt)}" ${photo.w > 0 && photo.h > 0 ? `width="${photo.w}" height="${photo.h}"` : ''}/>${photo.caption ? `<figcaption>${xml(photo.caption)}</figcaption>` : ''}</figure>`;
     }).join('');
     return { path: page.path, title: page.title, published: page.publishedAt || page.createdAt, updated: page.updatedAt,
-      html: `<article><h1>${xml(page.title)}</h1>${p(page.summary)}${fields.map(f => heading(f.label) + p(page.fields[f.key])).join('')}${blocks}${photos}</article>` };
+      html: `<article><h1>${xml(page.title)}</h1>${p(page.summary)}${fields.map(f => heading(f.label) + p(f.value)).join('')}${blocks}${photos}</article>` };
   });
 }
 
@@ -209,9 +209,11 @@ function priorityFeedItems(): FeedItem[] {
 
 export function renderRss(pages: AuthoredPage[] = [], now = Date.now()): string {
   const rssItemLimit = 100;
-  const items = [...handbookFeedItems(), ...caseFeedItems(), ...equipmentFeedItems(), ...guideFeedItems(), ...authoredFeedItems(pages), ...priorityFeedItems(), ...topicFeedItems(now)]
+  const authored = authoredFeedItems(pages).filter(item => !item.published || Date.parse(item.published) <= now);
+  const authoredPaths = new Set(authored.map(item => item.path));
+  const items = [...handbookFeedItems(), ...caseFeedItems(), ...equipmentFeedItems(), ...guideFeedItems(), ...authored, ...priorityFeedItems(), ...topicFeedItems(now)]
     .filter(item => !item.published || Date.parse(item.published) <= now)
-    .sort((a, b) => date(b.updated).getTime() - date(a.updated).getTime() || a.path.localeCompare(b.path));
+    .sort((a, b) => Number(authoredPaths.has(b.path)) - Number(authoredPaths.has(a.path)) || date(b.updated).getTime() - date(a.updated).getTime() || a.path.localeCompare(b.path));
   const selected: string[] = [], seen = new Set<string>();
   let bytes = 0;
   for (const item of items) {
@@ -226,6 +228,6 @@ export function renderRss(pages: AuthoredPage[] = [], now = Date.now()): string 
     if (bytes + size > 9_000_000) break;
     seen.add(item.path); bytes += size; selected.push(entry);
   }
-  const updated = items[0] ? koreanRssDate(items[0].updated) : undefined;
+  const updated = items[0] ? koreanRssDate(new Date(Math.max(...items.map(item => date(item.updated).getTime()))).toISOString()) : undefined;
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>${xml(RSS_TITLE)}</title><link>${SITE_URL}/</link><description>자동문 설치·점검·수리와 출입구 관리에 관한 검수된 안내 및 공개 글의 본문 전체</description><language>ko-KR</language><atom:link href="${abs(RSS_PATH)}" rel="self" type="application/rss+xml"/><atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>${updated ? `<lastBuildDate>${updated}</lastBuildDate>` : ''}${selected.join('\n')}</channel></rss>\n`;
 }

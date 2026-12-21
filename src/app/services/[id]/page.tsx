@@ -22,6 +22,8 @@ import { REGIONS, type ServiceId } from '@/content/gen/compose';
 import { regionPath } from '@/lib/links';
 import { serviceJsonLd } from '@/lib/seo';
 import { faqJsonLd } from '@/seo/entity-jsonld';
+import { publishedCaseEntries } from '@/lib/server/case-directory';
+import { CaseCardRow } from '@/components/CaseCards';
 import AuthoredPageView from '@/components/AuthoredPage';
 import { liveByPath } from '@/lib/server/content';
 export const dynamicParams = true;
@@ -37,7 +39,7 @@ export async function generateMetadata({ params }: {
     const s = serviceById(id);
     if (!s) {
         const a = (await liveByPath(`/services/${id}/`));
-        return a ? pageMeta({ title: a.seoTitle || `${a.title} | 제이앤디시스템`, description: a.seoDesc || a.summary, path: a.path }) : {};
+        return a ? pageMeta({ title: a.seoTitle || a.title, description: a.seoDesc || a.summary, path: a.path, authored: true, explicitDescription: !!a.seoDesc }) : {};
     }
     return isPublicPath(s.path) ? pageMeta({ title: s.title, description: s.description,
         descriptionContext: [s.lead, ...s.decision.map(item => item.d), ...s.procedure.map(item => item.d)], path: s.path }) : {};
@@ -57,6 +59,7 @@ export default async function ServiceDetail({ params }: {
     }
     if (!isPublicPath(s.path))
         notFound();
+    const authoredCases = (await publishedCaseEntries()).filter(item => s.id === 'repair' || s.id === 'install' ? item.kind === s.id : item.service === s.id || !!item.serviceIds?.includes(s.id));
     const cases = publicCases().filter((c) => s.caseIds.includes(c.id));
     const fieldExamples = caseEvidenceForPage(s.path);
     const guides = ALL_GUIDES.filter((g) => s.guideIds.includes(g.id) && isPublicPath(g.path));
@@ -139,7 +142,8 @@ export default async function ServiceDetail({ params }: {
         <h2>기다리는 동안 안전하게</h2>
         <p className="lede" style={{ fontSize: 'var(--fs-b)' }}>{SAFETY[hs % SAFETY.length]}</p>
         <h2>{card ? card.t : s.h1} 시공사례</h2>
-        {cases.length ? (<div className="case-list-sm">
+        {cases.length || authoredCases.length ? (<div className="case-list-sm">
+            {authoredCases.map(item => <CaseCardRow key={item.href} item={item} />)}
             {cases.map((c) => (<Link key={c.id} href={`/cases/${c.id}/`} className="case-sm">
                 <span className="th"><img src={c.img} alt={`${c.place} ${c.title}`} loading="lazy" width={800} height={600} className="img-cover"/></span>
                 <span className="tx"><span className="k" style={{ display: 'block' }}>{c.place}</span><span className="t" style={{ display: 'block' }}>{c.title}</span></span>

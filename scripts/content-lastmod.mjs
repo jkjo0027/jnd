@@ -73,6 +73,7 @@ const sourceFor = (r) => {
   if (r.path === '/areas/seoul/' || r.path === '/areas/gyeonggi/') return r.path + tpl('src/app/areas/[province]/page.tsx') + tpl('src/lib/area-directory.ts');
   if (r.type === 'core' || r.type === 'part') return block(src.services, 'pageId', r.pageId) + tpl('src/app/services/[id]/page.tsx');
   if (r.type === 'region-service') return block(src.regions, 'pageId', r.pageId) + GEN + regionalNotes + r.pageId + tpl('src/components/RegionPage.tsx') + regionalTemplates;
+  if (r.path.startsWith('/areas/coverage/')) return r.path + tpl('src/app/areas/coverage/[...segments]/page.tsx') + tpl('src/content/priority-localities.json') + tpl('src/components/RegionalConsultation.tsx');
   if (r.type === 'local-area') {
     const [, city, locality] = r.path.split('/');
     const rid = regionIds.get(city);

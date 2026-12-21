@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest, after } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { currentUser, can } from '@/lib/server/auth';
+import { authoredCaseEntry } from '@/lib/server/case-directory';
 import { authoredCaseLocation } from '@/lib/case-regions';
 import { audit } from '@/lib/server/store';
 import { getPage, liveByPath, savePage, validatePage, setStatus, postPublishCheck, postUnpublishCheck, listSnapshots, restoreSnapshot, deleteDraft, findSimilar, snapshot, type AuthoredPage } from '@/lib/server/content';
@@ -16,12 +17,14 @@ const revalidateFor = (paths: string[]) => { for (const p of new Set(paths)) {
     catch { }
 } };
 function invalidatePublication(page: AuthoredPage, previous?: AuthoredPage | null) {
-    const paths = [page.path, page.hub, '/sitemap.xml', '/rss.xml', '/cases/', '/guides/', '/services/', '/areas/seoul/', '/areas/gyeonggi/'];
+    const paths = [page.path, page.hub, '/sitemap.xml', '/rss.xml', '/sitemap-guides.xml', '/sitemap-services.xml', '/sitemap-areas.xml', '/cases/', '/guides/', '/services/', '/areas/seoul/', '/areas/gyeonggi/'];
     if (page.type === 'case') {
         paths.push('/', '/cases/', '/sitemap-cases.xml', '/sitemap-priority-regions.xml');
         for (const entry of [page, previous]) {
             if (!entry) continue;
             const { areaHref, placePath, parentPaths } = authoredCaseLocation(entry);
+            const item = authoredCaseEntry(entry);
+            paths.push(...(item.serviceIds ?? []).map(id => `/services/${id}/`));
             for (const path of [entry.hub, areaHref, placePath, ...(parentPaths ?? [])]) {
                 if (path) paths.push(path.split('#')[0]);
             }

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
 import { CaseCardRow } from '@/components/CaseCards';
-import { caseDirectory, selectRegionalCases } from '@/lib/server/case-directory';
+import { authoredCaseEntry, caseDirectory, selectRegionalCases } from '@/lib/server/case-directory';
 import { authoredCaseLocation } from '@/lib/case-regions';
 import Breadcrumb from '@/components/Breadcrumb';
 import PublicationLine from '@/components/PublicationLine';
@@ -11,10 +11,10 @@ import { RollingPhone } from '@/components/PhoneProvider';
 import { fieldArticleJsonLd, serviceJsonLd } from '@/lib/seo';
 import { faqJsonLd, type SchemaNode } from '@/seo/entity-jsonld';
 import { abs, MAIN_PHONE } from '@/lib/site';
-import { parseBody, FIELDS, TYPE_LABEL } from '@/lib/content-body';
+import { parseBody, publicCaseText, publicCaseResult, FIELDS, TYPE_LABEL } from '@/lib/content-body';
 import { pinnedPhone } from '@/components/RegionPage';
 import { srcset, srcOf } from '@/lib/server/uploads';
-import { searchPublicPaths, type AuthoredPage as P, STATUS_LABEL } from '@/lib/server/content';
+import { exactPublicPaths, type AuthoredPage as P, STATUS_LABEL } from '@/lib/server/content';
 import { SERVICES } from '@/content/services';
 import { baseRegions } from '@/lib/registry';
 const HUB_NAME: Record<string, string> = { '/cases/': '시공사례', '/guides/': '증상 가이드', '/services/': '서비스', '/areas/seoul/': '서울', '/areas/gyeonggi/': '경기' };
@@ -49,21 +49,24 @@ export default async function AuthoredPageView({ p, draft = false }: {
     const region = p.region ? baseRegions.find((b) => b.regionId === p.region!.rid) : null;
     const svc = p.service ? SERVICES.find((s) => s.id === p.service) : null;
     const pinned = p.type === 'region' && p.region ? pinnedPhone(p.region.rid) : null;
-    const related = (await Promise.all(p.related.map(async (r) => (await searchPublicPaths(r, 1)).find((x) => x.path === r)))).filter(Boolean) as {
-        path: string;
-        label: string;
-    }[];
     const casePlace = p.type === 'case' && !draft ? authoredCaseLocation(p) : null;
-    const nearbyCases = casePlace?.areaHref
-      ? selectRegionalCases(await caseDirectory(), { path: casePlace.placePath || casePlace.areaHref })
-        .filter(item => item.href !== p.path && !p.related.includes(item.href)).slice(0, 3)
-      : [];
-    const crumbs = [{ name: '홈', path: '/' }, ...(p.hub.startsWith('/areas/') ? [{ name: '출장 지역', path: '/areas/' }] : []), { name: HUB_NAME[p.hub] || p.hub, path: p.hub }, { name: p.title, path: p.path }];
+    const entry = p.type === 'case' ? authoredCaseEntry(p) : null;
+    const related = await exactPublicPaths([...p.related, ...(entry?.serviceIds ?? []).map(id => `/services/${id}/`)]);
+    const directory = casePlace?.areaHref ? await caseDirectory() : [];
+    const localCases = casePlace?.areaHref ? selectRegionalCases(directory, { path: casePlace.placePath || casePlace.areaHref }) : [];
+    const cityCases = casePlace?.areaHref ? selectRegionalCases(directory, { path: casePlace.areaHref }) : [];
+    const nearbyCases = [...new Map([...localCases, ...cityCases].map(item => [item.href, item])).values()]
+      .filter(item => item.href !== p.path && !p.related.includes(item.href)).slice(0, 3);
+    const regionLinks = casePlace?.areaHref ? [...new Set([casePlace.areaHref, ...(casePlace.parentPaths ?? []), casePlace.placePath].filter((path): path is string => !!path))] : [];
+    const regionNames = await exactPublicPaths(regionLinks);
+    const caseFields = [['증상', 'sym', 'circle-alert'], ['확인한 원인', 'check', 'search'], ['실제 조치', 'act', 'wrench'], ['작동 확인 결과', 'res', 'circle-check']]
+      .map(([label, field, icon]) => ({ label, field, icon, value: field === 'res' ? publicCaseResult(p.fields[field] || '') : publicCaseText(p.fields[field] || '') })).filter(item => item.value);
+    const crumbs = [{ name: '홈', path: '/' }, ...(p.hub.startsWith('/areas/') ? [{ name: '출장 지역', path: '/areas/' }] : []), { name: HUB_NAME[p.hub] || regionNames.find(item => item.path === p.hub)?.label || p.hub, path: p.hub }, { name: p.title, path: p.path }];
     const ld: SchemaNode[] = [];
     const article = p.type === 'case' || p.type === 'guide';
     if (article && !draft) ld.push(fieldArticleJsonLd({ path: p.path, headline: p.title, description: p.summary,
       section: p.type === 'case' ? '자동문 시공사례' : '자동문 증상 가이드', image: cover ? srcOf(cover, 1600) : undefined,
-      publishedAt: p.publishedAt ?? undefined, modifiedAt: p.updatedAt }));
+      publishedAt: p.publishedAt ?? undefined, modifiedAt: p.updatedAt, location: casePlace?.areaHref ? [casePlace.area, casePlace.placePath?.split('/').filter(Boolean).at(-1)].filter(Boolean).join(' ') : undefined, about: entry?.topic }));
     if (p.type === 'service') ld.push(serviceJsonLd({ path: p.path, h1: p.title, lead: p.summary }));
     if (p.type === 'guide' && p.fields.answer)
         ld.push(...faqJsonLd([{ q: p.title, a: p.fields.answer }]));
@@ -87,7 +90,7 @@ export default async function AuthoredPageView({ p, draft = false }: {
             {cover.caption && <figcaption>{cover.caption}</figcaption>}
           </figure>}
         {p.type === 'case' && (<ol className="steps4">
-            {[['증상', 'sym', 'circle-alert'], ['확인한 원인', 'check', 'search'], ['실제 조치', 'act', 'wrench'], ['작동 확인 결과', 'res', 'circle-check']].map(([k, f, icon], i) => (<li key={f}><span className="ic"><Icon name={icon}/></span><div><p className="kk">0{i + 1} {k}</p><p className="v">{p.fields[f]}</p></div></li>))}
+            {caseFields.map(({ label, field, icon, value }, i) => (<li key={field}><span className="ic"><Icon name={icon}/></span><div><p className="kk">0{i + 1} {label}</p><p className="v">{value}</p></div></li>))}
           </ol>)}
         {p.type === 'guide' && (<>
             <h2>바로 답하면</h2><p className="b">{p.fields.answer}</p>
@@ -103,7 +106,7 @@ export default async function AuthoredPageView({ p, draft = false }: {
             <h2>실제 출장 범위</h2><p className="b">{p.fields.coverage}</p>
             <h2>이 지역 작업 근거</h2><ul className="b">{lines(p.fields.evidence).map((x) => <li key={x}>{x}</li>)}</ul>
           </>)}
-        <Body src={p.body}/>
+        <Body src={p.type === 'case' ? publicCaseText(p.body) : p.body}/>
         <Photos photos={p.photos} coverId={cover?.id}/>
         {p.type === 'service' && (<>
             <h2>견적에 영향을 주는 조건</h2><ul className="b">{lines(p.fields.quote).map((x) => <li key={x}>{x}</li>)}</ul>
@@ -120,7 +123,7 @@ export default async function AuthoredPageView({ p, draft = false }: {
           {nearbyCases.length > 0 && <div className="case-list-sm">{nearbyCases.map(item => <CaseCardRow key={item.href} item={item} />)}</div>}
           <div className="related">
             <Link href={`/cases/#case-area-${casePlace.area}`}>{casePlace.area} 시공사례 목록<Icon name="arrow-right" size={14}/></Link>
-            <Link href={casePlace.placePath || casePlace.areaHref}>{casePlace.area} 출장 안내<Icon name="arrow-right" size={14}/></Link>
+            {regionLinks.map(path => <Link key={path} href={path}>{path === casePlace.areaHref ? casePlace.area : decodeURI(path).split('/').filter(Boolean).at(-1)} 출장 안내<Icon name="arrow-right" size={14}/></Link>)}
           </div>
         </section>}
         {related.length > 0 && (<><h2>관련 안내</h2><div className="related">{related.map((r) => <Link key={r.path} href={r.path}>{r.label.replace(/\s\(.*\)$/, '')}<Icon name="arrow-right" size={14}/></Link>)}</div></>)}
