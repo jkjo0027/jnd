@@ -81,6 +81,7 @@ for (const location of byPath.values()) {
   if (location.parentPaths) location.parentPaths = location.parentPaths.filter(path => byPath.has(path));
 }
 
+const parentLocations = new Set([...byPath.values()].flatMap(location => location.parentPaths ?? []));
 export const isCaseLocation = (path: string) => byPath.has(path);
 export function caseLocationOptions() {
   return cities.map(city => ({
@@ -104,12 +105,10 @@ export function authoredCaseLocation(page: {
   summary?: string; body?: string; related?: string[];
 }): CaseLocation {
   const assigned = page.caseArea ? byPath.get(page.caseArea) : undefined;
-  const groupAssigned = assigned?.placePath && [...byPath.values()].some(location => location.parentPaths?.includes(assigned.placePath!));
-  if (assigned?.placePath && !groupAssigned) return assigned;
   const linked = page.hub ? byPath.get(page.hub) : undefined;
-  if (!assigned && linked?.placePath) return linked;
   const recorded = page.region ? caseRegionLocation(page.region.rid) : undefined;
-  if (!assigned && recorded?.placePath) return recorded;
+  const selected = assigned ?? linked ?? (recorded?.areaHref ? recorded : undefined);
+  if (selected?.placePath && !parentLocations.has(selected.placePath)) return selected;
   const sources = [`${page.keyword?.keyword ?? ''} ${page.keyword?.intent ?? ''}`, `${page.title} ${page.fields?.place ?? ''}`, `${page.summary ?? ''} ${page.body ?? ''}`].map(value => value.normalize('NFC'));
   function cityIn(words: string): CaseLocation | undefined {
     const named = [...new Set([...words.matchAll(cityPattern)].map(match => match[1].replaceAll(/\s+/gu, '')).map(name => name === '동탄' ? '화성' : name))];
@@ -122,16 +121,17 @@ export function authoredCaseLocation(page: {
   }
   const relatedLocations = (page.related ?? []).map(path => byPath.get(path)).filter((location): location is CaseLocation => !!location);
   const relatedCities = new Set(relatedLocations.map(location => location.area));
-  const city = assigned ?? linked ?? (recorded?.areaHref ? recorded : undefined) ?? sources.map(cityIn).find(Boolean)
+  const city = selected ?? sources.map(cityIn).find(Boolean)
     ?? (relatedCities.size === 1 ? relatedLocations[0] : undefined);
   if (!city) return { area: '지역 미공개' };
+  let fallback = city;
   for (const words of sources) {
     const namedCity = cityIn(words);
     if (namedCity && namedCity.area !== city.area) continue;
     const locationWords = words.replace(/서울특별시|서울시|서울(?=[가-힣]+구)/gu, '서울 ');
     const district = city.area === '서울' ? baseRegions.find(r => r.province === 'seoul' && matches(locationWords, r.name)) : undefined;
     const possible = (areaOptions.get(city.area) ?? []).filter(({ label, path }) => {
-      if (groupAssigned && path !== assigned?.placePath && !byPath.get(path)?.parentPaths?.includes(assigned!.placePath!)) return false;
+      if (fallback.placePath && parentLocations.has(fallback.placePath) && path !== fallback.placePath && !byPath.get(path)?.parentPaths?.includes(fallback.placePath)) return false;
       if (district && byPath.get(path)?.regionId !== district.regionId) return false;
       const name = label.replace(/^동탄구-/u, '');
       const prior = name === '여울동' ? '|오산동' : name === '양지읍' ? '|양지면' : '';
@@ -139,10 +139,16 @@ export function authoredCaseLocation(page: {
     }).map(({ path }) => byPath.get(path)!);
     // A named dong and its named district refer to one location, but two unrelated dongs are ambiguous.
     const specific = possible.filter(location => !possible.some(other => other.parentPaths?.includes(location.placePath!)));
-    if (specific.length === 1) return specific[0];
-    if (specific.length > 1) return city;
-    if (district) return caseRegionLocation(district.regionId);
+    if (specific.length === 1) {
+      const match = specific[0];
+      // A district keyword establishes the search area. A later title or field may establish a more precise locality within it.
+      if (!match.placePath || !parentLocations.has(match.placePath)) return match;
+      fallback = match;
+      continue;
+    }
+    if (specific.length > 1) return fallback;
+    if (district) fallback = caseRegionLocation(district.regionId);
   }
-  const relatedPlaces = [...new Set(relatedLocations.filter(location => location.area === city.area).map(location => location.placePath).filter(Boolean))];
-  return relatedPlaces.length === 1 ? byPath.get(relatedPlaces[0]!)! : city;
+  const relatedPlaces = [...new Set(relatedLocations.filter(location => location.area === city.area && (!fallback.placePath || location.parentPaths?.includes(fallback.placePath) || location.placePath === fallback.placePath)).map(location => location.placePath).filter(Boolean))];
+  return relatedPlaces.length === 1 ? byPath.get(relatedPlaces[0]!)! : fallback;
 }
