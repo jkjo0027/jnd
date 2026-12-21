@@ -17,6 +17,12 @@ for (const [rid, places] of Object.entries(JSON.parse(read('src/content/local-ne
 for (const [rid, city] of Object.entries(JSON.parse(read('src/content/gyeonggi-districts.json')))) {
   for (const d of city.places) if (!ids.has(rid.toUpperCase() + '-local-' + d.name)) ids.add(rid.toUpperCase() + '-district-' + d.code);
 }
+const official = JSON.parse(read('src/content/priority-localities.json')).cities;
+const ledger = JSON.parse(read('data/registry/publication-ledger.json')).records;
+for (const record of ledger.filter(r => /^\/areas\/coverage\/(?:용인시|수원시)\/[^/]+구\/$/u.test(r.path))) {
+  const [, , , city, district] = record.path.split('/');
+  if (Object.values(official[city.replace(/시$/u, '')] ?? {}).some(place => place.gu === district)) ids.add(record.pageId);
+}
 for (const places of Object.values(JSON.parse(read('src/content/gyeonggi-legal.json')))) {
   for (const place of places) ids.add('GG-legal-' + place.code);
 }

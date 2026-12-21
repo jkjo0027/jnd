@@ -2,18 +2,19 @@
 // 모바일 가로 넘침·터치 타깃·뷰포트 점검 (390/320px). 사용: node scripts/mobile-check.mjs --base http://127.0.0.1:3000 [--sample 24]
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 let chromium; try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require('/opt/node-tools/node_modules/playwright')); }
 const args = process.argv.slice(2); const opt = {}; for (let i = 0; i < args.length; i++) if (args[i].startsWith('--')) opt[args[i].slice(2)] = args[++i];
 const BASE = (opt.base || 'http://127.0.0.1:3000').replace(/\/$/, '');
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ledger = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/registry/publication-ledger.json'), 'utf8')).records;
 const pub = ledger.filter((r) => r.contentStatus === 'PUBLISHED' && r.indexEligibility).map((r) => r.path);
 const fixed = ['/', '/services/', '/services/repair/', '/guides/', '/guides/g01/', '/areas/', '/areas/seoul/', '/areas/gyeonggi/r53/repair/', '/areas/seoul/r01/repair/', '/contact/', '/faq/', '/about/', '/cases/'];
 const n = Number(opt.sample || 24);
 const sample = [...new Set([...fixed, ...pub.filter((_, i) => i % Math.max(1, Math.floor(pub.length / n)) === 0)])].filter((p) => pub.includes(p)).slice(0, n + fixed.length);
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined });
 const issues = []; const rows = [];
 for (const w of [390, 320]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });

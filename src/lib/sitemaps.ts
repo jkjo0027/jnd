@@ -47,7 +47,7 @@ export async function sitemapPages(group?: Group): Promise<MetadataRoute.Sitemap
     if (entries.has(url)) continue;
     entries.set(url, { group: groupFor(record.path, record.type), page: {
       url, lastModified: new Date(record.updatedAt),
-      images: [sitemapImage(record.path)].filter((src): src is string => !!src), changeFrequency: 'monthly', priority: 0.6,
+      images: [sitemapImage(record.path), ...(record.photos ?? []).flatMap(photo => photo.sizes.length ? [abs(`/uploads/${photo.id}-${Math.max(...photo.sizes)}.webp`)] : [])].filter((src): src is string => !!src), changeFrequency: 'monthly', priority: 0.6,
     } });
   }
   if (!group || group === 'guides') {
@@ -98,7 +98,7 @@ export async function prioritySitemap() {
     const place = priorityCaseLocation(page);
     if (place) caseRegions.set(page.path, place.region.name);
   }
-  const paths = [...priorityCore, ...priorityRegionRecords().map(record => record.path), ...caseRegions.keys()];
+  const paths = [...priorityCore, ...priorityRegionRecords().map(record => record.path), ...publicRecords().filter(record => record.type === 'local-area' && /^\/areas\/coverage\/(?:용인시|수원시)\/[^/]+구\/$/u.test(record.path)).map(record => record.path), ...caseRegions.keys()];
   const chosen = [...new Set<string>(paths)].sort((a, b) => priorityTier(a) - priorityTier(b));
   const entries = new Map((await sitemapPages()).map(item => [item.url, item]));
   return xmlResponse('urlset', chosen.flatMap(path => {

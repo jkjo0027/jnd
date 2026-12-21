@@ -7,6 +7,17 @@
  */
 export type Block = { t: 'h2'; text: string } | { t: 'p'; text: string } | { t: 'ul'; items: string[] };
 
+/** Remove editorial absence notices from public case copy without changing the saved record. */
+const absentResult = /(?:교체|설치|작업|수리|조치|점검)\s*후\s*[^.!?\n]{0,100}?(?:별도\s*확인\s*내용|별도의\s*작동\s*확인\s*내용|확인\s*결과)(?:은|는|이|가)?\s*(?:제공되지|기재되지|명시되지)\s*않았습니다[.]?/gu;
+export function publicCaseText(value: string): string {
+  return (value || '').replace(absentResult, '').replace(/하였으며,?\s*(?=$|\n)/gu, '하였습니다.').trim();
+}
+export function publicCaseResult(value: string): string {
+  const cleaned = publicCaseText(value);
+  // A completion-only statement is already described as work, not a verified operating result.
+  return cleaned !== value.trim() && /(?:완료|변경)하였습니다[.]?$/u.test(cleaned) && !/정상|시험|작동 확인|테스트|재발/u.test(cleaned) ? '' : cleaned;
+}
+
 export function parseBody(src: string): Block[] {
   const out: Block[] = [];
   const lines = (src || '').replace(/\r\n?/g, '\n').split('\n');
@@ -17,15 +28,15 @@ export function parseBody(src: string): Block[] {
     if (list.length) { out.push({ t: 'ul', items: list }); list = []; }
   };
   for (const raw of lines) {
-    const line = raw.trim();
+    const line = raw.trim().replace(/\*\*([^*]+)\*\*|__([^_]+)__/gu, (_match, bold, underline) => bold ?? underline).replace(/^#{3,6}\s+/u, '## ');
     if (!line) { flush(); continue; }
     if (/^##\s+/.test(line)) { flush(); out.push({ t: 'h2', text: line.replace(/^##\s+/, '').trim() }); continue; }
-    if (/^[-•·]\s+/.test(line)) { if (para.length) { out.push({ t: 'p', text: para.join(' ').trim() }); para = []; } list.push(line.replace(/^[-•·]\s+/, '').trim()); continue; }
+    if (/^[-*•·]\s+/.test(line)) { if (para.length) { out.push({ t: 'p', text: para.join(' ').trim() }); para = []; } list.push(line.replace(/^[-*•·]\s+/, '').trim()); continue; }
     if (list.length) { out.push({ t: 'ul', items: list }); list = []; }
     para.push(line);
   }
   flush();
-  return out.filter((b) => (b.t === 'ul' ? b.items.length > 0 : b.text.length > 0));
+  return out.filter((b, i) => (b.t === 'ul' ? b.items.length > 0 : b.text.length > 0) && (b.t !== 'h2' || (out[i + 1] && out[i + 1].t !== 'h2')));
 }
 
 /** 본문을 평문으로 (중복 검사·글자 수·검색 설명 초안용) */

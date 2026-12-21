@@ -5,6 +5,7 @@ import { branchCasePath, casePartGroups, publicBranchCases } from '@/content/bra
 import { gyeonggiRegionForCase } from '@/content/gyeonggi-fieldwork';
 import { partGroups } from '@/content/parts';
 import { publicCases } from '@/lib/gate';
+import { publicCaseResult } from '@/lib/content-body';
 import { authoredCaseLocation, caseRegionLocation } from '@/lib/case-regions';
 import { newestCaseFirst, registeredCase } from '@/lib/case-order';
 import { liveByType, type AuthoredPage, type CaseKind } from './content';
@@ -12,7 +13,7 @@ import { srcOf } from './uploads';
 
 export type CaseEntry = ReturnType<typeof caseRegionLocation> & ReturnType<typeof registeredCase> & {
   href: string; title: string; summary: string; result?: string; kind: CaseKind;
-  topic?: string; photo?: string; photoAlt?: string; service?: string;
+  topic?: string; serviceIds?: string[]; photo?: string; photoAlt?: string; service?: string;
 };
 
 export function authoredCaseKind(page: AuthoredPage): CaseKind {
@@ -24,20 +25,21 @@ export function authoredCaseKind(page: AuthoredPage): CaseKind {
 
 const partTopics = [
   { service: 'sensor', topic: '센서', test: /센서|감지|안전빔/u },
-  { service: 'switch', topic: '스위치', test: /무선터치|스위치|누름버튼/u },
-  { service: 'keypad', topic: '번호키', test: /번호키|카드리더기|출입통제/u },
-  { service: 'motor', topic: '모터·컨트롤러', test: /모터|컨트롤러|제어기|오퍼레이터/u },
+  { service: 'switch', topic: '스위치', test: /무선터치|스위치|누름버튼|수신기/u },
+  { service: 'keypad', topic: '번호키', test: /번호키|카드리더기|리더기|출입통제/u },
+  { service: 'motor', topic: '모터·컨트롤러', test: /모터|컨트롤(?:러)?|제어기|오퍼레이터|구동기/u },
 ];
 
 export function authoredCaseEntry(page: AuthoredPage): CaseEntry {
   const photos = page.photos.filter(photo => photo.sizes.length > 0);
   const cover = photos.find(photo => photo.cover) ?? photos[0];
   const kind = authoredCaseKind(page);
-  const topic = partTopics.find(item => item.test.test(`${page.title} ${page.fields.sym ?? ''}`));
+  const topics = partTopics.filter(item => item.test.test(`${page.title} ${page.fields.act ?? ''}`));
+  const topic = topics[0] ?? partTopics.find(item => item.test.test(page.fields.sym ?? ''));
   return {
     ...authoredCaseLocation(page), id: page.id, createdAt: page.createdAt, href: page.path, title: page.title,
-    summary: page.summary, result: page.fields.res || undefined, kind,
-    topic: topic?.topic ?? (kind === 'install' ? '설치' : undefined), service: topic?.service,
+    summary: page.summary, result: publicCaseResult(page.fields.res || '') || undefined, kind,
+    topic: topic?.topic ?? (kind === 'install' ? '설치' : undefined), service: topic?.service ?? kind, serviceIds: [...new Set([kind, ...topics.map(item => item.service), ...(topic ? [topic.service] : [])])],
     photo: cover ? srcOf(cover, 480) : undefined, photoAlt: cover?.alt,
   };
 }
@@ -91,6 +93,6 @@ export function selectRegionalCases(cases: CaseEntry[], { path, rid, service, id
       && (item.placePath === path || item.areaHref === path || item.parentPaths?.includes(path)));
     if (!matches) return false;
     if (service === 'install') return item.kind === 'install';
-    return !service || service === 'repair' || item.service === service;
+    return !service || service === 'repair' || item.service === service || !!item.serviceIds?.includes(service);
   });
 }

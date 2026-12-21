@@ -26,7 +26,7 @@ const focusedSearchPages: Record<string, { title?: string; description?: string 
 
 type PreferredImage = { src: string; alt: string; width?: number; height?: number };
 
-export function pageMeta(o: { title: string; description: string; descriptionContext?: (string | undefined)[]; path: string; image?: PreferredImage; article?: boolean; dates?: PublicationDates; noindex?: boolean }): Metadata {
+export function pageMeta(o: { title: string; description: string; descriptionContext?: (string | undefined)[]; path: string; image?: PreferredImage; article?: boolean; dates?: PublicationDates; noindex?: boolean; authored?: boolean; explicitDescription?: boolean }): Metadata {
   const url = abs(o.path);
   const record = recordByPath(o.path);
   const focused = focusedSearchPages[o.path];
@@ -37,14 +37,18 @@ export function pageMeta(o: { title: string; description: string; descriptionCon
   const heading = topic.length > budget ? topic.split(/\s*[|—]\s*/u)[0] : topic;
   const boundary = heading.lastIndexOf(' ', budget + 1);
   const shortTitle = heading.length > budget ? heading.slice(0, boundary >= 20 ? boundary : budget).trimEnd() : heading;
-  const title = originalTitle.includes(MAIN_PHONE) ? originalTitle
+  const staticTitle = originalTitle.includes(MAIN_PHONE) ? originalTitle
     : o.path.startsWith('/equipment/') ? `${MAIN_PHONE} · ${originalTitle}` : `${shortTitle} · ${MAIN_PHONE}`;
+  const authoredTitle = o.title.replace(new RegExp(`(?:\\s*[·|]\\s*)?${MAIN_PHONE}`, 'gu'), '').trim().replace(/[·|\s]+$/u, '');
+  const title = o.authored ? `${authoredTitle || o.title} · ${MAIN_PHONE}` : staticTitle;
   const authored = record?.answerLead;
   const preferred = articleSnippets[o.path] ?? authored ?? focused?.description ?? searchSummaries[o.path];
   const phonePattern = new RegExp(`(?:☎\\s*|대표전화\\s*|대표번호\\s*|전화 상담\\s*|상담\\s*)?${MAIN_PHONE}`, 'gu');
   const clean = (value?: string) => value?.replace(phonePattern, '').replace(/\s+([.!?])/gu, '$1').trim();
-  const description = searchDescription(`상담 ${MAIN_PHONE}. ${clean(preferred ?? o.description) ?? ''}`,
+  const generatedDescription = searchDescription(`상담 ${MAIN_PHONE}. ${clean(preferred ?? o.description) ?? ''}`,
     ...(preferred ? [clean(o.description)] : []), ...(o.descriptionContext ?? []).map(clean));
+  const description = o.authored && o.explicitDescription && o.description.length <= 160
+    ? (generatedDescription.includes(clean(o.description) ?? '') ? generatedDescription : o.description.trim()) : generatedDescription;
   const card = serpImage(o.path);
   const fieldArticle = o.article && o.path.startsWith('/cases/');
   const cardImage = card && {
@@ -81,16 +85,21 @@ export function fieldArticleJsonLd(article: {
   publishedAt?: string;
   modifiedAt?: string;
   mentions?: string[];
+  location?: string;
+  about?: string;
 }): SchemaNode {
   const { publishedAt, modifiedAt } = publicationDates(recordByPath(article.path), article);
   const mentions = article.mentions?.filter(Boolean);
   return {
     '@type': 'Article', '@id': abs(article.path) + '#article',
     headline: article.headline, description: article.description, articleSection: article.section, inLanguage: 'ko-KR',
+    ...(/^\/(?:cases\/cs-|guides\/gd-)/u.test(article.path) ? { url: abs(article.path) } : {}),
     author: { '@id': ORGANIZATION_ID }, publisher: { '@id': ORGANIZATION_ID },
     ...(article.image ? { image: abs(article.image) } : {}),
     ...(publishedAt ? { datePublished: publishedAt } : {}),
     ...(modifiedAt ? { dateModified: modifiedAt } : {}),
+    ...(article.location ? { contentLocation: { '@type': 'Place', name: article.location } } : {}),
+    ...(article.about ? { about: { '@type': 'Thing', name: article.about } } : {}),
     ...(mentions?.length ? { mentions: mentions.map(name => ({ '@type': 'Thing', name })) } : {}),
   };
 }

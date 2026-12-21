@@ -60,12 +60,33 @@ export const hubOptions = () => [
   { path: '/cases/', label: '시공사례' }, { path: '/guides/', label: '증상 가이드' }, { path: '/services/', label: '서비스' }, { path: '/areas/seoul/', label: '서울 지역' }, { path: '/areas/gyeonggi/', label: '경기 지역' },
 ].filter((h) => isPublic(recordByPath(h.path)));
 export const isPublicPath = async (p: string) => isPublic(recordByPath(p)) || !!(await liveByPath(p));
+
+/** Accept only a canonical local path present in the approved public inventory. */
+function canonicalPublicPath(value: unknown, published: ContentState['published']): string | null {
+  if (typeof value !== 'string' || !value.startsWith('/') || /[?#\\]/u.test(value)) return null;
+  let path: string;
+  try { path = decodeURI(value).normalize('NFC'); } catch { return null; }
+  if (!/^\/(?:[a-z0-9가-힣-]+\/)*$/u.test(path)) return null;
+  return isPublic(recordByPath(path)) || Object.values(published).some(page => page.path === path) ? path : null;
+}
+const pathLabel = (path: string) => recordByPath(path)?.primaryIntent;
+export async function exactPublicPaths(paths: string[]): Promise<{ path: string; label: string }[]> {
+  const published = await livePages();
+  const live = new Map(published.map(page => [page.path, page.title]));
+  const byId = Object.fromEntries(published.map(page => [page.id, page]));
+  return [...new Set(paths.map(path => canonicalPublicPath(path, byId)))].flatMap(path => {
+    if (!path) return [];
+    const label = live.get(path) ?? (isPublic(recordByPath(path)) ? pathLabel(path) : undefined);
+    return label ? [{ path, label }] : [];
+  });
+}
 /** 연결 가능한 공개 페이지 검색 (관련 페이지 선택용) */
 export async function searchPublicPaths(q: string, limit = 20): Promise<{ path: string; label: string }[]> {
   const qq = q.trim().toLowerCase();
   const reg = publicRecords().map((r) => ({ path: r.path, label: `${r.primaryIntent} (${r.path})` }));
   const live = (await livePages()).map((p) => ({ path: p.path, label: `${p.title} (${p.path})` }));
-  return [...live, ...reg].filter((x) => !qq || x.label.toLowerCase().includes(qq) || x.path.includes(qq)).slice(0, limit);
+  return [...live, ...reg].filter((x) => !qq || x.label.toLowerCase().includes(qq) || x.path.includes(qq))
+    .sort((a, b) => Number(b.path === qq) - Number(a.path === qq)).slice(0, limit);
 }
 
 /** 경로 결정: 유형별 안정 ID. 제목을 바꿔도 발행된 경로는 유지한다 */
@@ -120,11 +141,17 @@ export async function savePage(id: string, by: string, patch: Record<string, unk
     else if (k === 'body') next.body = str(v, 40000);
     else if (k === 'seoTitle') next.seoTitle = str(v, 120).trim();
     else if (k === 'seoDesc') next.seoDesc = str(v, 300).trim();
-    else if (k === 'hub') next.hub = /^\/[a-z0-9/-]*\/$/.test(String(v)) ? String(v) : next.hub;
-    else if (k === 'related') next.related = Array.isArray(v) ? v.map(String).filter((x) => /^\/[a-z0-9/-]*\/$/.test(x)).slice(0, 12) : next.related;
+    else if (k === 'hub') {
+      const path = canonicalPublicPath(v, data.published);
+      if (path && (hubOptions().some(h => h.path === path) || (p.type === 'case' && isCaseLocation(path)))) next.hub = path;
+    }
+    else if (k === 'related') next.related = Array.isArray(v) ? [...new Set(v.map(x => canonicalPublicPath(x, data.published)).filter((x): x is string => !!x && x !== p.path))].slice(0, 12) : next.related;
     else if (k === 'keyword') next.keyword = v && typeof v === 'object' ? { id: str((v as Record<string, unknown>).id, 10), keyword: str((v as Record<string, unknown>).keyword, 80), intent: str((v as Record<string, unknown>).intent, 80) } : null;
     else if (k === 'showMeta') next.showMeta = !!v;
-    else if (k === 'caseArea' && p.type === 'case') next.caseArea = typeof v === 'string' && isCaseLocation(v) ? v : null;
+    else if (k === 'caseArea' && p.type === 'case') {
+      const path = typeof v === 'string' && isCaseLocation(v) ? v : canonicalPublicPath(v, data.published);
+      next.caseArea = path && isCaseLocation(path) ? path : null;
+    }
     else if (k === 'caseKind' && p.type === 'case') next.caseKind = v === 'install' || v === 'repair' ? v : null;
     else if (k === 'fields') { const f: Record<string, string> = {}; for (const d of FIELDS[p.type]) f[d.key] = str((v as Record<string, unknown>)?.[d.key], 4000); next.fields = f; }
     else if (k === 'photos') next.photos = Array.isArray(v) ? v.slice(0, 30).map((x) => { const o = x as Record<string, unknown>; return { id: str(o.id, 24), name: str(o.name, 255), alt: str(o.alt, 200).trim(), caption: str(o.caption, 300).trim(), w: Number(o.w) || 0, h: Number(o.h) || 0, sizes: Array.isArray(o.sizes) ? o.sizes.map(Number).filter(Boolean) : [], cover: !!o.cover }; }).filter((x) => /^[a-z0-9]{12}$/.test(x.id)) : next.photos;
@@ -182,7 +209,7 @@ export async function validatePage(p: AuthoredPage): Promise<Validation> {
   for (const d of FIELDS[p.type]) if (d.required && !(p.fields[d.key] || '').trim()) errors.push({ field: 'f-' + d.key, msg: `${d.label}을(를) 적어 주세요.` });
   if (!p.path) errors.push({ field: p.type === 'service' ? 'slug' : 'region', msg: p.type === 'service' ? '주소(영문 소문자·숫자·하이픈 3~40자)를 정해 주세요.' : '지역과 서비스를 골라 주세요.' });
   else { const c = await pathConflict(p.path, p.id); if (c) errors.push({ field: p.type === 'service' ? 'slug' : 'region', msg: c }); }
-  if (!p.hub || !hubOptions().some((h) => h.path === p.hub)) errors.push({ field: 'hub', msg: '공개된 상위 허브를 골라 주세요.' });
+  if (!p.hub || !(hubOptions().some((h) => h.path === p.hub) || (p.type === 'case' && isCaseLocation(p.hub) && await isPublicPath(p.hub)))) errors.push({ field: 'hub', msg: '공개된 상위 허브를 골라 주세요.' });
   for (const r of p.related) if (!(await isPublicPath(r))) errors.push({ field: 'related', msg: `관련 페이지 ${r} 는 공개 상태가 아니에요.` });
   p.photos.forEach((ph, i) => { if (ph.alt.trim().length < 4) errors.push({ field: 'photo-' + i, msg: `${i + 1}번 사진(${ph.name})의 사진 설명을 적어 주세요.` }); });
   if (p.type === 'case' && !p.photos.length) warnings.push({ field: 'photos', msg: '시공사례는 현장 사진이 있어야 근거가 돼요. 사진 없이 발행하면 참고 사례로만 보여요.' });
@@ -246,7 +273,7 @@ export async function postPublishCheck(origin: string, p: AuthoredPage): Promise
   const page = await get(p.path, (r) => r.status === 200 && r.body.includes(p.title));
   items.push({ k: '새 주소 200 응답', ok: page.status === 200, detail: `HTTP ${page.status}` });
   const title = (page.body.match(/<title[^>]*>([^<]*)<\/title>/i) || [])[1] || '';
-  items.push({ k: '초기 HTML 제목', ok: !!title && title.includes((p.seoTitle || p.title).slice(0, 20)), detail: title.slice(0, 80) });
+  items.push({ k: '초기 HTML 제목', ok: !!title && title.replace(/&amp;/gu, '&').replace(/&#x27;|&#39;/gu, "'").includes((p.seoTitle || p.title).slice(0, 20)), detail: title.slice(0, 80) });
   items.push({ k: 'self-canonical', ok: page.body.includes(`rel="canonical" href="${SITE_URL}${p.path}"`), detail: p.path });
   const main = (page.body.match(/<main[\s\S]*?<\/main>/i) || [''])[0];
   items.push({ k: '초기 HTML 본문', ok: main.includes(p.title) && main.replace(/<[^>]+>/g, '').length > 300, detail: `${main.replace(/<[^>]+>/g, '').length}자` });

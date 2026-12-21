@@ -2,7 +2,8 @@
 // 검색 의도 클러스터·키워드 카니벌라이제이션 분석 → data/registry/intent-clusters.json, data/export/intent-audit.csv, reports/intent-audit.md
 import fs from 'node:fs';
 import path from 'node:path';
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+import { fileURLToPath } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const R = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data/registry', f), 'utf8'));
 const kw = R('keyword-map.json'), led = R('publication-ledger.json'), al = R('area-aliases.json');
 const byPath = new Map(led.records.map((r) => [r.path, r]));

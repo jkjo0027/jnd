@@ -111059,6 +111059,190 @@
     "audit": "2026-12-08",
     "why": "공식 법정동 코드와 관할 행정동 대조, 상권 원자료에 수록된 도로·건물번호에 근거한 주소별 출입구 접수 안내."
    }
+  },
+  {
+   "pageId": "R48-district-처인구",
+   "type": "local-area",
+   "sourceRows": [
+    "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000052&nttId=130674",
+    "https://jndsystem.kr/cases/cs-20261216-f8f53303/"
+   ],
+   "primaryIntent": "용인 처인구 자동문 수리·설치",
+   "aliases": [],
+   "path": "/areas/coverage/용인시/처인구/",
+   "parent": "/용인/",
+   "relatedIds": [
+    "R48-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "행정안전부 관할구역 자료 및 제이앤디시스템 공개 처인구 작업 기록에 근거한 출장 안내와 관할 지역별 사례 연결.",
+   "evidenceIds": [
+    "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000052&nttId=130674",
+    "https://jndsystem.kr/cases/cs-20261216-f8f53303/"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 지역 및 실제 사례 검수",
+   "reviewedAt": "2026-12-21",
+   "publishedAt": "2026-12-21T01:02:00.000Z",
+   "updatedAt": "2026-12-21T01:02:00.000Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000052&nttId=130674",
+    "https://jndsystem.kr/cases/cs-20261216-f8f53303/"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/areas/coverage/용인시/처인구/",
+   "reviewNotes": {
+    "audit": "2026-12-21",
+    "why": "공식 행정구역 전체 연결 및 기존 공개 시공 사례 확인"
+   }
+  },
+  {
+   "pageId": "R48-district-기흥구",
+   "type": "local-area",
+   "sourceRows": [
+    "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000052&nttId=130674",
+    "https://jndsystem.kr/cases/cs-20261215-7b0b13df/"
+   ],
+   "primaryIntent": "용인 기흥구 자동문 수리·설치",
+   "aliases": [],
+   "path": "/areas/coverage/용인시/기흥구/",
+   "parent": "/용인/",
+   "relatedIds": [
+    "R48-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "행정안전부 관할구역 자료 및 제이앤디시스템 공개 기흥구 작업 기록에 근거한 출장 안내와 관할 지역별 사례 연결.",
+   "evidenceIds": [
+    "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000052&nttId=130674",
+    "https://jndsystem.kr/cases/cs-20261215-7b0b13df/"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 지역 및 실제 사례 검수",
+   "reviewedAt": "2026-12-21",
+   "publishedAt": "2026-12-21T01:02:00.000Z",
+   "updatedAt": "2026-12-21T01:02:00.000Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000052&nttId=130674",
+    "https://jndsystem.kr/cases/cs-20261215-7b0b13df/"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/areas/coverage/용인시/기흥구/",
+   "reviewNotes": {
+    "audit": "2026-12-21",
+    "why": "공식 행정구역 전체 연결 및 기존 공개 시공 사례 확인"
+   }
+  },
+  {
+   "pageId": "R48-district-수지구",
+   "type": "local-area",
+   "sourceRows": [
+    "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000052&nttId=130674",
+    "https://jndsystem.kr/cases/cs-20261215-ab5b5f1f/"
+   ],
+   "primaryIntent": "용인 수지구 자동문 수리·설치",
+   "aliases": [],
+   "path": "/areas/coverage/용인시/수지구/",
+   "parent": "/용인/",
+   "relatedIds": [
+    "R48-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "행정안전부 관할구역 자료 및 제이앤디시스템 공개 수지구 작업 기록에 근거한 출장 안내와 관할 지역별 사례 연결.",
+   "evidenceIds": [
+    "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000052&nttId=130674",
+    "https://jndsystem.kr/cases/cs-20261215-ab5b5f1f/"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 지역 및 실제 사례 검수",
+   "reviewedAt": "2026-12-21",
+   "publishedAt": "2026-12-21T01:02:00.000Z",
+   "updatedAt": "2026-12-21T01:02:00.000Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000052&nttId=130674",
+    "https://jndsystem.kr/cases/cs-20261215-ab5b5f1f/"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/areas/coverage/용인시/수지구/",
+   "reviewNotes": {
+    "audit": "2026-12-21",
+    "why": "공식 행정구역 전체 연결 및 기존 공개 시공 사례 확인"
+   }
+  },
+  {
+   "pageId": "R38-district-권선구",
+   "type": "local-area",
+   "sourceRows": [
+    "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000052&nttId=130674",
+    "https://jndsystem.kr/cases/cs-20261217-7a93f7b0/"
+   ],
+   "primaryIntent": "수원 권선구 자동문 수리·설치",
+   "aliases": [],
+   "path": "/areas/coverage/수원시/권선구/",
+   "parent": "/수원/",
+   "relatedIds": [
+    "R38-repair",
+    "C-install",
+    "C-repair"
+   ],
+   "coverageEvidence": "행정안전부 관할구역 자료 및 제이앤디시스템 공개 권선구 작업 기록에 근거한 출장 안내와 관할 지역별 사례 연결.",
+   "evidenceIds": [
+    "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000052&nttId=130674",
+    "https://jndsystem.kr/cases/cs-20261217-7a93f7b0/"
+   ],
+   "status": "published",
+   "reviewer": "Codex 공개 지역 및 실제 사례 검수",
+   "reviewedAt": "2026-12-21",
+   "publishedAt": "2026-12-21T01:02:00.000Z",
+   "updatedAt": "2026-12-21T01:02:00.000Z",
+   "indexPolicy": "index",
+   "mergeTarget": null,
+   "qualityClass": "B",
+   "contentStatus": "PUBLISHED",
+   "indexEligibility": true,
+   "serviceVerified": true,
+   "serviceAreaVerified": true,
+   "evidenceRefs": [
+    "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000052&nttId=130674",
+    "https://jndsystem.kr/cases/cs-20261217-7a93f7b0/"
+   ],
+   "technicalReviewed": true,
+   "lastHumanReviewedAt": null,
+   "contentOwner": "제이앤디시스템",
+   "finalPath": "/areas/coverage/수원시/권선구/",
+   "reviewNotes": {
+    "audit": "2026-12-21",
+    "why": "공식 행정구역 전체 연결 및 기존 공개 시공 사례 확인"
+   }
   }
  ]
 }

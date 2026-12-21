@@ -228,7 +228,7 @@ export default function Editor({ initial, validation: v0, snapshots: s0, canEdit
           <section className="ed-sec" id="f-hub">
             <h2>연결</h2>
             <label>상위 허브 <small>공개된 목록 중에서만 고를 수 있어요. 발행하면 이 허브에 링크가 생겨요.</small>
-              <select value={p.hub} onChange={(e) => set('hub', e.target.value)} disabled={locked || p.type === 'region'}>{options.hubs.map((h) => <option key={h.path} value={h.path}>{h.label} ({h.path})</option>)}</select>
+              <select value={p.hub} onChange={(e) => set('hub', e.target.value)} disabled={locked || p.type === 'region'}>{!options.hubs.some(h => h.path === p.hub) && <option value={p.hub}>{p.hub}</option>}{options.hubs.map((h) => <option key={h.path} value={h.path}>{h.label} ({h.path})</option>)}</select>
             </label>
             {errFor('hub').map((e) => <p key={e.msg} className="ed-err">{e.msg}</p>)}
             <div id="f-related">

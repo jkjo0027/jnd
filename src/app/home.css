@@ -320,7 +320,7 @@ a.gu-h:hover{color:var(--on-dark);text-decoration:underline}
 .review-controls button:disabled{opacity:.3;cursor:default}
 .review-rail:focus-visible,.review-copy summary:focus-visible,.review-controls button:focus-visible{outline:2px solid #9b7b00;outline-offset:3px}
 @media(max-width:900px){.review-rail{grid-auto-columns:calc((100% - 20px)/2)}}
-@media(max-width:599px){.review-section{padding-block:42px}.review-heading{margin-bottom:20px}.review-heading>p:last-child{font-size:12px}.review-rail{grid-auto-columns:88%;gap:20px}.review-photo{height:156px}.review-copy{padding:16px}.review-copy h3{font-size:16px;min-height:48px}.review-controls p{font-size:10px}.review-controls button{width:34px;height:34px}}
+@media(max-width:599px){.review-section{padding-block:42px}.review-heading{margin-bottom:20px}.review-heading>p:last-child{font-size:12px}.review-rail{grid-auto-columns:88%;gap:20px}.review-photo{height:156px}.review-copy{padding:16px}.review-copy h3{font-size:16px;min-height:48px}.review-category,.review-controls p{font-size:12px}.review-controls button{width:34px;height:34px}}
 .client-name{font-size:22px;font-weight:800;color:var(--ink)}
 @media(max-width:399px){.hero-card{padding:18px;min-height:490px}.phone-row{padding:0 10px;gap:8px}.phone-row .n{font-size:24px}.phone-row i.ic{font-size:24px}.phone-row .go{font-size:10px;gap:2px}}
 .technical-directory{padding-block:var(--sp-64,64px)}

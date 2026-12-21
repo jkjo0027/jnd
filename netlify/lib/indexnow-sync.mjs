@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import bingReceipt from './bing-receipt-20261205.json' with { type: 'json' };
+import officialLocalities from '../../src/content/priority-localities.json' with { type: 'json' };
 
 const site = 'https://jndsystem.kr';
 const marker = site + '/jnd-indexnow-deploy.txt';
@@ -7,6 +8,24 @@ const endpoint = 'https://searchadvisor.naver.com/indexnow';
 const checkpoint = 'published-content';
 const batchSize = 200;
 const receiptId = 'bing-direct-20261205';
+
+function priorityCasePaths(page) {
+  const location = page.caseArea ?? page.hub ?? '';
+  const text = `${page.title} ${page.fields?.place ?? ''}`.normalize('NFC');
+  const city = Object.keys(officialLocalities.cities).find(name => location.startsWith(`/${name}/`) || location.startsWith(`/areas/coverage/${name}시/`))
+    ?? Object.keys(officialLocalities.cities).find(name => new RegExp(`(?:^|[^가-힣])${name}(?:특례시|시|자동문|[^가-힣]|$)`, 'u').test(text));
+  if (!city) return [];
+  const places = officialLocalities.cities[city];
+  const explicit = location.startsWith(`/${city}/`) ? location.split('/')[2] : undefined;
+  const candidates = explicit && places[explicit] ? [explicit] : Object.keys(places).filter(name => new RegExp(`(?:^|[^가-힣])${name}(?=[^가-힣]|자동문|$)`, 'u').test(text));
+  const paths = [`/${city}/`];
+  if (candidates.length !== 1) return paths;
+  const name = candidates[0], place = places[name];
+  paths.push(`/${city}/${name}/`);
+  if (place.gu) paths.push(`/${city}/${place.gu}/`, `/areas/coverage/${city}시/${place.gu}/`);
+  if (place.admins.length === 1 && name !== place.admins[0]) paths.push(`/${city}/${place.admins[0]}/`);
+  return paths;
+}
 
 export function includePublishedPages(snapshot, entries) {
   const pages = { ...snapshot.pages };
@@ -21,11 +40,16 @@ export function includePublishedPages(snapshot, entries) {
     const fields = Object.entries(page.fields ?? {}).sort(([a], [b]) => a.localeCompare(b));
     pages[url] = createHash('sha256').update(JSON.stringify({
       type, title, summary, body, seoTitle, seoDesc, hub, related, fields, photos, showMeta, publishedAt, caseArea, caseKind,
+      ...(type === 'case' ? { publicCaseRevision: '2026-12-21-regional-service-links' } : {}),
     })).digest('hex');
     if (type === 'case') authoredCases.push({ url, at: page.createdAt || publishedAt || '' });
     const city = [caseArea, title, page.fields?.place].filter(Boolean).join(' ').match(/(?:^|[^가-힣])(평택|동탄|수원|용인)(?:특례시|시|구|자동문|[^가-힣]|$)/u)?.[1];
     const cityPath = city === '동탄' ? '/화성/동탄/' : city ? '/' + city + '/' : null;
-    const relatedPaths = new Set([hub, caseArea, ...(type === 'case' ? ['/', '/cases/', cityPath] : [])]);
+    const source = `${title} ${page.fields?.act ?? ''}`;
+    const kind = caseKind ?? (/신규\s*설치|신설|자동문으로\s*교체/u.test(title) ? 'install' : /수리|고장|점검|오작동|정비/u.test(title) ? 'repair' : /설치/u.test(title) ? 'install' : 'repair');
+    const parts = [['sensor', /센서|감지|안전빔/u], ['switch', /무선터치|스위치|누름버튼|수신기/u], ['keypad', /번호키|카드리더기|리더기|출입통제/u], ['motor', /모터|컨트롤(?:러)?|제어기|오퍼레이터|구동기/u]];
+    const services = [kind, ...parts.filter(([, pattern]) => pattern.test(source)).map(([id]) => id)].map(id => `/services/${id}/`);
+    const relatedPaths = new Set([hub, caseArea, ...(type === 'case' ? ['/', '/cases/', cityPath, ...services, ...priorityCasePaths(page)] : [])]);
     for (const path of relatedPaths) {
       if (!path?.startsWith('/') || !Object.hasOwn(snapshot.pages, site + encodeURI(path))) continue;
       const target = site + encodeURI(path);

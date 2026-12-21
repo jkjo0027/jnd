@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: {
         return isPublicPath(g.path) ? pageMeta({ title: g.title, description: g.description,
             descriptionContext: [g.answer, ...g.causes.map(c => c.d), ...(g.detail?.paras ?? [])], path: g.path, article: true }) : {};
     const a = (await liveByPath(`/guides/${gid}/`));
-    return a ? pageMeta({ title: a.seoTitle || `${a.title} | 제이앤디시스템`, description: a.seoDesc || a.summary, path: a.path, article: true,
+    return a ? pageMeta({ title: a.seoTitle || a.title, description: a.seoDesc || a.summary, path: a.path, authored: true, explicitDescription: !!a.seoDesc, article: true,
         dates: { publishedAt: a.publishedAt ?? undefined, modifiedAt: a.updatedAt } }) : {};
 }
 export default async function GuideRoute({ params }: {

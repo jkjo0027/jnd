@@ -35,7 +35,8 @@ export function guLink(c: City, group: string) {
   if (c.p === '서울' && SEOUL_GU_RID[group]) return regionLink('seoul', SEOUL_GU_RID[group]);
   const hub = c.regionId && gyeonggiCityPath(c.regionId);
   const path = hub && hub + group + '/';
-  return path && isPublicPath(path) ? { href: path, published: true } : { href: coveragePath(c, group), published: false };
+  const fallback = coveragePath(c, group);
+  return path && isPublicPath(path) ? { href: path, published: true } : { href: fallback, published: isPublicPath(fallback) };
 }
 
 export function placeLink(c: City, group: string, name: string) {
